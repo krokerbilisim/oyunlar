@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -254,6 +254,7 @@
       .card.orange { --accent: var(--amber); --accent2: var(--coral); --accent-ink: #2e1620; }
       .card.violet { --accent: #a78bfa; --accent2: var(--amber); --accent-ink: #221543; }
       .card.sky { --accent: #38bdf8; --accent2: var(--amber); --accent-ink: #082f49; }
+      .card.mint { --accent: #4ade80; --accent2: var(--amber); --accent-ink: #052e1b; }
 
       .media {
         position: relative;
@@ -523,7 +524,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Dört oyun, <span>tek tık.</span></h1>
+        <h1>Beş oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -539,13 +540,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card mint" data-cats="aksiyon macera arcade">
+          <div class="media">
+            <a href="./tuzak-2d/" aria-label="Tuzak Kaçışı 2D oyununu aç">
+              <img class="main" src="./assets/games/tuzak2d-main.jpg" alt="Tuzak Kaçışı 2D: çayır dünyasında zıplayan kahraman, sandık ve tuzaklar" />
+              <img class="peek" src="./assets/games/tuzak2d-peek.jpg" alt="Tuzak Kaçışı 2D bölüm tamamlama ekranı" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>2D KOSTÜMLÜ KOŞU</span><span>24 BÖLÜM</span><span>REKLAMSIZ</span></div>
+            <h2>Tuzak Kaçışı 2D</h2>
+            <p class="desc">
+              Tek dokunuşla zıpla, 3 yıldızı topla, saklanan dikenlerden, gökten düşen bloklardan ve
+              testerelerden kaç. Her bölüm yeni bir dünya: 8 tema, mini harita ve yıldızlarla açılan 8 kostüm.
+            </p>
+            <ul class="chips">
+              <li>24 bölüm · 8 dünya</li>
+              <li>8 kostüm · mini harita</li>
+              <li>Sürpriz tuzaklar</li>
+              <li>Reklamsız · mobil</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./tuzak-2d/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> Boşluk / ↑ zıpla · P mola · R baştan<br /><b>Telefon:</b> Ekrana dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card sky" data-cats="aksiyon 3d zeka">
           <div class="media">
             <a href="./sinif-kosusu/" aria-label="Sınıf Koşusu oyununu aç">
               <img class="main" src="./assets/games/sinif-main.jpg" alt="Sınıf Koşusu: öğrenci bölüğü kapıları geçip soruları yeniyor" />
               <img class="peek" src="./assets/games/sinif-peek.jpg" alt="Sınıf Koşusu bölüm tamamlama ekranı" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3D</span>
           </div>
           <div class="body">
             <div class="meta"><span>3D KALABALIK KOŞUSU</span><span>12 BÖLÜM</span><span>REKLAMSIZ</span></div>
@@ -684,7 +716,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>

@@ -1,21 +1,29 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan dört oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan beş oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Tuzak Kaçışı 2D** (`tuzak-2d/`) | Aksiyon · Macera · Arcade | 2D kostümlü koşu (tek dokunuşla zıpla) | Zıpla, her bölümdeki 3 yıldızı topla, saklanan dikenlerden, gökten düşen bloklardan, testerelerden ve çukurlardan kaç. 24 bölüm, 8 farklı dünya teması, mini harita ve yıldızlarla açılan 8 kostüm. Reklamsız. |
 | **Sınıf Koşusu** (`sinif-kosusu/`) | Aksiyon · 3D · Zeka & Strateji | 3D kalabalık koşusu (kapı yarışı) | Doğru kapıları seç (+ / × / − / ÷), öğrenci ekibini büyüt, Kalem’den Projeksiyon’a silahını yükselt ve Büyük Soru’yu yen. 12 bölüm, okul ve bölük temaları, reklamsız. |
 | **Tuzak Kaçışı** (`tuzak-kacisi/`) | Macera · 3D | 3D / 2.5D, bölüm bölümlü koşu-kaçış | Tam koşarken rastgele çıkan diken, tavan bloğu, testere, ok, çöken köprü ve ters kontrol tuzaklarından kaç; 24 bölüm + Sonsuz Kule. |
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Dördü de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Beşi de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Tuzak Kaçışı 2D**
+
+- Klavye: `Boşluk` / `↑` / `W` zıpla, `P` / `Esc` mola, `M` ses, `R` bölümü baştan al, `Enter` sonraki bölüm.
+- Dokunmatik: Ekrana dokun (tek dokunuş zıplar).
+- Menüden **Harita** (24 bölümlük mini harita) ve **Kostümler** (8 kostüm, toplam yıldızla açılır) ekranlarına geçilir.
+- Sürpriz tuzaklar: bazı dikenler yerin altından fırlar (popup), bazı bloklar gökten düşer (drop), testereler sallanır; her denemede konum/zamanlama çeşitlenir.
 
 **Sınıf Koşusu / Bölük Koşusu**
 
@@ -60,7 +68,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

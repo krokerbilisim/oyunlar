@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1633" />
+    <meta name="description" content="Tuzak Kaçışı 2D — zıpla, yıldızları topla, sürpriz tuzaklardan kaç! 24 bölüm, 8 farklı dünya, mini harita ve yıldızlarla açılan kostümler. Reklamsız, ücretsiz, mobil uyumlu." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1633'/%3E%3Ccircle cx='32' cy='23' r='10' fill='%23ffd7b0'/%3E%3Crect x='20' y='31' width='24' height='22' rx='8' fill='%232f7df6'/%3E%3Cpolygon points='12,58 20,38 28,58' fill='%23e63946'/%3E%3Cpolygon points='36,58 44,38 52,58' fill='%23e63946'/%3E%3C/svg%3E" />
+    <title>Tuzak Kaçışı 2D — Kostümlü Macera</title>
+    <script type="module" crossorigin src="./assets/index-DPRSKvFT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CsVSuiZd.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-biome="meadow">
+      <div id="stage">
+        <canvas id="game-canvas" width="1920" height="1080" aria-label="Tuzak Kaçışı 2D oyun alanı"></canvas>
+        <div id="fx-flash" aria-hidden="true"></div>
+
+        <section id="hud" aria-label="Oyun bilgileri">
+          <div class="hud-inner">
+            <div class="hud-left">
+              <div class="level-chip">
+                <span class="biome-emoji" id="hud-biome-emoji" aria-hidden="true">🌼</span>
+                <div class="level-chip-text">
+                  <small id="hud-biome">ÇAYIR</small>
+                  <strong id="hud-level-name">BÖLÜM 1 · Çimen Yolu</strong>
+                </div>
+              </div>
+              <span class="death-chip" id="hud-deaths" hidden>💀 0</span>
+            </div>
+            <div class="hud-center">
+              <div class="progress-wrap" aria-hidden="true">
+                <div class="progress-fill" id="hud-progress-fill"></div>
+                <span class="progress-hero" id="hud-progress-hero">★</span>
+              </div>
+              <div class="hud-coins" id="hud-coins" aria-label="Toplanan yıldızlar">
+                <span class="coin-dot">★</span><span class="coin-dot">★</span><span class="coin-dot">★</span>
+                <span class="coin-label" id="hud-coin-label">0 / 3 yıldız</span>
+              </div>
+            </div>
+            <div class="hud-right">
+              <button id="btn-pause" class="round-btn" type="button" aria-label="Duraklat (P)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+              </button>
+              <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="toast" class="toast" aria-live="polite" hidden></div>
+        <div id="play-hint" class="play-hint" aria-hidden="true">Zıplamak için dokun · Boşluk / ↑</div>
+        <div id="rotate-hint" class="rotate-hint" aria-hidden="true">📱 Telefonu yatay çevirirsen daha geniş görünür</div>
+      </div>
+
+      <!-- ================================ MENU ================================ -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> 2D · KOSTÜMLÜ KOŞU · REKLAMSIZ</p>
+          <h1 class="logo">
+            <span class="logo-a">TUZAK</span>
+            <span class="logo-b">KAÇIŞI <i>2D</i></span>
+          </h1>
+          <p class="menu-desc">Zıpla, yıldızları topla, tuzaklardan kaç! <b>Her bölüm yeni bir dünya, her yıldız yeni bir kostüm.</b></p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">OYUNA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">BÖLÜM 1 · Çimen Yolu</span>
+            </button>
+            <button id="btn-map" class="btn btn-secondary" type="button">🗺️ HARİTA</button>
+            <button id="btn-costumes" class="btn btn-secondary" type="button">👕 KOSTÜMLER</button>
+          </div>
+
+          <button id="btn-menu-costume" class="costume-chip" type="button" title="Kostümleri aç">
+            <canvas id="menu-costume-canvas" width="96" height="120" aria-hidden="true"></canvas>
+            <span class="costume-chip-text"><small>AKTİF KOSTÜM</small><strong id="menu-costume-name">Kaşif</strong></span>
+            <span class="costume-chip-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <div class="menu-stats">
+            <div class="stat-pill"><span>TOPLAM YILDIZ</span><strong><b id="menu-stars">0</b><i>/ 72</i></strong></div>
+            <div class="stat-pill"><span>AÇIK BÖLÜM</span><strong><b id="menu-progress">1</b><i>/ 24</i></strong></div>
+            <div class="stat-pill"><span>KOSTÜM</span><strong><b id="menu-costume-count">1</b><i>/ 8</i></strong></div>
+          </div>
+
+          <ul class="menu-tips">
+            <li><span class="tip-icon" aria-hidden="true">⬆️</span><div><b>ZIPLA</b><small>Boşluk, yukarı ok, ekrana tıkla veya dokun. Tek dokunuş yeter!</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">⭐</span><div><b>YILDIZ TOPLA</b><small>Her bölümde 3 yıldız var. Hepsini toplarsan 3 yıldız kazanırsın.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">⚠️</span><div><b>TUZAKLARA DİKKAT</b><small>Bazı dikenler yerin altından fırlar, bazı bloklar gökten düşer, testereler sallanır. Yıldızlar ve kontroller yanında!</small></div></li>
+          </ul>
+          <p class="menu-foot">Reklamsız · Ücretsiz · İnternetsiz oynanır · P mola · M ses</p>
+        </div>
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>24 BÖLÜM</span><span>8 DÜNYA</span><span>8 KOSTÜM</span></div>
+      </section>
+
+      <!-- ================================= MAP ================================= -->
+      <section id="map-screen" class="overlay overlay-map" hidden aria-label="Bölüm haritası">
+        <div class="screen-panel">
+          <header class="screen-head">
+            <div>
+              <p class="eyebrow">MİNİ HARİTA</p>
+              <h2>BÖLÜM HARİTASI</h2>
+            </div>
+            <div class="screen-head-right">
+              <span class="stars-total" id="map-stars">★ 0 / 72</span>
+              <button id="btn-map-close" class="btn btn-ghost" type="button">GERİ</button>
+            </div>
+          </header>
+          <div id="map-scroll" class="map-scroll" tabindex="0">
+            <div id="map-inner" class="map-inner"></div>
+          </div>
+          <footer class="screen-foot">
+            <span>Bir bölüme dokunup oyna. Yıldızlar yeni kostümler açar; her bölümde 3 yıldız var.</span>
+            <span class="legend"><i class="lg-done"></i> Bitti <i class="lg-current"></i> Sırada <i class="lg-locked"></i> Kilitli</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =============================== COSTUMES ================================ -->
+      <section id="costumes-screen" class="overlay overlay-costumes" hidden aria-label="Kostümler">
+        <div class="screen-panel">
+          <header class="screen-head">
+            <div>
+              <p class="eyebrow">GÖRÜNÜMÜNÜ SEÇ</p>
+              <h2>KOSTÜMLER</h2>
+            </div>
+            <div class="screen-head-right">
+              <span class="stars-total" id="costumes-stars">★ 0 / 72</span>
+              <button id="btn-costumes-close" class="btn btn-ghost" type="button">GERİ</button>
+            </div>
+          </header>
+          <div id="costumes-scroll" class="costumes-scroll">
+            <div id="costume-grid" class="costume-grid"></div>
+          </div>
+          <footer class="screen-foot">
+            <span>Topladığın toplam yıldızla yeni kostümler açılır. Bir kostümü seçmek için üzerine dokun.</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================ PAUSE ================================ -->
+      <section id="pause" class="overlay overlay-modal" hidden aria-label="Oyun duraklatıldı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">DURAKLATILDI</span>
+          <h2>MOLA</h2>
+          <p class="modal-desc">Tuzaklar seni bekliyor; hazır olunca devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">DEVAM ET <kbd>P</kbd></button>
+            <button id="btn-restart" class="btn btn-secondary" type="button">BÖLÜMÜ BAŞTAN AL</button>
+            <div class="modal-row">
+              <button id="btn-pause-map" class="btn btn-text" type="button">HARİTA</button>
+              <button id="btn-pause-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== COMPLETE =============================== -->
+      <section id="complete" class="overlay overlay-modal" hidden aria-label="Bölüm tamamlandı">
+        <div class="modal-card complete-card">
+          <span class="modal-eyebrow" id="complete-eyebrow">BÖLÜM TAMAMLANDI</span>
+          <h2 id="complete-title">MUHTEŞEM!</h2>
+          <div id="complete-stars" class="complete-stars" aria-label="Yıldızlar"><span>★</span><span>★</span><span>★</span></div>
+          <p class="modal-desc" id="complete-desc">Bölümü bitirdin!</p>
+          <div class="complete-stats">
+            <div class="cstat"><span>YILDIZ</span><strong id="complete-coins">0 / 3</strong></div>
+            <div class="cstat"><span>DENEME</span><strong id="complete-deaths">0</strong></div>
+            <div class="cstat"><span>SÜRE</span><strong id="complete-time">00:00</strong></div>
+          </div>
+          <div id="complete-unlock" class="unlock-note" hidden></div>
+          <div class="modal-actions complete-actions">
+            <button id="btn-next" class="btn btn-primary" type="button"><span id="btn-next-label">SONRAKİ BÖLÜM</span> <kbd>ENTER</kbd></button>
+            <div class="modal-row">
+              <button id="btn-replay" class="btn btn-secondary" type="button">TEKRAR OYNA</button>
+              <button id="btn-complete-map" class="btn btn-text" type="button">HARİTA</button>
+              <button id="btn-complete-costumes" class="btn btn-text" type="button">KOSTÜMLER</button>
+              <button id="btn-complete-menu" class="btn btn-text" type="button">MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>
