@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0d0a1e" />
     <meta name="description" content="Tarayıcıda oynanan iki 3D oyun: Tuzak Kaçışı ve Trafik Efsanesi. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
+      <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Tarayıcıda 3D Eğlence</title>
     <style>
       @font-face {
@@ -424,6 +425,8 @@
       }
 
       footer b { color: var(--ink-dim); }
+      footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 14px; }
+      footer nav a:hover { text-decoration: underline; }
 
       @media (max-width: 880px) {
         .card { grid-template-columns: 1fr; }
@@ -449,6 +452,7 @@
         *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       }
     </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292922112029264" crossorigin="anonymous"></script>
   </head>
   <body>
     <div class="wrap">
@@ -550,7 +554,13 @@
 
       <footer>
         <span><b>Oyunlar:</b> Tuzak Kaçışı &amp; Trafik Efsanesi — tarayıcıda çalışan 3D WebGL oyunları.</span>
-        <span>Kaynak kod ve güncellemeler bu depoda.</span>
+        <nav aria-label="Site bilgileri">
+          <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
+          <a href="https://yonsulugu.men/iletisim/">İletişim</a>
+          <a href="https://yonsulugu.men/gizlilik/">Gizlilik Politikası</a>
+          <a href="https://yonsulugu.men/cerez-politikasi/">Çerez Politikası</a>
+          <a href="https://yonsulugu.men/kullanim-sartlari/">Kullanım Şartları</a>
+        </nav>
       </footer>
     </div>
   </body>
