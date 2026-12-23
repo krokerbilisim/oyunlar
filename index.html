@@ -7,7 +7,7 @@
     <meta name="description" content="Tarayıcıda oynanan oyunlar: Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
-    <title>Oyunlar — Tarayıcıda 3D Eğlence</title>
+    <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
     <style>
       @font-face {
         font-family: "Lilita One";
@@ -168,6 +168,64 @@
         letter-spacing: 0.08em;
         color: var(--ink-dim);
       }
+
+      .cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 22px;
+      }
+
+      .cat {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px 10px;
+        border-radius: 99px;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink-dim);
+        font: inherit;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .cat:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.26); color: var(--ink); }
+
+      .cat i {
+        font-style: normal;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.09);
+        color: var(--ink-dim);
+        line-height: 1.5;
+      }
+
+      .cat.is-active {
+        background: linear-gradient(135deg, var(--teal), var(--amber));
+        color: #0e1b22;
+        border-color: transparent;
+      }
+
+      .cat.is-active i { background: rgba(0, 0, 0, 0.18); color: #0e1b22; }
+      .cat:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .card[hidden] { display: none !important; }
+      .card.is-in { animation: cardIn 0.28s ease both; }
+      @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .cats-empty {
+        padding: 26px;
+        border: 2px dashed var(--line);
+        border-radius: 22px;
+        color: var(--ink-dim);
+        text-align: center;
+        display: none;
+      }
+      .cats-empty.is-on { display: block; }
 
       .games {
         display: grid;
@@ -452,6 +510,11 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       }
+      @media (max-width: 640px) {
+        .cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .cats::-webkit-scrollbar { display: none; }
+        .cat { flex: 0 0 auto; }
+      }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292922112029264" crossorigin="anonymous"></script>
   </head>
@@ -472,8 +535,10 @@
         </div>
       </header>
 
+      <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
+
       <main class="games">
-        <article class="card teal">
+        <article class="card teal" data-cats="macera 3d">
           <div class="media">
             <a href="./tuzak-kacisi/" aria-label="Tuzak Kaçışı oyununu aç">
               <img class="main" src="./assets/games/tuzak-play.jpg" alt="Tuzak Kaçışı: koşan kahraman, diken tuzakları ve portal" />
@@ -504,7 +569,7 @@
           </div>
         </article>
 
-        <article class="card orange">
+        <article class="card orange" data-cats="yaris 3d">
           <div class="media">
             <a href="./trafik-efsanesi/" aria-label="Trafik Efsanesi oyununu aç">
               <img class="main" src="./assets/games/trafik-play.jpg" alt="Trafik Efsanesi: gün batımında sahil otobanı ve spor araba" />
@@ -533,7 +598,7 @@
             </div>
           </div>
         </article>
-        <article class="card violet">
+        <article class="card violet" data-cats="kelime zeka">
           <div class="media">
             <a href="./kelime-avi/" aria-label="Kelime Avı oyununu aç">
               <img class="main" src="./assets/games/kelime-main.jpg" alt="Kelime Avı: harf tahtasında bulunan kelimeler ve kelime listesi" />
@@ -566,6 +631,8 @@
 
       </main>
 
+      <div id="cats-empty" class="cats-empty" role="status">Bu kategoride henüz oyun yok. Yakında yeni oyunlar eklenecek!</div>
+
       <section class="info-grid" aria-label="Nasıl oynanır">
         <div class="info" style="--accent: var(--teal)">
           <span class="num">1</span>
@@ -595,5 +662,88 @@
         </nav>
       </footer>
     </div>
+    <script>
+      (function () {
+        var ORDER = [
+          ['kelime', 'Kelime'],
+          ['zeka', 'Zeka & Strateji'],
+          ['macera', 'Macera'],
+          ['yaris', 'Yarış'],
+          ['arcade', 'Arcade'],
+          ['3d', '3D'],
+          ['yapi', 'Yapı & Yaratıcılık'],
+          ['iki-kisilik', '2 Kişilik'],
+          ['cok-oyunculu', 'Çok Oyunculu']
+        ];
+        var cards = Array.prototype.slice.call(document.querySelectorAll('main.games .card'));
+        var bar = document.getElementById('cats');
+        var empty = document.getElementById('cats-empty');
+        if (!bar || !cards.length) return;
+
+        function catsOf(card) {
+          return (card.getAttribute('data-cats') || '').split(/\s+/).filter(Boolean);
+        }
+
+        var allCats = {};
+        cards.forEach(function (card) {
+          catsOf(card).forEach(function (key) { allCats[key] = (allCats[key] || 0) + 1; });
+        });
+
+        var list = [['tumu', 'Tümü', cards.length]];
+        ORDER.forEach(function (pair) {
+          if (allCats[pair[0]]) list.push([pair[0], pair[1], allCats[pair[0]]]);
+        });
+        Object.keys(allCats).forEach(function (key) {
+          if (!ORDER.some(function (pair) { return pair[0] === key; })) list.push([key, key, allCats[key]]);
+        });
+
+        var labels = {};
+        list.forEach(function (item) { labels[item[0]] = item[1]; });
+
+        function select(cat, push) {
+          if (!labels[cat]) cat = 'tumu';
+          var shown = 0;
+          cards.forEach(function (card) {
+            var match = cat === 'tumu' || catsOf(card).indexOf(cat) !== -1;
+            card.hidden = !match;
+            card.classList.remove('is-in');
+            if (match) {
+              shown += 1;
+              void card.offsetWidth;
+              card.classList.add('is-in');
+            }
+            card.setAttribute('aria-hidden', match ? 'false' : 'true');
+          });
+          bar.querySelectorAll('.cat').forEach(function (btn) {
+            var on = btn.dataset.cat === cat;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          if (empty) empty.classList.toggle('is-on', shown === 0);
+          if (push) {
+            try {
+              var url = new URL(location.href);
+              if (cat === 'tumu') url.searchParams.delete('kategori');
+              else url.searchParams.set('kategori', cat);
+              history.replaceState(null, '', url.toString());
+            } catch (e) { /* yoksay */ }
+          }
+        }
+
+        list.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat';
+          btn.dataset.cat = item[0];
+          btn.innerHTML = '<span>' + item[1] + '</span><i>' + item[2] + '</i>';
+          btn.addEventListener('click', function () { select(item[0], true); });
+          bar.appendChild(btn);
+        });
+
+        var initial = 'tumu';
+        try { initial = new URLSearchParams(location.search).get('kategori') || 'tumu'; } catch (e) { /* yoksay */ }
+        select(initial, false);
+      })();
+    </script>
   </body>
 </html>

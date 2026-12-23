@@ -1,15 +1,18 @@
-# Oyunlar — Tarayıcıda 3D Eğlence
+# Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan iki 3D WebGL oyununun yayınlanmış (statik) sürümünü ve giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan üç oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
-| Oyun | Tarz | Açıklama |
-| --- | --- | --- |
-| **Tuzak Kaçışı** (`tuzak-kacisi/`) | 3D / 2.5D, bölüm bölümlü koşu-kaçış | Tam koşarken rastgele çıkan diken, tavan bloğu, testere, ok, çöken köprü ve ters kontrol tuzaklarından kaç; 24 bölüm + Sonsuz Kule. |
-| **Trafik Efsanesi** (`trafik-efsanesi/`) | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
+| Oyun | Kategori | Tarz | Açıklama |
+| --- | --- | --- | --- |
+| **Tuzak Kaçışı** (`tuzak-kacisi/`) | Macera · 3D | 3D / 2.5D, bölüm bölümlü koşu-kaçış | Tam koşarken rastgele çıkan diken, tavan bloğu, testere, ok, çöken köprü ve ters kontrol tuzaklarından kaç; 24 bölüm + Sonsuz Kule. |
+| **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
+| **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-İkisi de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Üçü de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+
+Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
 
@@ -24,6 +27,21 @@ Bu depo, tarayıcıda oynanan iki 3D WebGL oyununun yayınlanmış (statik) sür
 - Klavye: `A` / `D` veya `←` / `→` direksiyon, `W` / `↑` gaz, `S` / `↓` fren, `Boşluk` / `Shift` nitro, `P` / `Esc` mola, `R` yeniden başla, `M` ses.
 - Dokunmatik: `◀` `▶`, `FREN`, `NİTRO`.
 
+**Kelime Avı**
+
+- Fare/dokunmatik: Harfleri sürükle ya da ilk ve son harfe tıkla/dokun.
+- Klavye: `P` / `Esc` mola, `M` ses, `R` bölümü baştan al, `Enter` sonraki bölüm.
+
+## Reklam omurgası (`ads.json` / `ads.js`)
+
+Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
+
+- `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
+- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı'nda varsayılan 3).
+- `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
+- Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
+- Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
+
 ## Teknik
 
 - Oyunlar Three.js, Vite ve TypeScript ile geliştirildi; tüm 3D modeller, dokular, shader'lar, parçacıklar ve sesler kodla (prosedürel) üretildi.
@@ -35,7 +53,7 @@ Bu depo, tarayıcıda oynanan iki 3D WebGL oyununun yayınlanmış (statik) sür
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r tuzak-kacisi trafik-efsanesi index.html assets /var/www/html/oyunlar/
+sudo cp -r tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 
