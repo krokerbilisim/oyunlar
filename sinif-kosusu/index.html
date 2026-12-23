@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d2137" />
+    <meta name="description" content="Sınıf Koşusu — doğru kapıları seç, arkadaşlarını topla, soruları yen! Okul temalı 3D kalabalık koşusu; 12 bölüm, reklamsız, ücretsiz, mobil uyumlu. Bölük teması da var." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2137'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%23ffd7b0'/%3E%3Crect x='16' y='32' width='32' height='24' rx='10' fill='%232f7df6'/%3E%3Crect x='26' y='18' width='12' height='8' rx='4' fill='%23ffb703'/%3E%3C/svg%3E" />
+    <title>Sınıf Koşusu — Bilgi Maratonu</title>
+    <script type="module" crossorigin src="./assets/index-FvVSqXZB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CeDhaRRa.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-theme="school">
+      <div id="stage">
+        <canvas id="game-canvas" aria-label="Sınıf Koşusu oyun alanı"></canvas>
+
+        <section id="hud" aria-label="Oyun bilgileri">
+          <div class="hud-inner">
+            <div class="hud-left">
+              <div class="count-pill" id="count-pill">
+                <span class="count-icon" aria-hidden="true">👥</span>
+                <span class="count-label" id="hud-squad-label">ÖĞRENCİ</span>
+                <strong id="hud-count">4</strong>
+              </div>
+              <div class="weapon-pill">
+                <span class="weapon-icon" aria-hidden="true">✏️</span>
+                <span class="weapon-label">SİLAH</span>
+                <strong id="hud-weapon">Kalem</strong>
+              </div>
+            </div>
+            <div class="hud-center">
+              <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="hud-progress-fill"></div></div>
+              <span class="hud-level" id="hud-level">BÖLÜM 1 · Bahçe Kapısı</span>
+            </div>
+            <div class="hud-right">
+              <button id="btn-pause" class="round-btn" type="button" aria-label="Duraklat (P)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+              </button>
+              <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="toast" class="toast" aria-live="polite" hidden></div>
+        <div id="play-hint" class="play-hint" aria-hidden="true">Sürükle veya A / D ile yönlendir</div>
+      </div>
+
+      <!-- ============================== MENU ============================== -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> REKLAMSIZ · ÜCRETSİZ · MOBİL</p>
+          <h1 class="logo">
+            <span class="logo-a" id="logo-top">SINIF</span>
+            <span class="logo-b" id="logo-bottom">KOŞUSU</span>
+          </h1>
+          <p class="menu-desc" id="menu-tagline">Doğru kapıyı seç, arkadaşlarını topla, soruları yen!</p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">OYUNA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">BÖLÜM 1</span>
+            </button>
+            <button id="btn-levels" class="btn btn-secondary" type="button">BÖLÜMLER</button>
+          </div>
+
+          <div class="theme-row" role="group" aria-label="Tema seçimi">
+            <span class="theme-label">TEMA</span>
+            <button class="theme-chip is-active" data-theme="school" type="button" aria-pressed="true">🏫 Sınıf</button>
+            <button class="theme-chip" data-theme="squad" type="button" aria-pressed="false">🛡️ Bölük</button>
+          </div>
+
+          <div class="menu-stats">
+            <div class="stat-pill">
+              <span>TOPLAM YILDIZ</span>
+              <strong><b id="menu-stars">0</b><i>/ 36</i></strong>
+            </div>
+            <div class="stat-pill">
+              <span>AÇIK BÖLÜM</span>
+              <strong><b id="menu-progress">1</b><i>/ 12</i></strong>
+            </div>
+          </div>
+
+          <ul class="menu-tips">
+            <li><span class="tip-icon" aria-hidden="true">↔</span><div><b>YÖNLENDİR</b><small>Parmağını sağa-sola sürükle; bilgisayarda A / D veya ok tuşları.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🚪</span><div><b>KAPI SEÇ</b><small><span id="tip-gates">+ ve × kapıları büyütür; − ve ÷ kapıları küçültür. Silah kapıları ateş gücünü artırır.</span></small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🎯</span><div><b>FİNALİ YEN</b><small><span id="tip-boss">Yolun sonundaki Büyük Soru'yu bölüğünle alt et.</span></small></div></li>
+          </ul>
+          <p class="menu-foot">Reklamsız · Ücretsiz · İnternetsiz oynanır · P mola · M ses</p>
+        </div>
+
+        <div class="menu-visual" aria-hidden="true">
+          <div class="demo-card">
+            <div class="demo-head"><span>ÖRNEK BÖLÜM</span><b>KAPI SEÇİMİ</b></div>
+            <div class="demo-lanes">
+              <div class="demo-gate good">+3</div>
+              <div class="demo-gate bad">−2</div>
+              <div class="demo-gate weapon">KALEM</div>
+            </div>
+            <div class="demo-squad">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="demo-caption"><span>DOĞRU KAPI</span> bölüğünü büyütür!</div>
+          </div>
+        </div>
+
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>12 BÖLÜM</span><span>4 KAMPÜS</span><span>2 TEMA</span></div>
+      </section>
+
+      <!-- ============================== LEVELS ============================== -->
+      <section id="level-select" class="overlay overlay-levels" hidden aria-label="Bölüm seçimi">
+        <div class="levels-panel">
+          <header class="levels-head">
+            <div>
+              <p class="eyebrow" id="levels-eyebrow">KAMPÜS HARİTASI</p>
+              <h2>BÖLÜMLER</h2>
+            </div>
+            <button id="btn-levels-close" class="btn btn-ghost" type="button">GERİ</button>
+          </header>
+          <div id="levels-scroll" class="levels-scroll"></div>
+          <footer class="levels-foot">
+            <span>Bölümü bitirince sonraki açılır; kalan bölüğün büyüklüğü yıldızı belirler.</span>
+            <strong id="levels-total">0 / 36 ★</strong>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ============================== PAUSE ============================== -->
+      <section id="pause" class="overlay overlay-modal" hidden aria-label="Oyun duraklatıldı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">DURAKLATILDI</span>
+          <h2>MOLA</h2>
+          <p class="modal-desc">Bölük seni bekliyor; hazır olunca devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">DEVAM ET <kbd>P</kbd></button>
+            <button id="btn-restart" class="btn btn-secondary" type="button">BÖLÜMÜ BAŞTAN AL</button>
+            <div class="modal-row">
+              <button id="btn-pause-levels" class="btn btn-text" type="button">BÖLÜMLER</button>
+              <button id="btn-pause-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== COMPLETE ============================== -->
+      <section id="complete" class="overlay overlay-modal" hidden aria-label="Bölüm tamamlandı">
+        <div class="modal-card complete-card">
+          <span class="modal-eyebrow" id="complete-eyebrow">BÖLÜM TAMAMLANDI</span>
+          <h2 id="complete-title">MUHTEŞEM!</h2>
+          <div id="complete-stars" class="complete-stars" aria-label="Yıldızlar"><span>★</span><span>★</span><span>★</span></div>
+          <p class="modal-desc" id="complete-desc">Finali yendin!</p>
+          <div class="complete-stats">
+            <div class="cstat"><span>KALAN</span><strong id="complete-left">0</strong></div>
+            <div class="cstat"><span>ZİRVE</span><strong id="complete-peak">0</strong></div>
+            <div class="cstat"><span>SİLAH</span><strong id="complete-weapon">Kalem</strong></div>
+          </div>
+          <div class="modal-actions complete-actions">
+            <button id="btn-next" class="btn btn-primary" type="button"><span id="btn-next-label">SONRAKİ BÖLÜM</span> <kbd>ENTER</kbd></button>
+            <div class="modal-row">
+              <button id="btn-replay" class="btn btn-secondary" type="button">TEKRAR OYNA</button>
+              <button id="btn-complete-levels" class="btn btn-text" type="button">BÖLÜMLER</button>
+              <button id="btn-complete-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== GAME OVER ============================== -->
+      <section id="gameover" class="overlay overlay-modal" hidden aria-label="Bölüm başarısız">
+        <div class="modal-card fail-card">
+          <span class="modal-eyebrow" id="fail-eyebrow">BÖLÜK DAĞILDI</span>
+          <h2 id="fail-title">OLMADI!</h2>
+          <p class="modal-desc" id="fail-desc">Bu sefer olmadı; tekrar dene.</p>
+          <div class="complete-stats">
+            <div class="cstat"><span>KALAN</span><strong id="fail-left">0</strong></div>
+            <div class="cstat"><span>RAKİP</span><strong id="fail-enemy">0</strong></div>
+            <div class="cstat"><span>BÖLÜM</span><strong id="fail-level">1</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-retry" class="btn btn-primary" type="button">TEKRAR DENE <kbd>ENTER</kbd></button>
+            <div class="modal-row">
+              <button id="btn-fail-levels" class="btn btn-text" type="button">BÖLÜMLER</button>
+              <button id="btn-fail-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>

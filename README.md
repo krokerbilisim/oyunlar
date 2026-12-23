@@ -1,20 +1,27 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan üç oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan dört oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Sınıf Koşusu** (`sinif-kosusu/`) | Aksiyon · 3D · Zeka & Strateji | 3D kalabalık koşusu (kapı yarışı) | Doğru kapıları seç (+ / × / − / ÷), öğrenci ekibini büyüt, Kalem’den Projeksiyon’a silahını yükselt ve Büyük Soru’yu yen. 12 bölüm, okul ve bölük temaları, reklamsız. |
 | **Tuzak Kaçışı** (`tuzak-kacisi/`) | Macera · 3D | 3D / 2.5D, bölüm bölümlü koşu-kaçış | Tam koşarken rastgele çıkan diken, tavan bloğu, testere, ok, çöken köprü ve ters kontrol tuzaklarından kaç; 24 bölüm + Sonsuz Kule. |
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Üçü de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Dördü de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Sınıf Koşusu / Bölük Koşusu**
+
+- Klavye: `A` / `D` veya `←` / `→` yönlendir, `P` / `Esc` mola, `M` ses, `R` bölümü baştan al, `Enter` sonraki bölüm / tekrar dene.
+- Dokunmatik: Parmağını ekranda sağa-sola sürükle.
+- Menüde **Sınıf** ve **Bölük** temaları arasında geçiş yapılabilir (aynı oynanış, farklı görünüm ve silah adları).
 
 **Tuzak Kaçışı**
 
@@ -53,7 +60,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 
