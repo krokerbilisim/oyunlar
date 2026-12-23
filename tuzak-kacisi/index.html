@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1430" />
+    <meta
+      name="description"
+      content="Tuzak Kaçışı — bölüm bölüm ilerleyen, koşarken rastgele çıkan tuzaklardan kaçtığın 3D/2.5D koşu-kaçış oyunu. Zıpla, kay, kaç ve çıkış portalına ulaş."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1535'/%3E%3Cpath d='M32 8l7 12 14 2-10 10 2 14-13-7-13 7 2-14L11 22l14-2z' fill='%23ffd166'/%3E%3Ccircle cx='26' cy='28' r='3' fill='%231b1535'/%3E%3Ccircle cx='38' cy='28' r='3' fill='%231b1535'/%3E%3C/svg%3E"
+    />
+    <title>Tuzak Kaçışı — Bölüm Bölüm Tuzaklardan Kaç!</title>
+    <script type="module" crossorigin src="./assets/index-Cb6_MsDQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D79ovaW2.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-touch="false" data-curse="false">
+      <canvas id="game-canvas" tabindex="0" aria-label="Tuzak Kaçışı 3D oyun alanı"></canvas>
+
+      <div id="fx-vignette" aria-hidden="true"></div>
+      <div id="fx-curse" aria-hidden="true"></div>
+      <div id="fx-flash" aria-hidden="true"></div>
+      <div id="death-flash" aria-hidden="true">
+        <strong id="death-word">YANDIN!</strong>
+        <span id="death-reason">Diken tuzağı</span>
+      </div>
+
+      <!-- ================================ HUD ================================ -->
+      <section id="hud" aria-label="Oyun göstergeleri">
+        <div class="hud-top">
+          <div class="hud-level-block">
+            <span class="hud-chip" id="hud-chapter">ZÜMRÜT HARABE</span>
+            <strong id="hud-level">BÖLÜM 1</strong>
+            <div class="hud-meta">
+              <span>ÖLÜM <b id="hud-deaths">0</b></span>
+              <i>•</i>
+              <span id="hud-time">0:00.0</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div id="hud-dots" class="hud-dots" aria-label="Krallık ilerlemesi"></div>
+            <span id="hud-theme" class="hud-theme">TAPINAK</span>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-pause" class="round-btn" type="button" aria-label="Duraklat (P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+            </button>
+            <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+                <path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+                <path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="curse-badge" class="curse-badge" role="status">
+          <span aria-hidden="true">✦</span> KONTROLLER TERS! <span aria-hidden="true">✦</span>
+        </div>
+
+        <div id="hud-hints" class="hud-hints" aria-hidden="true">
+          <span><kbd>A</kbd><kbd>D</kbd> KOŞ</span>
+          <span><kbd>W</kbd><kbd>BOŞLUK</kbd> ZIPLA</span>
+          <span><kbd>S</kbd> KAY</span>
+          <span><kbd>R</kbd> BAŞTAN AL</span>
+          <span><kbd>P</kbd> MOLA</span>
+        </div>
+      </section>
+
+      <!-- =========================== TOUCH CONTROLS ========================== -->
+      <div id="touch-controls" aria-label="Dokunmatik kontroller">
+        <div class="touch-move">
+          <button id="btn-left" class="touch-btn move-btn" type="button" aria-label="Sola koş">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button id="btn-right" class="touch-btn move-btn" type="button" aria-label="Sağa koş">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="touch-action">
+          <button id="btn-slide" class="touch-btn slide-btn" type="button" aria-label="Kay">KAY</button>
+          <button id="btn-jump" class="touch-btn jump-btn" type="button" aria-label="Zıpla">ZIPLA</button>
+        </div>
+      </div>
+
+      <!-- =============================== MENU =============================== -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> BÖLÜM BÖLÜM TUZAK, ADIM ADIM KAÇIŞ</p>
+          <h1 class="logo">
+            <span class="logo-a">TUZAK</span>
+            <span class="logo-b">KAÇIŞI</span>
+          </h1>
+          <p class="menu-desc">
+            Tam koşarken tuzaklar ansızın çıkar: <b>zıpla, kay, dur veya kaç.</b><br />
+            Her bölümde çıkış portalına ulaş, yıldızları topla, sıradaki bölümü aç.
+          </p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">OYUNA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">BÖLÜM 1</span>
+            </button>
+            <button id="btn-levels" class="btn btn-secondary" type="button">BÖLÜMLER</button>
+          </div>
+          <div class="menu-stats">
+            <div class="stat-pill">
+              <span>TOPLAM YILDIZ</span>
+              <strong><b id="menu-stars">0</b><i>/ 72</i></strong>
+            </div>
+            <div class="stat-pill">
+              <span>AÇIK BÖLÜM</span>
+              <strong><b id="menu-progress">1</b><i>/ 24</i></strong>
+            </div>
+          </div>
+          <ul class="menu-tips">
+            <li><span class="tip-icon tip-jump" aria-hidden="true">▲</span><div><b>ZIPLA</b><small>Diken, testere ve oklardan atla.</small></div></li>
+            <li><span class="tip-icon tip-slide" aria-hidden="true">➤</span><div><b>KAY</b><small>Yüksek okların altından geç, hız kazan.</small></div></li>
+            <li><span class="tip-icon tip-warn" aria-hidden="true">!</span><div><b>UYARIYA BAK</b><small>Kırmızı parlama = tuzak birazdan fırlayacak.</small></div></li>
+          </ul>
+          <p class="menu-foot">
+            <span class="hint-desktop">A / D veya ← → koş · W / Boşluk zıpla · S / ↓ kay · R baştan al</span>
+            <span class="hint-touch">Alttaki butonlarla koş, zıpla ve kay</span>
+          </p>
+        </div>
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+            <path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+            <path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>4 KRALLIK</span><span>24 BÖLÜM</span><span>SONSUZ KULE</span></div>
+      </section>
+
+      <!-- ============================ LEVEL SELECT =========================== -->
+      <section id="level-select" class="overlay overlay-levels" hidden aria-label="Bölüm seçimi">
+        <div class="levels-panel">
+          <header class="levels-head">
+            <div>
+              <p class="eyebrow">HARİTA</p>
+              <h2>BÖLÜMLER</h2>
+            </div>
+            <button id="btn-levels-close" class="btn btn-ghost" type="button">GERİ</button>
+          </header>
+          <div id="levels-scroll" class="levels-scroll"></div>
+          <footer class="levels-foot">
+            <span>Yıldızlar en iyi denemene göre kaydedilir.</span>
+            <strong id="levels-total">0 / 72 ★</strong>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =============================== PAUSE ============================== -->
+      <section id="pause" class="overlay overlay-modal" hidden aria-label="Oyun duraklatıldı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">DURAKLATILDI</span>
+          <h2>MOLA</h2>
+          <p class="modal-desc">Tuzaklar bekliyor; sen hazır olunca devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">DEVAM ET <kbd>P</kbd></button>
+            <button id="btn-restart" class="btn btn-secondary" type="button">BÖLÜMÜ BAŞTAN AL</button>
+            <div class="modal-row">
+              <button id="btn-pause-levels" class="btn btn-text" type="button">BÖLÜMLER</button>
+              <button id="btn-pause-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== COMPLETE ============================ -->
+      <section id="complete" class="overlay overlay-modal" hidden aria-label="Bölüm tamamlandı">
+        <div class="modal-card complete-card">
+          <span class="modal-eyebrow" id="complete-eyebrow">BÖLÜM TAMAMLANDI</span>
+          <h2 id="complete-title">ZAFER!</h2>
+          <div id="complete-stars" class="complete-stars" aria-label="Yıldızlar">
+            <span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="modal-desc" id="complete-desc">Harika! Sıradaki bölüm seni bekliyor.</p>
+          <div class="complete-stats">
+            <div class="cstat"><span>ÖLÜM</span><strong id="complete-deaths">0</strong></div>
+            <div class="cstat"><span>SÜRE</span><strong id="complete-time">0:00.0</strong></div>
+            <div class="cstat"><span>BÖLÜM</span><strong id="complete-level">1 / 24</strong></div>
+          </div>
+          <div class="modal-actions complete-actions">
+            <button id="btn-next" class="btn btn-primary" type="button"><span id="btn-next-label">SONRAKİ BÖLÜM</span> <kbd>ENTER</kbd></button>
+            <div class="modal-row">
+              <button id="btn-replay" class="btn btn-secondary" type="button">TEKRAR OYNA</button>
+              <button id="btn-complete-levels" class="btn btn-text" type="button">BÖLÜMLER</button>
+              <button id="btn-complete-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>WebGL başlatılamadı</h1>
+        <p>Bu oyun için WebGL2 destekleyen güncel bir tarayıcı gerekiyor. Lütfen Chrome, Safari veya Firefox'un son sürümünü dene.</p>
+      </div>
+    </main>
+  </body>
+</html>

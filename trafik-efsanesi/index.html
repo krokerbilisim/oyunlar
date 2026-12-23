@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#140d22" />
+    <meta
+      name="description"
+      content="Trafik Efsanesi — gün batımı sahil otobanında geçen, tarayıcıda oynanan 3D sonsuz trafik yarışı. Kil payı geçiş yap, nitro topla, rekoru kır."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1233'/%3E%3Cpath d='M10 44h44l-5-13-9-8H26l-9 8z' fill='%23ff6a2a'/%3E%3Ccircle cx='21' cy='45' r='6' fill='%23140d22' stroke='%23ffd166' stroke-width='3'/%3E%3Ccircle cx='43' cy='45' r='6' fill='%23140d22' stroke='%23ffd166' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <title>Trafik Efsanesi — Gün Batımı Otobanı</title>
+    <script type="module" crossorigin src="./assets/index-CqNGn9n7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BMLvQA2J.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-touch="false">
+      <canvas
+        id="game-canvas"
+        tabindex="0"
+        aria-label="Trafik Efsanesi 3D oyun alanı: gün batımında dört şeritli sahil otobanı"
+      ></canvas>
+
+      <div id="fx-vignette" aria-hidden="true"></div>
+      <div id="fx-speed" aria-hidden="true"></div>
+      <div id="fx-damage" aria-hidden="true"></div>
+      <div id="fx-flash" aria-hidden="true"></div>
+
+      <!-- ============================== HUD ============================== -->
+      <section id="hud" aria-label="Oyun göstergeleri">
+        <div class="hud-top">
+          <div class="hud-score">
+            <span class="hud-label">SKOR</span>
+            <strong id="score-value">0</strong>
+            <div class="hud-sub">
+              <span>REKOR <b id="best-value">0</b></span>
+              <span class="hud-coins"><i class="coin-dot" aria-hidden="true"></i><b id="coin-value">0</b></span>
+            </div>
+          </div>
+
+          <div class="hud-speedo" id="speedo">
+            <svg class="speedo-svg" viewBox="0 0 240 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="speed-gradient" x1="0%" y1="100%" x2="100%" y2="60%">
+                  <stop offset="0%" stop-color="#5ce9ff" />
+                  <stop offset="38%" stop-color="#ffd166" />
+                  <stop offset="72%" stop-color="#ff8a3d" />
+                  <stop offset="100%" stop-color="#ff3f4f" />
+                </linearGradient>
+              </defs>
+              <path class="speedo-track" d="M 30 131 A 94 94 0 1 1 210 131" />
+              <path id="speed-arc" class="speedo-arc" d="M 30 131 A 94 94 0 1 1 210 131" />
+              <g class="speedo-ticks">
+                <line x1="35" y1="122" x2="45" y2="118" />
+                <line x1="60" y1="68" x2="70" y2="75" />
+                <line x1="108" y1="37" x2="110" y2="49" />
+                <line x1="132" y1="37" x2="130" y2="49" />
+                <line x1="180" y1="68" x2="170" y2="75" />
+                <line x1="205" y1="122" x2="195" y2="118" />
+              </g>
+            </svg>
+            <div class="speedo-readout">
+              <strong id="speed-value">0</strong>
+              <span>KM/S</span>
+            </div>
+            <div class="nitro-wrap" id="nitro-wrap">
+              <div class="nitro-head">
+                <span id="nitro-label">NİTRO</span>
+                <span class="nitro-hint hint-desktop">BOŞLUK</span>
+                <span class="nitro-hint hint-touch">BASILI TUT</span>
+              </div>
+              <div class="nitro-track" role="progressbar" aria-label="Nitro doluluğu" aria-valuemin="0" aria-valuemax="100" id="nitro-track">
+                <div id="nitro-fill" class="nitro-fill"></div>
+                <div class="nitro-ticks" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="hud-distance"><strong id="distance-value">0</strong><span>M</span></div>
+            <div class="hud-level"><span id="level-value">BÖLGE 1</span><i id="level-name">SAHİL YOLU</i></div>
+            <div class="hud-buttons">
+              <button id="btn-pause" class="icon-btn" type="button" aria-label="Duraklat (P)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+              </button>
+              <button id="btn-mute" class="icon-btn" type="button" aria-label="Sesi kapat (M)">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+                  <path class="stroke" d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" />
+                  <path class="stroke" d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="combo-badge" class="combo-badge">
+          <div class="combo-main"><span>×</span><strong id="combo-mult">1,0</strong></div>
+          <div class="combo-meta">
+            <span><b id="combo-count">0</b> SERİ</span>
+            <div class="combo-timer"><i id="combo-timer-fill"></i></div>
+          </div>
+        </div>
+
+        <div id="toasts" class="toasts" aria-live="polite"></div>
+
+        <div id="banner" class="banner" aria-live="polite">
+          <span class="banner-eyebrow">YENİ BÖLGE</span>
+          <strong id="banner-title">BÖLGE 2</strong>
+          <span id="banner-sub">PALMİYE VİRAJI</span>
+        </div>
+
+        <div class="hud-hints" id="desktop-hints" aria-hidden="true">
+          <span><kbd>A</kbd><kbd>D</kbd> DİREKSİYON</span>
+          <span><kbd>W</kbd> GAZ</span>
+          <span><kbd>S</kbd> FREN</span>
+          <span><kbd>BOŞLUK</kbd> NİTRO</span>
+        </div>
+      </section>
+
+      <!-- ========================= TOUCH CONTROLS ======================== -->
+      <div id="touch-controls" aria-label="Dokunmatik sürüş kontrolleri">
+        <div class="touch-steer">
+          <button id="btn-left" class="touch-btn steer-btn" type="button" aria-label="Sola dön">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button id="btn-right" class="touch-btn steer-btn" type="button" aria-label="Sağa dön">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="touch-action">
+          <button id="btn-brake" class="touch-btn brake-btn" type="button" aria-label="Fren">FREN</button>
+          <button id="btn-nitro" class="touch-btn nitro-btn" type="button" aria-label="Nitro">
+            <span class="nitro-btn-icon" aria-hidden="true">⚡</span>
+            <span>NİTRO</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================== MENU ============================= -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-content">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>GÜN BATIMI OTOBANI</p>
+          <h1 class="logo">
+            <span class="logo-top">TRAFİK</span>
+            <span class="logo-bottom">EFSANESİ</span>
+          </h1>
+          <p class="menu-desc">
+            Trafiğin dibinden süzül, <b>NİTRO</b> topla, seriyi büyüt.<br />
+            Tek çarpışma yolculuğu bitirir — rekor seni bekliyor.
+          </p>
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary" type="button">
+              <span>YARIŞA BAŞLA</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="menu-record">
+              <span>REKOR</span>
+              <strong id="menu-best">0</strong>
+              <small id="menu-best-distance">0 M</small>
+            </div>
+          </div>
+          <ul class="menu-tips">
+            <li>
+              <span class="tip-icon" aria-hidden="true">↔</span>
+              <div><b>KIL PAYI GEÇİŞ</b><small>Araçların dibinden geç: +puan, +nitro, +seri.</small></div>
+            </li>
+            <li>
+              <span class="tip-icon" aria-hidden="true">⚡</span>
+              <div><b>NİTRO</b><small>Dolunca boşluğa bas, 450 km/s'ye uç.</small></div>
+            </li>
+            <li>
+              <span class="tip-icon" aria-hidden="true">₺</span>
+              <div><b>ALTIN İZİ</b><small>Açık şeridi gösterir; topla, çarpanı katla.</small></div>
+            </li>
+          </ul>
+          <p class="menu-foot">
+            <span class="hint-desktop">KLAVYE: A / D · W GAZ · S FREN · BOŞLUK NİTRO · P MOLA</span>
+            <span class="hint-touch">DOKUNMATİK: ◀ ▶ DİREKSİYON · FREN · NİTRO</span>
+          </p>
+        </div>
+        <div class="menu-corner" aria-hidden="true">
+          <span>4 ŞERİT</span><span>SONSUZ YOL</span><span>TEK HAYAT</span>
+        </div>
+      </section>
+
+      <!-- ============================== PAUSE ============================ -->
+      <section id="pause" class="overlay overlay-modal" hidden aria-label="Oyun duraklatıldı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">DURAKLATILDI</span>
+          <h2>MOLA</h2>
+          <p class="modal-desc">Motor rolantide, otoban seni bekliyor.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">DEVAM ET <kbd>P</kbd></button>
+            <button id="btn-restart" class="btn btn-ghost" type="button">YENİDEN BAŞLA</button>
+            <button id="btn-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= GAME OVER ========================= -->
+      <section id="gameover" class="overlay overlay-modal" hidden aria-label="Oyun sonu">
+        <div class="modal-card gameover-card">
+          <span class="modal-eyebrow danger">ÇARPIŞMA</span>
+          <h2>YOL BURADA BİTTİ</h2>
+          <p class="modal-desc" id="gameover-desc">Trafiğin arasından süzülmek cesaret ister. Bir daha dene.</p>
+          <div id="new-record" class="record-badge" hidden>YENİ REKOR!</div>
+          <div class="gameover-score">
+            <span>SKOR</span>
+            <strong id="final-score">0</strong>
+            <small id="final-best">REKOR 0</small>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><span>MESAFE</span><strong id="final-distance">0 m</strong></div>
+            <div class="stat"><span>EN YÜKSEK HIZ</span><strong id="final-top-speed">0 km/s</strong></div>
+            <div class="stat"><span>EN İYİ SERİ</span><strong id="final-combo">0</strong></div>
+            <div class="stat"><span>KIL PAYI GEÇİŞ</span><strong id="final-near-miss">0</strong></div>
+            <div class="stat"><span>TOPLANAN ALTIN</span><strong id="final-coins">0</strong></div>
+            <div class="stat"><span>BÖLGE</span><strong id="final-level">1</strong></div>
+          </div>
+          <div class="modal-actions gameover-actions">
+            <button id="btn-retry" class="btn btn-primary" type="button">TEKRAR DENE <kbd>ENTER</kbd></button>
+            <button id="btn-garage" class="btn btn-text" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>WebGL başlatılamadı</h1>
+        <p>Bu oyun için WebGL2 destekleyen güncel bir tarayıcı gerekiyor. Lütfen Chrome, Safari veya Firefox'un son sürümünü deneyin.</p>
+      </div>
+    </main>
+  </body>
+</html>
