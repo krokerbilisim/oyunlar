@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -259,6 +259,7 @@
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
       .card.lime { --accent: #a3e635; --accent2: #ffd166; --accent-ink: #21330a; }
+      .card.aqua { --accent: #34d399; --accent2: #38bdf8; --accent-ink: #042f2e; }
 
       .media {
         position: relative;
@@ -528,7 +529,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Dokuz oyun, <span>tek tık.</span></h1>
+        <h1>On oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -544,13 +545,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card aqua" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./2048/" aria-label="2048 oyununu aç">
+              <img class="main" src="./assets/games/2048-main.jpg" alt="2048: 2048 küpüne ulaşmış renkli 4×4 tahta, skor ve hedef paneli" />
+              <img class="peek" src="./assets/games/2048-peek.jpg" alt="2048 Tebrikler penceresi ve konfeti" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>SAYI BİRLEŞTİRME</span><span>4×4</span><span>2048 HEDEFİ</span></div>
+            <h2>2048</h2>
+            <p class="desc">
+              Küpleri kaydır, aynı sayıları birleştir, 2048’e ulaş! Ok tuşları, WASD veya parmakla kaydırma;
+              10 adım geri al, rekor ve otomatik kayıt. 2048’den sonra 4096’yı hedefleyebilirsin.
+            </p>
+            <ul class="chips">
+              <li>2048 hedefi</li>
+              <li>10 adım geri al</li>
+              <li>Rekor &amp; otomatik kayıt</li>
+              <li>Klavye + dokunmatik</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./2048/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> Ok tuşları / W A S D kaydır · Z geri al · M ses<br /><b>Telefon:</b> Parmakla kaydır veya yön tuşlarına dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card lime" data-cats="yapi 3d">
           <div class="media">
             <a href="./kup-dunyasi/" aria-label="Küp Dünyası oyununu aç">
               <img class="main" src="./assets/games/kup-main.jpg" alt="Küp Dünyası: 3B adada renkli kale kulesi, ev, gölet ve küp paleti" />
               <img class="peek" src="./assets/games/kup-peek.jpg" alt="Küp Dünyası menüsü ve arkasında canlı 3D ada" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">YARATICI</span>
           </div>
           <div class="body">
             <div class="meta"><span>YARATICI 3D</span><span>KÜP ATÖLYESİ</span><span>14 BLOK</span></div>
@@ -844,7 +876,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>

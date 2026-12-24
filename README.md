@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan dokuz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **2048** (`2048/`) | Zeka & Strateji · Arcade | 4×4 sayı birleştirme bulmacası | Küpleri kaydır, aynı sayıları birleştir, 2048’e ulaş; “Devam Et” ile 4096+ hedefle. Ok tuşları / WASD / dokunmatik kaydırma + ekran yön tuşları, 10 adım geri al, skor + rekor, otomatik kayıt, 2048 kutlaması. Reklamsız. |
 | **Küp Dünyası** (`kup-dunyasi/`) | Yapı & Yaratıcılık · 3D | 3D voxel küp atölyesi (yaratıcı mod) | 12×12 adada 14 renkli küple kendi dünyanı inşa et: küp koy, kır, boya; fareyle/parmakla döndür ve yakınlaş. Geri al/ileri al, 9 kat yükseklik, otomatik kayıt ve başlangıç dünyası (küçük ev, gölet, ağaçlar). Reklamsız. |
 | **Satranç** (`satranc/`) | Zeka & Strateji · 2 Kişilik | Satranç (bilgisayara karşı 3 zorluk + aynı cihazda 2 kişi) | Tam satranç kuralları: rok, en passant, terfi, şah mat, pat, 50 hamle ve üç kez tekrar. Alfa-beta budamalı negamax yapay zekâ (Kolay/Orta/Zor), Türkçe hamle notasyonu, geri al, tahtayı çevir, istatistikler. Reklamsız. |
 | **Kelime Çarkı** (`kelime-carki/`) | Kelime · Zeka & Strateji | Harf çarkı + çapraz bulmaca | Çarktaki harflere dokunup kelimeyi yaz, çapraz bulmacayı doldur. 4 temada 24 bölüm, her bölümde 4 hedef + 2–3 bonus kelime, 3 ipucu hakkı ve toplam 72 yıldız. Fare, klavye veya dokunmatik; reklamsız. |
@@ -16,11 +17,19 @@ Bu depo, tarayıcıda oynanan dokuz oyunun yayınlanmış (statik) sürümünü 
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Dokuzu da **ücretsizdir**; sekizi statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Onu da **ücretsizdir**; dokuzu statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**2048**
+
+- Klavye: `↑ ↓ ← →` veya `W A S D` kaydır, `Z` son hamleyi geri al, `M` ses, `Esc` menü. Telefon/tablet: tahtada parmağınla kaydır veya ekrandaki yön tuşlarına dokun (ekran okuyucu için `aria-label`’lı düğmeler).
+- Kurallar: Klasik 2048 — aynı değerli iki küp çarpışınca birleşir ve toplamı skora eklenir; bir küp hamlede yalnızca bir kez birleşir (ör. `2 2 4` sola → `4 4`). Geçerli her hamleden sonra boş bir kareye %90 2, %10 4 doğar. Tahta dolar ve komşu eşit küp kalmazsa oyun biter.
+- Hedef: 2048 küpüne ilk ulaşıldığında konfetili “Tebrikler!” penceresi açılır; “Devam Et” ile 4096, 8192… hedeflenebilir. “Yeni Oyun” hamle yapılmışsa onay ister.
+- Geri al: son 10 hamle (tahta, skor, hamle sayısı, 2048 durumu) geri alınabilir; oyun sonu veya 2048 penceresinden de geri dönülebilir. Rekor düşmez.
+- Kayıt: `oyun-2048.state.v1` (tahta + skor + hamle + 2048 durumu + son 10 geri alma), `oyun-2048.best.v1`, `oyun-2048.stats.v1` (oynanan, 2048 sayısı, en iyi küp), `oyun-2048.settings.v1` (ses). Yarım kalan oyun yenilemede “Devam Et” ile sürer; biten oyun “OYUNA BAŞLA” ile yeni tahta açar.
 
 **Küp Dünyası**
 
@@ -86,7 +95,7 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
 
 - `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
-- `interstitial.everyLevels`: kaç bölümde/sıfırlamada bir reklam gösterileceği (Kelime Avı, Kelime Çarkı, Satranç ve Küp Dünyası'nda varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca, Küp Dünyası'nda her 3. "Başlangıç Dünyası / İnşaatı Temizle" onayında tetiklenir.
+- `interstitial.everyLevels`: kaç bölümde/sıfırlamada/başlatmada bir reklam gösterileceği (Kelime Avı, Kelime Çarkı, Satranç, Küp Dünyası ve 2048'de varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca, Küp Dünyası'nda her 3. "Başlangıç Dünyası / İnşaatı Temizle" onayında, 2048'de her 3. yeni oyun başlatmada (oyun 3, 6, 9…) tetiklenir.
 - `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
 - Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
 - Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
@@ -102,7 +111,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

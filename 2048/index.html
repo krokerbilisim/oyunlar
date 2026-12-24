@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#130e2e" />
+    <meta name="description" content="2048 — aynı sayıdaki küpleri birleştir, 4096, 8192 ve 2048 hedefine ulaş! Ok tuşları, WASD veya dokunmatik kaydırma; geri al, rekor ve otomatik kayıt. Reklamsız, ücretsiz, mobil uyumlu." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Crect x='8' y='8' width='48' height='48' rx='11' fill='%23ffd166'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='%233b2a00'%3E2048%3C/text%3E%3C/svg%3E" />
+    <title>2048 — Sayıları Birleştir, 2048’e Ulaş!</title>
+    <script type="module" crossorigin src="./assets/index-j9agM-X0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-yYnATlzi.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu">
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      <div id="fx-vignette" aria-hidden="true"></div>
+
+      <!-- ================================= HUD ================================= -->
+      <header id="hud" aria-label="Oyun bilgileri">
+        <div class="hud-inner">
+          <div class="hud-left">
+            <button id="btn-menu" class="round-btn" type="button" aria-label="Ana menüye dön" title="Ana menü">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="brand-text">
+              <strong class="brand-title">2048</strong>
+              <span class="brand-sub">SAYI BİRLEŞTİRME</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="score-box" id="score-box">
+              <span>SKOR</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div class="score-box best" id="best-box">
+              <span>🏆 REKOR</span>
+              <strong id="best-value">0</strong>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-undo" class="pill-btn" type="button" title="Son hamleyi geri al (Z)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10.5a5.5 5.5 0 0 1 0 11H12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)" /></svg>
+              <span>GERİ AL</span>
+            </button>
+            <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+            <button id="btn-new" class="pill-btn alt" type="button" title="Yeni oyun başlat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+              <span>YENİ OYUN</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- =============================== PLAY AREA ============================== -->
+      <section id="play-area" aria-label="2048 oyun alanı">
+        <div class="play-layout">
+          <div class="board-col">
+            <div class="board-card">
+              <div id="board" class="board" role="application" aria-label="2048 tahtası; küpleri kaydırmak için sürükle veya ok tuşlarını kullan">
+                <div class="board-bg" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div id="tiles" class="tiles"></div>
+              </div>
+            </div>
+            <p class="board-caption"><span class="cap-key">↑ ↓ ← →</span> veya <span class="cap-key">W A S D</span> · Dokunmatikte kaydır · <span class="cap-key">Z</span> geri al</p>
+            <div id="board-live" class="sr-only" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-col">
+            <section class="panel target-panel" aria-label="Hedef ilerlemesi">
+              <div class="panel-head"><span>HEDEF 2048</span><b id="target-state">YOLDA</b></div>
+              <div class="target-main">
+                <span class="target-tile" id="max-tile-badge">2</span>
+                <div class="target-meta">
+                  <small>EN BÜYÜK KÜPÜN</small>
+                  <strong id="max-tile-label">2</strong>
+                </div>
+              </div>
+              <div class="progress-track" id="progress-track" role="progressbar" aria-label="2048 hedefine ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-fill"></i></div>
+              <div class="milestones" id="milestones" aria-hidden="true"><span data-v="128">128</span><span data-v="256">256</span><span data-v="512">512</span><span data-v="1024">1024</span><span data-v="2048">2048</span></div>
+              <div class="target-stats">
+                <span>HAMLE <b id="moves-count">0</b></span>
+                <span>GERİ ALINABİLİR <b id="undo-count">0</b>/10</span>
+              </div>
+            </section>
+
+            <section class="panel dpad-panel" aria-label="Yön tuşları">
+              <div class="panel-head"><span>YÖN TUŞLARI</span><b>KAYDIR</b></div>
+              <div class="dpad">
+                <button class="dpad-btn up" type="button" data-dir="up" aria-label="Yukarı kaydır">↑</button>
+                <button class="dpad-btn left" type="button" data-dir="left" aria-label="Sola kaydır">←</button>
+                <span class="dpad-core" aria-hidden="true">2048</span>
+                <button class="dpad-btn right" type="button" data-dir="right" aria-label="Sağa kaydır">→</button>
+                <button class="dpad-btn down" type="button" data-dir="down" aria-label="Aşağı kaydır">↓</button>
+              </div>
+            </section>
+
+            <section class="panel help-panel" aria-label="Nasıl oynanır">
+              <div class="panel-head"><span>NASIL OYNANIR?</span><b>3 ADIM</b></div>
+              <div class="help-row">
+                <span class="help-tiles" aria-hidden="true"><i class="mini-tile v2">2</i><i class="plus">+</i><i class="mini-tile v2">2</i><i class="eq">=</i><i class="mini-tile v4">4</i></span>
+                <p>Aynı sayıdaki iki küp çarpışınca <b>birleşir</b>; yeni değer skoruna eklenir.</p>
+              </div>
+              <div class="help-row">
+                <span class="help-ico" aria-hidden="true">🧲</span>
+                <p>Kaydırdığın yöne bütün küpler kayar; her küp <b>hamlede yalnızca bir kez</b> birleşir.</p>
+              </div>
+              <div class="help-row">
+                <span class="help-ico" aria-hidden="true">✨</span>
+                <p>Her geçerli hamleden sonra boş bir kareye <b>2 ya da 4</b> doğar. Hamle kalmazsa oyun biter.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- ================================= MENU ================================ -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> SAYI BİRLEŞTİRME · ZEKA · REKLAMSIZ</p>
+          <h1 class="logo"><span class="logo-a">2048</span><span class="logo-b">SAYILARI BİRLEŞTİR</span></h1>
+          <p class="menu-desc">Küpleri kaydır, aynı sayıları birleştir, <b>2048’e ulaş</b>! Her hamlede yeni bir küp doğar; doğru sırayla hamle yap, seriyi büyüt ve rekorunu kır.</p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">OYUNA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">2 + 2 = 4 · HEDEF 2048</span>
+            </button>
+            <div class="menu-quick">
+              <button id="btn-menu-new" class="btn btn-secondary" type="button">✨ YENİ OYUN</button>
+            </div>
+          </div>
+          <div class="menu-stats" aria-label="İstatistikler">
+            <div class="stat-pill"><span>REKOR</span><strong id="menu-best">0</strong></div>
+            <div class="stat-pill"><span>OYNANAN</span><strong id="menu-played">0</strong></div>
+            <div class="stat-pill"><span>2048 SAYISI</span><strong id="menu-wins">0</strong></div>
+            <div class="stat-pill"><span>EN İYİ KÜP</span><strong id="menu-best-tile">2</strong></div>
+          </div>
+          <ul class="menu-tips">
+            <li><span class="tip-icon tile-ico v2" aria-hidden="true">2</span><div><b>KAYDIR VE BİRLEŞTİR</b><small>Ok tuşları, W A S D, ekrandaki yön tuşları ya da parmağınla kaydır. Aynı sayıdaki küpler çarpışınca toplanır: 2+2=4, 4+4=8…</small></div></li>
+            <li><span class="tip-icon tile-ico v8" aria-hidden="true">8</span><div><b>HER HAMLEDE YENİ KÜP</b><small>Geçerli her hamleden sonra boş bir kareye 2 ya da 4 doğar. Tahta dolmadan büyük sayıları köşede toplamaya çalış.</small></div></li>
+            <li><span class="tip-icon tile-ico v64" aria-hidden="true">64</span><div><b>HEDEF 2048, SONRA DAHA FAZLASI</b><small>2048’e ulaşınca kutlama gelir; “Devam Et” ile 4096, 8192 ve daha büyük küpleri hedefleyebilirsin.</small></div></li>
+            <li><span class="tip-icon tile-ico v2048" aria-hidden="true">↶</span><div><b>GERİ AL · REKOR · OTOMATİK KAYIT</b><small>Son 10 hamleyi geri alabilirsin (Z). Skor, rekor ve yarım kalan oyunun bu tarayıcıda saklanır.</small></div></li>
+          </ul>
+          <p class="menu-foot">Klavye: ↑ ↓ ← → / W A S D kaydır · Z geri al · M ses · Esc menü &nbsp;·&nbsp; Telefon: parmağınla kaydır veya yön tuşlarına dokun</p>
+        </div>
+
+        <div class="menu-visual" aria-hidden="true">
+          <div class="demo-card">
+            <div class="demo-head"><span>HEDEF</span><b>2048</b></div>
+            <div class="demo-grid">
+              <span class="demo-tile v2">2</span><span class="demo-tile v4">4</span><span class="demo-tile v8">8</span><span class="demo-tile v16">16</span>
+              <span class="demo-tile v32">32</span><span class="demo-tile v64">64</span><span class="demo-tile v128">128</span><span class="demo-tile v256">256</span>
+              <span class="demo-tile v512">512</span><span class="demo-tile v1024">1024</span><span class="demo-tile v2048 hot">2048</span><span class="demo-tile empty"></span>
+              <span class="demo-tile empty"></span><span class="demo-tile v2">2</span><span class="demo-tile empty"></span><span class="demo-tile v4">4</span>
+            </div>
+            <div class="demo-caption"><span>HEDEF!</span> 2048’e ulaş, sonra 4096’yı dene.</div>
+          </div>
+        </div>
+
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>4×4</span><span>GERİ AL</span><span>OTOMATİK KAYIT</span></div>
+      </section>
+
+      <!-- ================================= WIN ================================= -->
+      <section id="win-modal" class="overlay overlay-modal" hidden aria-label="2048 hedefine ulaşıldı">
+        <div class="modal-card win-card">
+          <span class="modal-eyebrow">HEDEF TAMAMLANDI</span>
+          <div class="win-tile" aria-hidden="true">2048</div>
+          <h2>TEBRİKLER!</h2>
+          <p class="modal-desc"><b>2048</b> küpüne ulaştın! İstersen buradan devam edip 4096, 8192 ve daha büyük küpleri hedefleyebilirsin.</p>
+          <div class="modal-stats">
+            <div class="mstat"><span>SKOR</span><strong id="win-score">0</strong></div>
+            <div class="mstat"><span>HAMLE</span><strong id="win-moves">0</strong></div>
+            <div class="mstat"><span>EN BÜYÜK</span><strong>2048</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-win-continue" class="btn btn-primary" type="button">DEVAM ET <kbd>ENTER</kbd></button>
+            <button id="btn-win-new" class="btn btn-secondary" type="button">YENİ OYUN</button>
+            <button id="btn-win-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== GAME OVER ============================== -->
+      <section id="over-modal" class="overlay overlay-modal" hidden aria-label="Oyun bitti">
+        <div class="modal-card over-card">
+          <span class="modal-eyebrow">HAMLE KALMADI</span>
+          <div class="over-icon" aria-hidden="true">🧩</div>
+          <h2>OYUN BİTTİ</h2>
+          <p class="modal-desc" id="over-desc">Tahta doldu ve birleşecek küp kalmadı. Bir daha dene!</p>
+          <div class="modal-stats">
+            <div class="mstat"><span>SKOR</span><strong id="over-score">0</strong></div>
+            <div class="mstat"><span>EN BÜYÜK KÜP</span><strong id="over-max">2</strong></div>
+            <div class="mstat"><span>HAMLE</span><strong id="over-moves">0</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-over-retry" class="btn btn-primary" type="button">TEKRAR DENE <kbd>ENTER</kbd></button>
+            <button id="btn-over-undo" class="btn btn-secondary" type="button">↶ SON HAMLEYİ GERİ AL</button>
+            <button id="btn-over-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ CONFIRM =============================== -->
+      <section id="confirm-modal" class="overlay overlay-modal" hidden aria-label="Yeni oyun onayı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">YENİ OYUN</span>
+          <h2>EMİN MİSİN?</h2>
+          <p class="modal-desc" id="confirm-desc">Şu anki oyunun silinecek ve yeni bir tahta açılacak.</p>
+          <div class="modal-actions">
+            <button id="confirm-yes" class="btn btn-primary" type="button">EVET, YENİ OYUN</button>
+            <button id="confirm-no" class="btn btn-secondary" type="button">VAZGEÇ</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>
