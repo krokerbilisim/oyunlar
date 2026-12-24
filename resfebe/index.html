@@ -7,8 +7,8 @@
     <meta name="description" content="Resfebe: yazılı harflerin arasına karışan resimleri okuyup kelimeyi bulduğun resimli kelime bulmaca. Bilişim, Günlük Yaşam, Mutfak & Lezzet, Doğa & Hayvanlar ve Meslekler ve Ustalar (ters okuma, sayı kartları, çoklu resim) olmak üzere 8 kategoride 160 resfebe. Ücretsiz, reklamsız, mobil uyumlu." />
     <title>Resfebe — Resimlerle Kelime Bulmaca + Sonsuz Mod + Online Düello (160 Resfebe, Ters Okuma, Sayılar, Çoklu Resim)</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ffd166'%3ER%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-2jLw0m1t.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CYPK5eI8.css">
+    <script type="module" crossorigin src="./assets/index-DvEYmPGn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Tapom5T2.css">
   </head>
   <body>
     <div id="app" data-screen="menu">
@@ -108,6 +108,19 @@
           </section>
 
           <!-- ============================= OYUN ============================= -->
+          <!-- ============================= ZORLUK KADEMELERİ ============================= -->
+          <section id="screen-tiers" class="screen" aria-label="Zorluk kademeleri" hidden>
+            <div class="tiers-wrap">
+              <div class="tiers-head">
+                <span class="chip">🏆 ZORLUK KADEMELERİ</span>
+                <h2>Hangi kademedesin?</h2>
+                <p>Her kademede 200+ tariflik havuzun o zorluk aralığından 20 karışık resfebe gelir. Kademe yükseldikçe kelimeler uzar; ters okuma (↺), sayı kartı, “?” bölgesi ve şaşırtmaca harfler artar.</p>
+              </div>
+              <div id="tier-grid" class="tier-grid"></div>
+              <p class="tiers-note">Kademe yıldızların ayrı saklanır; bir kademeyi bitirince yeni turda sıra yepyeni karışır. Online odada da kategori ve zorluk seçebilirsin!</p>
+            </div>
+          </section>
+
           <section id="screen-play" class="screen" aria-label="Oyun" hidden>
             <div class="play">
               <div class="play-head">
@@ -165,7 +178,38 @@
                 <div class="online-cards">
                   <article class="online-card-box gold">
                     <h3>🏠 Oda Kur</h3>
-                    <p>Oda kodu oluştur, arkadaşına gönder. O da girince maç otomatik başlar.</p>
+                    <p>Oda kodu oluştur, arkadaşına gönder. Kategori ve zorluk seç; o da girince maç otomatik başlar.</p>
+                    <div class="online-selects">
+                      <label>Kategori
+                        <select id="online-cat-select" aria-label="Oda kategorisi">
+                          <option value="all">🎲 Tümü (Karışık)</option>
+                          <option value="bilisim">💻 Bilişim</option>
+                          <option value="gunluk">🏠 Günlük Yaşam</option>
+                          <option value="mutfak">🍽️ Mutfak &amp; Lezzet</option>
+                          <option value="doga">🌿 Doğa &amp; Hayvanlar</option>
+                          <option value="meslekler">🛠️ Meslekler</option>
+                          <option value="ters">🔄 Ustalar: Ters Okuma</option>
+                          <option value="sayilar">🔢 Ustalar: Sayılar</option>
+                          <option value="cokluresim">🖼️ Ustalar: Çoklu Resim</option>
+                          <option value="matematik">📐 Matematik</option>
+                          <option value="fen">🔬 Fen Bilimleri</option>
+                          <option value="turkce">📖 Türkçe</option>
+                          <option value="sosyal">🌍 Sosyal Bilgiler</option>
+                          <option value="ingilizce">🇬🇧 İngilizce</option>
+                        </select>
+                      </label>
+                      <label>Zorluk
+                        <select id="online-tier-select" aria-label="Oda zorluk kademesi">
+                          <option value="all">Tümü</option>
+                          <option value="demir">🌱 Demir (En Kolay)</option>
+                          <option value="bronz">🥉 Bronz (Kolay)</option>
+                          <option value="gumus">🥈 Gümüş (Orta)</option>
+                          <option value="altin">🥇 Altın (Zor)</option>
+                          <option value="elmas">💎 Elmas (Çok Zor)</option>
+                          <option value="usta">👑 Usta (Ultra Usta)</option>
+                        </select>
+                      </label>
+                    </div>
                     <button id="online-create" class="btn btn-primary" type="button">ODA KUR →</button>
                   </article>
                   <article class="online-card-box">
@@ -204,6 +248,7 @@
                   <div class="online-round" id="online-round">TUR 1 / 6</div>
                   <div class="online-pill opp"><span>RAKİP</span><b id="online-opp-score">0</b><em id="online-opp-count">0 / 6</em></div>
                 </div>
+                <p id="online-setup" class="online-setup">🎲 Tümü · Zorluk: Tümü</p>
                 <div id="online-rebus" class="rebus" role="img" aria-label="Resfebe"></div>
                 <div class="hint-line">
                   <span class="hint-tag">İPUCU</span>
