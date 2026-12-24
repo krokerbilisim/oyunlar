@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan altı oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan yedi oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Kelime Çarkı** (`kelime-carki/`) | Kelime · Zeka & Strateji | Harf çarkı + çapraz bulmaca | Çarktaki harflere dokunup kelimeyi yaz, çapraz bulmacayı doldur. 4 temada 24 bölüm, her bölümde 4 hedef + 2–3 bonus kelime, 3 ipucu hakkı ve toplam 72 yıldız. Fare, klavye veya dokunmatik; reklamsız. |
 | **Çiz Bakalım** (`https://cizim.kerimhoca.com.tr/`) | Çok Oyunculu · Zeka & Strateji | Çok oyunculu çizim & tahmin (2–12 oyuncu) | Öğretmen oda açar, öğrenciler ad + 4 haneli kodla katılır. Sırayla çiz, doğru tahmin eden puan kazansın. 5 kelime kategorisi, serbest sohbet yok, reklamsız. Yerel ağda AIO sunucusu (Node) + online Pi sunucusu. |
 | **Tuzak Kaçışı 2D** (`tuzak-2d/`) | Aksiyon · Macera · Arcade | 2D kostümlü koşu (tek dokunuşla zıpla) | Zıpla, her bölümdeki 3 yıldızı topla, saklanan dikenlerden, gökten düşen bloklardan, testerelerden ve çukurlardan kaç. 24 bölüm, 8 farklı dünya teması, mini harita ve yıldızlarla açılan 8 kostüm. Reklamsız. |
 | **Sınıf Koşusu** (`sinif-kosusu/`) | Aksiyon · 3D · Zeka & Strateji | 3D kalabalık koşusu (kapı yarışı) | Doğru kapıları seç (+ / × / − / ÷), öğrenci ekibini büyüt, Kalem’den Projeksiyon’a silahını yükselt ve Büyük Soru’yu yen. 12 bölüm, okul ve bölük temaları, reklamsız. |
@@ -13,11 +14,18 @@ Bu depo, tarayıcıda oynanan altı oyunun yayınlanmış (statik) sürümünü 
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Altısı da **ücretsizdir**; beş statik oyun kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Yedisi de **ücretsizdir**; altı statik oyun kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Kelime Çarkı**
+
+- Fare/dokunmatik: Çarktaki harflere sırayla dokun; kelime tamamlanınca bulmacaya yerleşir. `GERİ` son harfi siler, `KARIŞTIR` çarkı yeniden dizer.
+- Klavye: Harfleri yaz (Türkçe karakterler dahil), `Backspace` son harfi sil, `P` / `Esc` mola, `M` ses, `Enter` sonraki bölüm.
+- Bonus kelimeler: Aynı harflerle bulmaca dışında kelime türet; bulunan bonuslar yıldızı silmez. `İPUCU` en kısa kalan hedef kelimeyi açar ve 1 yıldız siler (bölüm başına 3 hak).
+- İlerleme `kelime-carki.progress.v1` anahtarıyla tarayıcıda saklanır; bölüm 1'den 24'e sırayla açılır.
 
 **Çiz Bakalım (çok oyunculu)**
 
@@ -59,14 +67,14 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
 
 - `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
-- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı'nda varsayılan 3).
+- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı ve Kelime Çarkı'nda varsayılan 3; Kelime Çarkı'nda "Sonraki Bölüm" geçişinde tetiklenir).
 - `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
 - Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
 - Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
 
 ## Teknik
 
-- Oyunlar Three.js, Vite ve TypeScript ile geliştirildi; tüm 3D modeller, dokular, shader'lar, parçacıklar ve sesler kodla (prosedürel) üretildi.
+- Oyunlar Vite ve TypeScript ile geliştirildi; 3D oyunlar Three.js, 2D oyunlar Canvas 2D / DOM kullanır. Tüm modeller, dokular, shader'lar, parçacıklar ve sesler kodla (prosedürel) üretildi.
 - Bu depodaki `trafik-efsanesi/` ve `tuzak-kacisi/` klasörleri oyunların derlenmiş statik çıktılarıdır (`dist/`), GitHub Pages ve herhangi bir statik web sunucusunda (nginx, Apache, Caddy, Raspberry Pi) doğrudan çalışır.
 - Yollar göreli (`./`) olduğu için hem alan adı kökünde hem alt klasörde çalışır.
 
@@ -75,7 +83,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

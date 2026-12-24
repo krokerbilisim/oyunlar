@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "provider": "adsense",
+  "adsense": {
+    "client": "ca-pub-5292922112029264",
+    "interstitialSlot": "",
+    "rewardedSlot": ""
+  },
+  "interstitial": {
+    "everyLevels": 3,
+    "minSeconds": 5
+  },
+  "rewarded": {
+    "enabled": true,
+    "seconds": 8,
+    "dailyLimit": 5
+  },
+  "house": {
+    "enabled": true,
+    "kicker": "SPONSOR",
+    "title": "Bilişim Dersliği destekçisi",
+    "text": "Bu alan okul kulübü, veli veya yerel işletme sponsorları için ayrılmıştır.",
+    "link": "",
+    "linkText": ""
+  }
+}
