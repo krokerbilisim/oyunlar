@@ -1,22 +1,29 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan beş oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan altı oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Çiz Bakalım** (`https://cizim.kerimhoca.com.tr/`) | Çok Oyunculu · Zeka & Strateji | Çok oyunculu çizim & tahmin (2–12 oyuncu) | Öğretmen oda açar, öğrenciler ad + 4 haneli kodla katılır. Sırayla çiz, doğru tahmin eden puan kazansın. 5 kelime kategorisi, serbest sohbet yok, reklamsız. Yerel ağda AIO sunucusu (Node) + online Pi sunucusu. |
 | **Tuzak Kaçışı 2D** (`tuzak-2d/`) | Aksiyon · Macera · Arcade | 2D kostümlü koşu (tek dokunuşla zıpla) | Zıpla, her bölümdeki 3 yıldızı topla, saklanan dikenlerden, gökten düşen bloklardan, testerelerden ve çukurlardan kaç. 24 bölüm, 8 farklı dünya teması, mini harita ve yıldızlarla açılan 8 kostüm. Reklamsız. |
 | **Sınıf Koşusu** (`sinif-kosusu/`) | Aksiyon · 3D · Zeka & Strateji | 3D kalabalık koşusu (kapı yarışı) | Doğru kapıları seç (+ / × / − / ÷), öğrenci ekibini büyüt, Kalem’den Projeksiyon’a silahını yükselt ve Büyük Soru’yu yen. 12 bölüm, okul ve bölük temaları, reklamsız. |
 | **Tuzak Kaçışı** (`tuzak-kacisi/`) | Macera · 3D | 3D / 2.5D, bölüm bölümlü koşu-kaçış | Tam koşarken rastgele çıkan diken, tavan bloğu, testere, ok, çöken köprü ve ters kontrol tuzaklarından kaç; 24 bölüm + Sonsuz Kule. |
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Beşi de **kurulum gerektirmez**, **ücretsizdir** ve **mobil + masaüstü** uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Altısı da **ücretsizdir**; beş statik oyun kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Çiz Bakalım (çok oyunculu)**
+
+- Canlı (online): `https://cizim.kerimhoca.com.tr/` — Pi üzerindeki Node oda sunucusu (systemd: `ciz-bakalim`, port 8095, Cloudflare Tunnel).
+- Yerel sınıf sunucusu: `ciz-bakalim/local-package/` (veya `paylasim/ciz-bakalim-yerel-sunucu.zip`) → öğretmen AIO'sunda `baslat.bat` / `baslat.sh`; öğrenciler `http://<öğretmen-IP>:8080` adresini açar (Veyon ile tek tık). Ayrıntı: `OKUBENI.md`.
+- Akış: oda oluştur → 4 haneli kod → katıl → ayarlar (2–6 tur, 45–90 sn, 5 kategori) → başlat. Çizen 3 kelimeden seçer, 12 sn içinde seçmezse otomatik atanır; doğru tahmin eden erken + çok puan alır, çizen de puan kazanır. Yanlış tahminler yayınlanmaz, serbest sohbet yoktur.
 
 **Tuzak Kaçışı 2D**
 
