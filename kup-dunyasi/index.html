@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#8fd3ff" />
+    <meta name="description" content="Küp Dünyası — 14 renkli küple kendi adanı inşa et! Küp koy, kır, boya; kamerayı döndür, eserini otomatik kaydet. Ücretsiz, reklamsız, 3D yaratıcı küp atölyesi; bilgisayar ve dokunmatik uyumlu." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Cpath d='M32 9 54 20 32 31 10 20Z' fill='%23ffd166'/%3E%3Cpath d='M10 20 32 31 32 55 10 44Z' fill='%23ff8f6b'/%3E%3Cpath d='M54 20 32 31 32 55 54 44Z' fill='%23e06a4c'/%3E%3C/svg%3E" />
+    <title>Küp Dünyası — Hayalindeki Dünyayı Küplerle İnşa Et!</title>
+    <script type="module" crossorigin src="./assets/index-vbhGzNGX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChqRwt0c.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-tool="place">
+      <canvas id="scene" aria-label="Küp Dünyası 3B ada sahnesi"></canvas>
+      <div class="sky-glow" aria-hidden="true"></div>
+
+      <div id="webgl-error" class="webgl-error" hidden role="alert">
+        <div class="webgl-error-card">
+          <h2>3B sahne başlatılamadı</h2>
+          <p>Tarayıcın WebGL’i desteklemiyor ya da kapalı görünüyor. Güncel bir Chrome, Edge veya Firefox ile tekrar dene.</p>
+        </div>
+      </div>
+
+      <!-- ================================= HUD ================================= -->
+      <header id="hud" class="hud" aria-label="İnşa araçları">
+        <div class="hud-left glass">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 2.5 36 11 20 19.5 4 11Z" fill="#ffd166" /><path d="M4 11 20 19.5 20 37.5 4 29Z" fill="#ff8f6b" /><path d="M36 11 20 19.5 20 37.5 36 29Z" fill="#e06a4c" /></svg>
+          </span>
+          <div class="brand-text">
+            <strong>KÜP DÜNYASI</strong>
+            <small><span id="hud-count">0 küp</span> · <span id="save-state">Kaydedildi ✓</span></small>
+          </div>
+        </div>
+
+        <div class="toolbar glass" role="toolbar" aria-label="Araç seçimi">
+          <button id="tool-place" class="tool is-active" type="button" data-tool="place" aria-pressed="true" title="Küp yerleştir (1)">
+            <span class="tool-ico" aria-hidden="true">🧱</span><span class="tool-label">YERLEŞTİR</span><kbd>1</kbd>
+          </button>
+          <button id="tool-break" class="tool" type="button" data-tool="break" aria-pressed="false" title="Küp kır (2)">
+            <span class="tool-ico" aria-hidden="true">⛏️</span><span class="tool-label">KIR</span><kbd>2</kbd>
+          </button>
+          <button id="tool-paint" class="tool" type="button" data-tool="paint" aria-pressed="false" title="Küp boya (3)">
+            <span class="tool-ico" aria-hidden="true">🎨</span><span class="tool-label">BOYA</span><kbd>3</kbd>
+          </button>
+        </div>
+
+        <div class="hud-actions">
+          <div class="actions-group glass">
+            <button id="btn-undo" class="icon-btn" type="button" aria-label="Geri al (Z)" title="Geri al (Z)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10.5a5.5 5.5 0 0 1 0 11H12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)" /></svg>
+            </button>
+            <button id="btn-redo" class="icon-btn" type="button" aria-label="İleri al (Y)" title="İleri al (Y)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H9.5a5.5 5.5 0 0 0 0 11H12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)" /></svg>
+            </button>
+          </div>
+          <div class="actions-group glass">
+            <button id="btn-reset-cam" class="icon-btn" type="button" aria-label="Kamerayı sıfırla (R)" title="Kamerayı sıfırla (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v8.5h11V10M10 18.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button id="btn-mute" class="icon-btn icon-mute" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+            <button id="btn-menu" class="menu-btn" type="button" title="Menü">MENÜ</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="hint-bar" class="hint-bar glass" role="status" aria-live="polite">
+        <span id="hint-text">Küpün üstüne tıkla → yeni küp koyulur. Sürükle → kamerayı döndür.</span>
+      </div>
+
+      <div class="zoom-controls glass" aria-label="Kamera yakınlaştırma">
+        <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="Yakınlaştır" title="Yakınlaştır">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+        </button>
+        <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="Uzaklaştır" title="Uzaklaştır">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+
+      <section id="palette-bar" class="palette-bar glass" aria-label="Blok paleti">
+        <div class="palette-current">
+          <span id="current-swatch" class="current-swatch" aria-hidden="true"></span>
+          <div class="current-meta"><small>SEÇİLİ KÜP</small><strong id="current-block-name">Çimen</strong></div>
+        </div>
+        <div id="palette" class="palette" role="group" aria-label="Küp türleri"></div>
+      </section>
+
+      <div id="toast" class="toast glass" role="status" aria-live="polite" hidden></div>
+
+      <!-- ================================= MENÜ ================================ -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Küp Dünyası menüsü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YARATICI KÜP ATÖLYESİ · REKLAMSIZ</p>
+          <h1 class="logo"><span class="logo-a">KÜP</span><span class="logo-b">DÜNYASI</span></h1>
+          <p class="menu-desc">Hayalindeki dünyayı küplerle inşa et! <b>14 renkli küp</b>, üç araç ve kendi adan. Yerleştir, kır, boya; kamerayı döndür ve eserini <b>otomatik kaydet</b>.</p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">İNŞAATA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">KÜÇÜK EV · GÖLET · AĞAÇLAR</span>
+            </button>
+            <div class="menu-quick">
+              <button id="btn-menu-starter" class="btn btn-secondary" type="button">🏝️ BAŞLANGIÇ DÜNYASI</button>
+              <button id="btn-menu-clear" class="btn btn-secondary" type="button">🧹 İNŞAATI TEMİZLE</button>
+            </div>
+          </div>
+          <div class="menu-stats">
+            <div class="stat-pill"><span>ADA</span><strong>12×12</strong></div>
+            <div class="stat-pill"><span>KÜP TÜRÜ</span><strong>14</strong></div>
+            <div class="stat-pill"><span>ADADAKİ KÜP</span><strong><b id="menu-block-count">0</b><i>küp</i></strong></div>
+          </div>
+          <ul class="menu-tips">
+            <li><span class="tip-icon" aria-hidden="true">🧱</span><div><b>KÜP KOY</b><small>Bir küpün üstüne ya da yanına tıkla; seçili renkten yeni küp eklensin. Sağ tık (veya KIR aracı) küpü kaldırır.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🎨</span><div><b>BOYA VE GERİ AL</b><small>Boya aracıyla mevcut küpün rengini değiştir. Yanlış mı oldu? Geri Al (Z) ile adım adım geri dön.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🔄</span><div><b>KAMERAYI DÖNDÜR</b><small>Fareyle sürükle veya parmağını kaydır; tekerlek / iki parmakla yakınlaş. Eserinin her açıdan tadını çıkar!</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">💾</span><div><b>OTOMATİK KAYIT</b><small>Dünyan bu tarayıcıda saklanır; sayfayı kapatsan bile kaldığın yerden devam edersin.</small></div></li>
+          </ul>
+          <p class="menu-foot">Fare: sol tık küp koy · sağ tık kır · sürükle döndür · tekerlek yakınlaş · 1 / 2 / 3 araç · Z geri al · Y ileri al · R kamera · M ses</p>
+        </div>
+
+        <aside class="menu-side" aria-hidden="true">
+          <div class="live-tag glass"><i></i> CANLI 3D ADA</div>
+          <div class="menu-side-card glass">
+            <span class="side-card-title">HAYAL GÜCÜN SINIRI YOK</span>
+            <p>Ev yap, kule dik, köprü kur, bahçe tasarla… Ada senin, kurallar senin!</p>
+            <div class="side-chips"><span>14 küp türü</span><span>3 araç</span><span>Geri al</span><span>Otomatik kayıt</span></div>
+          </div>
+        </aside>
+
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+      </section>
+
+      <!-- ================================ ONAY ================================ -->
+      <section id="confirm" class="overlay overlay-modal" hidden aria-label="Dünyayı değiştir onayı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">DÜNYAYI DEĞİŞTİR</span>
+          <h2 id="confirm-title">BAŞLANGIÇ DÜNYASI?</h2>
+          <p class="modal-desc" id="confirm-desc">İnşa ettiğin küpler silinip başlangıçtaki ada geri yüklenecek.</p>
+          <div class="modal-actions">
+            <button id="confirm-yes" class="btn btn-primary" type="button">EVET, YÜKLE</button>
+            <button id="confirm-no" class="btn btn-secondary" type="button">VAZGEÇ</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>

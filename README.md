@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan sekiz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan dokuz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Küp Dünyası** (`kup-dunyasi/`) | Yapı & Yaratıcılık · 3D | 3D voxel küp atölyesi (yaratıcı mod) | 12×12 adada 14 renkli küple kendi dünyanı inşa et: küp koy, kır, boya; fareyle/parmakla döndür ve yakınlaş. Geri al/ileri al, 9 kat yükseklik, otomatik kayıt ve başlangıç dünyası (küçük ev, gölet, ağaçlar). Reklamsız. |
 | **Satranç** (`satranc/`) | Zeka & Strateji · 2 Kişilik | Satranç (bilgisayara karşı 3 zorluk + aynı cihazda 2 kişi) | Tam satranç kuralları: rok, en passant, terfi, şah mat, pat, 50 hamle ve üç kez tekrar. Alfa-beta budamalı negamax yapay zekâ (Kolay/Orta/Zor), Türkçe hamle notasyonu, geri al, tahtayı çevir, istatistikler. Reklamsız. |
 | **Kelime Çarkı** (`kelime-carki/`) | Kelime · Zeka & Strateji | Harf çarkı + çapraz bulmaca | Çarktaki harflere dokunup kelimeyi yaz, çapraz bulmacayı doldur. 4 temada 24 bölüm, her bölümde 4 hedef + 2–3 bonus kelime, 3 ipucu hakkı ve toplam 72 yıldız. Fare, klavye veya dokunmatik; reklamsız. |
 | **Çiz Bakalım** (`https://cizim.kerimhoca.com.tr/`) | Çok Oyunculu · Zeka & Strateji | Çok oyunculu çizim & tahmin (2–12 oyuncu) | Öğretmen oda açar, öğrenciler ad + 4 haneli kodla katılır. Sırayla çiz, doğru tahmin eden puan kazansın. 5 kelime kategorisi, serbest sohbet yok, reklamsız. Yerel ağda AIO sunucusu (Node) + online Pi sunucusu. |
@@ -15,11 +16,20 @@ Bu depo, tarayıcıda oynanan sekiz oyunun yayınlanmış (statik) sürümünü 
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Sekizi de **ücretsizdir**; yedisi statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Dokuzu da **ücretsizdir**; sekizi statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Küp Dünyası**
+
+- Fare: Sol tık = seçili küpten ekle (tıkladığın yüzün komşu karesine), sağ tık = küpü kır, sol tık + sürükle = kamerayı döndür, tekerlek = yakınlaş/uzaklaş. Boşlukta hayalet küp hedefi gösterir.
+- Dokunmatik: Tek dokunuş = seçili araçla işlem yap, parmakla sürükle = kamerayı döndür, iki parmakla = yakınlaş/uzaklaş. Sağ tık olmadığından kırmak için **KIR** aracını seç.
+- Araçlar: `YERLEŞTİR` (1), `KIR` (2), `BOYA` (3). Palet: 14 küp (Çimen, Toprak, Taş, Kum, Su, Ahşap, Yaprak, Tuğla, Cam, Altın, Kar, Mor, Pembe, Turuncu).
+- Klavye: `1/2/3` araç, `Z` geri al, `Y` ileri al, `R` kamera sıfırla, `M` ses, `Esc` menü. Düğmeler: geri al, ileri al, kamera sıfırla, ses, menü, `+` / `−` zoom.
+- Dünya: zemin katmanı (12×12 çimen/kum/su göleti) sabittir; üstteki 1–9. katmanlara küp koyulur. Başlangıç dünyası 54 küplük küçük ev, iki ağaç, gölet ve çiçeklerden oluşur. Menüden **Başlangıç Dünyası** yüklenebilir veya **İnşaatı Temizle** ile tüm inşa edilen küpler kaldırılır (zemin kalır).
+- Kayıt: her düzenlemeden sonra `kup-dunyasi.world.v1` anahtarına otomatik kaydedilir; araç/palet/ses ayarları `kup-dunyasi.settings.v1` içinde tutulur. Sayfa yenilense bile ada ve ilerleme korunur.
 
 **Satranç**
 
@@ -76,7 +86,7 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
 
 - `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
-- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı, Kelime Çarkı ve Satranç'ta varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca tetiklenir.
+- `interstitial.everyLevels`: kaç bölümde/sıfırlamada bir reklam gösterileceği (Kelime Avı, Kelime Çarkı, Satranç ve Küp Dünyası'nda varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca, Küp Dünyası'nda her 3. "Başlangıç Dünyası / İnşaatı Temizle" onayında tetiklenir.
 - `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
 - Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
 - Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
@@ -92,7 +102,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 
