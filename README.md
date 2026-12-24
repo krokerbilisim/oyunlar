@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan yedi oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan sekiz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Satranç** (`satranc/`) | Zeka & Strateji · 2 Kişilik | Satranç (bilgisayara karşı 3 zorluk + aynı cihazda 2 kişi) | Tam satranç kuralları: rok, en passant, terfi, şah mat, pat, 50 hamle ve üç kez tekrar. Alfa-beta budamalı negamax yapay zekâ (Kolay/Orta/Zor), Türkçe hamle notasyonu, geri al, tahtayı çevir, istatistikler. Reklamsız. |
 | **Kelime Çarkı** (`kelime-carki/`) | Kelime · Zeka & Strateji | Harf çarkı + çapraz bulmaca | Çarktaki harflere dokunup kelimeyi yaz, çapraz bulmacayı doldur. 4 temada 24 bölüm, her bölümde 4 hedef + 2–3 bonus kelime, 3 ipucu hakkı ve toplam 72 yıldız. Fare, klavye veya dokunmatik; reklamsız. |
 | **Çiz Bakalım** (`https://cizim.kerimhoca.com.tr/`) | Çok Oyunculu · Zeka & Strateji | Çok oyunculu çizim & tahmin (2–12 oyuncu) | Öğretmen oda açar, öğrenciler ad + 4 haneli kodla katılır. Sırayla çiz, doğru tahmin eden puan kazansın. 5 kelime kategorisi, serbest sohbet yok, reklamsız. Yerel ağda AIO sunucusu (Node) + online Pi sunucusu. |
 | **Tuzak Kaçışı 2D** (`tuzak-2d/`) | Aksiyon · Macera · Arcade | 2D kostümlü koşu (tek dokunuşla zıpla) | Zıpla, her bölümdeki 3 yıldızı topla, saklanan dikenlerden, gökten düşen bloklardan, testerelerden ve çukurlardan kaç. 24 bölüm, 8 farklı dünya teması, mini harita ve yıldızlarla açılan 8 kostüm. Reklamsız. |
@@ -14,11 +15,19 @@ Bu depo, tarayıcıda oynanan yedi oyunun yayınlanmış (statik) sürümünü v
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Yedisi de **ücretsizdir**; altı statik oyun kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Sekizi de **ücretsizdir**; yedisi statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Satranç**
+
+- Fare/dokunmatik: Önce kendi taşına, sonra yeşil noktalı hedef kareye dokun. Turuncu halka = taş yakalama, altın kare = seçili taş, sarı kareler = son hamle. Piyon son sıraya ulaşınca terfi penceresinden Vezir / Kale / Fil / At seçilir.
+- Menü: **Bilgisayara Karşı** (Kolay = 1 yarı hamle + gürültü, Orta = 2, Zor = 4 yarı hamle + sessizlik araması) veya **Aynı Cihazda 2 Kişi**; taş rengi Beyaz/Siyah seçilebilir. 2 kişide beyaz altta başlar, tahta istenirse çevrilir.
+- Düğmeler: `GERİ AL` (AI modunda son iki hamleyi, 2 kişide son hamleyi alır; oyun bittiyse sonucu geri açar), `YENİ OYUN`, tahtayı çevir, ses (`M`), ana menü. `Esc` terfi penceresini kapatır / oyun sonu ekranından menüye döner.
+- Kurallar: şah çekme, şah mat, pat, kısa/uzun rok (şah tehdit altındayken veya geçiş karesi tehditliyken yasak), en passant, terfi, 50 hamle kuralı, yetersiz materyal ve üç kez tekrar berabere.
+- İstatistikler (galibiyet/beraberlik/yenilgi) ve ayarlar `satranc.settings.v1` / `satranc.stats.v1` anahtarlarıyla tarayıcıda saklanır.
 
 **Kelime Çarkı**
 
@@ -67,7 +76,7 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
 
 - `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
-- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı ve Kelime Çarkı'nda varsayılan 3; Kelime Çarkı'nda "Sonraki Bölüm" geçişinde tetiklenir).
+- `interstitial.everyLevels`: kaç bölümde bir bölüm arası reklam gösterileceği (Kelime Avı, Kelime Çarkı ve Satranç'ta varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca tetiklenir.
 - `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
 - Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
 - Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
@@ -83,7 +92,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

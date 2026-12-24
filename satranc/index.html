@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#100b28" />
+    <meta name="description" content="Satranç — bilgisayara karşı Kolay, Orta ve Zor seviyelerde ya da aynı cihazda iki kişi oyna. Rok, en passant, terfi, şah mat, Türkçe hamle notasyonu; reklamsız, ücretsiz, mobil uyumlu." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Cpath d='M32 11v14M25 16h14' stroke='%23ffd166' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 49c0-11 5-18 15-21 10 3 15 10 15 21z' fill='%23fff6e6'/%3E%3Crect x='13' y='48' width='38' height='8' rx='4' fill='%23ff7a59'/%3E%3C/svg%3E" />
+    <title>Satranç — Zeka Düellosu: Bilgisayara Karşı veya İki Kişi</title>
+    <script type="module" crossorigin src="./assets/index-CcLvJDtY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ei3aUVMA.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-mode="ai" data-difficulty="medium">
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      <div id="fx-vignette" aria-hidden="true"></div>
+
+      <!-- ================================= HUD ================================= -->
+      <section id="hud" aria-label="Oyun bilgileri">
+        <div class="hud-inner">
+          <div class="hud-left">
+            <button id="btn-menu" class="round-btn" type="button" aria-label="Ana menüye dön" title="Ana menü">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="hud-title">
+              <span class="hud-chip" id="hud-mode-chip">🤖 BİLGİSAYARA KARŞI</span>
+              <strong id="hud-level">ORTA</strong>
+            </div>
+          </div>
+          <div class="hud-center">
+            <span id="hud-status" class="status-pill" role="status" aria-live="polite">
+              <i class="status-dot" aria-hidden="true"></i>
+              <span id="hud-status-text">Sıra: Beyaz</span>
+            </span>
+          </div>
+          <div class="hud-right">
+            <button id="btn-undo" class="pill-btn" type="button" title="Son hamleyi geri al">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10.5a5.5 5.5 0 0 1 0 11H12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)" /></svg>
+              <span>GERİ AL</span>
+            </button>
+            <button id="btn-flip" class="round-btn" type="button" aria-label="Tahtayı çevir" title="Tahtayı çevir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v14M7 4 4 7.5M7 4l3 3.5M17 20V6M17 20l-3-3.5M17 20l3-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button id="btn-new" class="pill-btn alt" type="button" title="Yeni oyun başlat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+              <span>YENİ OYUN</span>
+            </button>
+            <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== PLAY AREA ============================== -->
+      <section id="play-area" aria-label="Satranç oyun alanı">
+        <div class="play-layout">
+          <div class="board-stack">
+            <div class="player-card" id="player-top">
+              <span class="player-avatar" id="avatar-top" aria-hidden="true"></span>
+              <div class="player-meta">
+                <strong id="name-top">Siyah · Bilgisayar</strong>
+                <small id="sub-top">Zor</small>
+              </div>
+              <div class="captured" id="captured-top" aria-label="Alınan taşlar"></div>
+              <span class="adv" id="adv-top" hidden></span>
+              <i class="turn-dot" aria-hidden="true"></i>
+            </div>
+
+            <div class="board-frame">
+              <div id="board" class="board" role="group" aria-label="Satranç tahtası; taşına dokun, hedef kareye dokun"></div>
+              <div id="check-flash" class="check-flash" aria-hidden="true"></div>
+            </div>
+
+            <div class="player-card" id="player-bottom">
+              <span class="player-avatar" id="avatar-bottom" aria-hidden="true"></span>
+              <div class="player-meta">
+                <strong id="name-bottom">Beyaz · Sen</strong>
+                <small id="sub-bottom">Zor</small>
+              </div>
+              <div class="captured" id="captured-bottom" aria-label="Alınan taşlar"></div>
+              <span class="adv" id="adv-bottom" hidden></span>
+              <i class="turn-dot" aria-hidden="true"></i>
+            </div>
+
+            <p id="hint-line" class="hint-line" role="status" aria-live="polite">Taşına dokun; yeşil noktalar gidebileceğin kareleri gösterir.</p>
+          </div>
+
+          <aside class="side-col">
+            <section class="panel history-panel" aria-label="Hamle geçmişi">
+              <div class="panel-head">
+                <span>HAMLELER</span>
+                <b id="move-count">0 hamle</b>
+              </div>
+              <div id="move-history" class="move-history" aria-live="polite">
+                <p class="hist-empty">Henüz hamle yok. İlk hamleyi yap!</p>
+              </div>
+            </section>
+            <section class="panel info-panel" aria-label="Nasıl oynanır">
+              <div class="info-row"><span class="info-ico dot" aria-hidden="true"></span><p><b>Yeşil nokta:</b> taşını götürebileceğin boş kare.</p></div>
+              <div class="info-row"><span class="info-ico ring" aria-hidden="true"></span><p><b>Turuncu halka:</b> oradaki taşı alabilirsin.</p></div>
+              <div class="info-row"><span class="info-ico star" aria-hidden="true">✦</span><p><b>Altın kare:</b> seçtiğin taş; son hamle de sarı iz bırakır.</p></div>
+              <div class="info-row"><span class="info-ico check" aria-hidden="true">!</span><p><b>Kırmızı şah:</b> şah tehdit altında. Şahı korumayı unutma!</p></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================= MENU ================================ -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> SATRANÇ · ZEKA DÜELLOSU · REKLAMSIZ</p>
+          <h1 class="logo">
+            <span class="logo-a">SATRANÇ</span>
+            <span class="logo-b">ZEKA DÜELLOSU</span>
+          </h1>
+          <p class="menu-desc">Bilgisayara karşı zorluk seviyeni seç ya da arkadaşınla <b>aynı cihazda</b> sırayla oyna. Kurallar tam: rok, en passant, terfi, şah mat ve pat!</p>
+
+          <div class="mode-tabs" role="tablist" aria-label="Oyun modu">
+            <button id="tab-ai" class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="ai">
+              <span class="mode-ico" aria-hidden="true">🤖</span>
+              <span><b>BİLGİSAYARA KARŞI</b><small>Kolay · Orta · Zor</small></span>
+            </button>
+            <button id="tab-2p" class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="2p">
+              <span class="mode-ico" aria-hidden="true">👥</span>
+              <span><b>AYNI CİHAZDA 2 KİŞİ</b><small>Arkadaşınla sırayla oyna</small></span>
+            </button>
+          </div>
+
+          <div id="ai-options" class="option-group">
+            <div class="option-block">
+              <span class="option-label">ZORLUK SEVİYESİ</span>
+              <div class="chips-row" id="difficulty-chips">
+                <button class="choice" type="button" data-diff="easy"><b>KOLAY</b><small>Yeni başlayanlar</small></button>
+                <button class="choice is-active" type="button" data-diff="medium"><b>ORTA</b><small>Dengeli rakip</small></button>
+                <button class="choice" type="button" data-diff="hard"><b>ZOR</b><small>Hesap makinesi gibi</small></button>
+              </div>
+            </div>
+            <div class="option-block">
+              <span class="option-label">TAŞ RENGİN</span>
+              <div class="chips-row" id="color-chips">
+                <button class="choice color-choice is-active" type="button" data-color="w"><span class="mini-disc light" aria-hidden="true"></span><span><b>BEYAZ</b><small>İlk hamleyi sen yaparsın</small></span></button>
+                <button class="choice color-choice" type="button" data-color="b"><span class="mini-disc dark" aria-hidden="true"></span><span><b>SİYAH</b><small>Önce bilgisayar oynar</small></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="two-player-note" class="two-note" hidden>
+            <span aria-hidden="true">👥</span>
+            <p><b>İki kişi, tek cihaz:</b> Beyaz altta başlar. Sırayla taşına dokunup hedef kareyi seç. Oyun sırasında tahtayı çevirebilir, yanlış hamleyi geri alabilirsin.</p>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-start-label">BİLGİSAYARA KARŞI OYNA</span>
+              <span class="btn-sub" id="btn-start-sub">ORTA · BEYAZ TAŞLAR</span>
+            </button>
+            <div class="menu-stats" aria-label="Bilgisayara karşı istatistikler">
+              <div class="stat-pill"><span>GALİBİYET</span><strong id="stat-wins">0</strong></div>
+              <div class="stat-pill"><span>BERABERE</span><strong id="stat-draws">0</strong></div>
+              <div class="stat-pill"><span>YENİLGİ</span><strong id="stat-losses">0</strong></div>
+            </div>
+          </div>
+
+          <ul class="menu-tips">
+            <li><span class="tip-icon" aria-hidden="true">♟</span><div><b>TAŞINA DOKUN, HEDEFİ SEÇ</b><small>Önce kendi taşına, sonra yeşil noktalı kareye dokun. Yanlış kareye dokunmak hamle yapmaz.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">♜</span><div><b>ROK · EN PASSANT · TERFİ</b><small>Şahınla kalen arası boşsa ve şah tehdit altında değilse rok yapabilirsin. Piyon son sıraya ulaşınca vezir, kale, fil ya da at olur.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">♛</span><div><b>ŞAH MAT VE PAT</b><small>Şahın tehdit altındayken kurtulamıyorsa şah mat olur. Hamle kalmadıysa ama şah tehdit altında değilse oyun patla berabere biter.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">↶</span><div><b>GERİ AL VE İPUCU</b><small>Yanlış hamleyi “Geri Al” ile düzelt. Bilgisayara karşı oynarken hamle sırası gelince tahta kilitlenir, bilgisayar düşünür.</small></div></li>
+          </ul>
+          <p class="menu-foot">Fare, dokunmatik veya klavye ile oyna · M ses · Ayarlar ve istatistikler bu tarayıcıda saklanır</p>
+        </div>
+
+        <div class="menu-visual" aria-hidden="true">
+          <div class="demo-card">
+            <div class="demo-head"><span>SATRANÇ TAHTASI</span><b>ZEKA DÜELLOSU</b></div>
+            <div class="demo-board" id="demo-board"></div>
+            <div class="demo-foot">
+              <span class="demo-badge">MINIMAX YAPAY ZEKÂ</span>
+              <span class="demo-badge alt">TAM KURALLAR</span>
+              <span class="demo-badge alt">TÜRKÇE NOTASYON</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>3 ZORLUK</span><span>2 MOD</span><span>TAM KURALLAR</span></div>
+      </section>
+
+      <!-- =============================== PROMOTION ============================== -->
+      <section id="promotion" class="overlay overlay-modal" hidden aria-label="Piyon terfisi">
+        <div class="modal-card promo-card">
+          <span class="modal-eyebrow">PİYON SON SIRAYA ULAŞTI</span>
+          <h2>TERFİ SEÇ</h2>
+          <p class="modal-desc">Piyonun hangi taşa dönüşsün? Vezir en güçlüsüdür; bazen at da işe yarar!</p>
+          <div class="promo-grid" id="promo-grid">
+            <button class="promo-choice" type="button" data-promo="5"><span class="promo-piece" id="promo-q"></span><b>VEZİR</b><small>En güçlü</small></button>
+            <button class="promo-choice" type="button" data-promo="4"><span class="promo-piece" id="promo-r"></span><b>KALE</b><small>Düz gider</small></button>
+            <button class="promo-choice" type="button" data-promo="3"><span class="promo-piece" id="promo-b"></span><b>FİL</b><small>Çapraz gider</small></button>
+            <button class="promo-choice" type="button" data-promo="2"><span class="promo-piece" id="promo-n"></span><b>AT</b><small>L şeklinde zıplar</small></button>
+          </div>
+          <button id="btn-promo-cancel" class="btn btn-text" type="button">VAZGEÇ</button>
+        </div>
+      </section>
+
+      <!-- =============================== GAME OVER ============================== -->
+      <section id="gameover" class="overlay overlay-modal" hidden aria-label="Oyun bitti">
+        <div class="modal-card over-card">
+          <span class="modal-eyebrow" id="over-eyebrow">ŞAH MAT!</span>
+          <div class="over-icon" id="over-icon" aria-hidden="true">🏆</div>
+          <h2 id="over-title">KAZANDIN!</h2>
+          <p class="modal-desc" id="over-desc">Harika bir oyun!</p>
+          <div class="over-stats">
+            <div class="ostat"><span>HAMLE</span><strong id="over-moves">0</strong></div>
+            <div class="ostat"><span>ALINAN TAŞ</span><strong id="over-captures">0</strong></div>
+            <div class="ostat"><span>MOD</span><strong id="over-mode">AI</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-again" class="btn btn-primary" type="button"><span id="btn-again-label">TEKRAR OYNA</span> <kbd>ENTER</kbd></button>
+            <button id="btn-undo-over" class="btn btn-secondary" type="button">↶ SON HAMLEYİ GERİ AL</button>
+            <button id="btn-over-menu" class="btn btn-text" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>
