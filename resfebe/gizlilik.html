@@ -42,10 +42,10 @@
     <span class="badge">Resfebe · Gizlilik Politikası</span>
     <h1>Gizlilik Politikası</h1>
     <p class="lead">Resfebe — resimli kelime bulmaca (web sitesi ve Android / iOS mobil uygulaması)</p>
-    <p>Son güncelleme: 24 Aralık 2026 · Geliştirici: Kerim Hoca · Bilişim Dersliği (<a href="https://kerimhoca.com.tr">kerimhoca.com.tr</a>)</p>
+    <p>Son güncelleme: 24 Aralık 2026 (Online Düello eklendi) · Geliştirici: Kerim Hoca · Bilişim Dersliği (<a href="https://kerimhoca.com.tr">kerimhoca.com.tr</a>)</p>
 
     <div class="ok">
-      <strong>Kısa özet:</strong> Resfebe hiçbir kişisel veri toplamaz, saklamaz veya üçüncü kişilerle paylaşmaz. Reklam, analitik ve izleme yoktur. Oyun çevrimdışı çalışır; ilerlemen yalnızca kendi cihazında tutulur.
+      <strong>Kısa özet:</strong> Resfebe hiçbir kişisel veri toplamaz, saklamaz veya üçüncü kişilerle paylaşmaz. Reklam, analitik ve izleme yoktur. Tek oyunculu modlar çevrimdışı çalışır; ilerlemen yalnızca kendi cihazında tutulur. Online Düello’da oyun doğrudan iki cihaz arasında bağlanır; hesap açılmaz, oyun verisi kaydedilmez.
     </div>
 
     <div class="card">
@@ -61,10 +61,11 @@
       <p>Bu bilgiler sunucularımıza gönderilmez; uygulamayı kaldırdığınızda, tarayıcı verilerini temizlediğinizde veya cihaz ayarlarından uygulama verilerini sildiğinizde tamamen silinir.</p>
 
       <h2>3. İnternet erişimi ve üçüncü taraflar</h2>
-      <p>Uygulama tamamen çevrimdışı çalışır. Reklam ağı, analitik aracı, sosyal medya eklentisi, ödeme sistemi veya üçüncü taraf yazılım geliştirme kiti (SDK) içermez. Bu nedenle hiçbir veri üçüncü taraflarla paylaşılmaz.</p>
+      <p>Tek oyunculu modlar (kategoriler, Sonsuz Mod) tamamen çevrimdışı çalışır. Reklam ağı, analitik aracı, sosyal medya eklentisi, ödeme sistemi veya izleme amaçlı yazılım geliştirme kiti (SDK) içermez.</p>
+      <p><strong>Online Düello (isteğe bağlı):</strong> Oda koduyla ya da hızlı eşleşmeyle oynanan çok oyunculu mod internet gerektirir. İki cihazın birbirini bulması için açık kaynak <strong>PeerJS</strong> kütüphanesinin ücretsiz bulut sinyalleşme sunucusu kullanılır; oyun verisi (sorular, puanlar, cevaplar) doğrudan iki cihaz arasında WebRTC veri kanalıyla iletilir. Bu sırada yalnızca bağlantının kurulması için gereken geçici teknik bilgiler (rastgele oda kimliği, IP adresi ve bağlantı zamanı) işlenir; bunlar tarafımızca kaydedilmez, hesapla ilişkilendirilmez ve reklam amacıyla kullanılmaz. Oda kodu yalnızca aynı maça katılmak içindir.</p>
 
       <h2>4. İzinler</h2>
-      <p>Mobil uygulama kamera, mikrofon, konum, kişiler, depolama veya bildirim gibi hassas izinler istemez. Web sürümü yalnızca sayfanın çalışması için gerekli dosyaları yükler.</p>
+      <p>Mobil uygulama kamera, mikrofon, konum, kişiler veya bildirim gibi hassas izinler istemez. İnternet izni yalnızca isteğe bağlı Online Düello modu için kullanılır; tek oyunculu modlar internetsiz çalışır. Web sürümü yalnızca sayfanın çalışması için gerekli dosyaları yükler.</p>
 
       <h2>5. Çocukların gizliliği</h2>
       <p>Kişisel veri toplanmadığı ve reklam gösterilmediği için Resfebe her yaştan ve özellikle çocuklar için güvenlidir. Ebeveynler, uygulama verilerini cihaz ayarlarından diledikleri zaman silebilir.</p>
@@ -81,7 +82,7 @@
 
     <hr />
     <h2>English summary</h2>
-    <p><strong>Resfebe</strong> (word puzzle game, web and mobile) collects <strong>no personal data</strong>, has no ads, no analytics and no third-party SDKs. Game progress (stars, endless levels, sound setting) is stored only locally on your device via <code>localStorage</code> and is removed when you delete the app or clear browser data. The app works offline and requests no sensitive permissions. Contact: via <a href="https://kerimhoca.com.tr">kerimhoca.com.tr</a>.</p>
+    <p><strong>Resfebe</strong> (word puzzle game, web and mobile) collects <strong>no personal data</strong>, has no ads, no analytics and no tracking SDKs. Game progress (stars, endless levels, sound setting) is stored only locally on your device via <code>localStorage</code> and is removed when you delete the app or clear browser data. Single-player modes work fully offline and request no sensitive permissions. The optional <strong>Online Duel</strong> mode uses the free PeerJS cloud signaling server only to connect two devices; game data flows directly between the devices over WebRTC, no account is created and no game data is stored on a server. Contact: via <a href="https://kerimhoca.com.tr">kerimhoca.com.tr</a>.</p>
     <footer>© 2026 Resfebe · Bilişim Dersliği · kerimhoca.com.tr</footer>
   </main>
 </body>
