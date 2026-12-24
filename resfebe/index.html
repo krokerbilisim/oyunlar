@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#130e2e" />
+    <meta name="description" content="Resfebe: yazılı harflerin arasına karışan resimleri okuyup kelimeyi bulduğun resimli kelime bulmaca. Bilişim, Günlük Yaşam, Mutfak & Lezzet, Doğa & Hayvanlar ve Meslekler kategorilerinde 60 resfebe. Ücretsiz, reklamsız, mobil uyumlu." />
+    <title>Resfebe — Resimlerle Kelime Bulmaca (Bilişim Dahil 60 Resfebe)</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23ffd166'%3ER%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-D4SujX3W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-272Vyv-E.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu">
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div class="shell">
+        <header class="topbar">
+          <button id="btn-back" class="round-btn" type="button" aria-label="Geri dön" title="Geri (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="brand">
+            <span class="brand-kicker" id="top-kicker">RESİMLİ KELİME BULMACA</span>
+            <strong class="brand-name" id="top-title">Resfebe</strong>
+          </div>
+          <div class="top-right">
+            <div class="pill star-pill" title="Toplam yıldız">
+              <span aria-hidden="true">⭐</span>
+              <strong id="total-stars">0</strong>
+              <span class="pill-max" id="total-stars-max">/ 180</span>
+            </div>
+            <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main>
+          <!-- ============================= MENÜ ============================= -->
+          <section id="screen-menu" class="screen" aria-label="Ana menü">
+            <div class="hero">
+              <p class="eyebrow"><i aria-hidden="true"></i> RESME BAK, HARFLERİ OKU, KELİMEYİ BUL</p>
+              <h1 class="logo"><span class="logo-a">RESFEBE</span> <span class="logo-b">ATÖLYESİ</span></h1>
+              <p class="lead">
+                Yazılı harflerin arasına karışan <b>resimleri</b> oku, heceleri birleştir, gizli kelimeyi bul!
+                Örnek: <span class="mini-rebus" aria-label="kar resmi ve DEŞ yazısı"><span class="mini-pic" aria-hidden="true">❄️</span><b>DEŞ</b></span> → <b>KARDEŞ</b>.
+                <b>Bilişim</b> dahil beş kategoride 60 resimli resfebe seni bekliyor.
+              </p>
+              <div class="hero-stats">
+                <div class="stat"><span>ÇÖZÜLEN</span><strong id="menu-solved">0 / 60</strong></div>
+                <div class="stat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 180</strong></div>
+                <div class="stat"><span>KATEGORİ</span><strong>5</strong></div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>Kategori seç</h2>
+              <em>Her kategoride 12 resfebe</em>
+            </div>
+            <div id="category-grid" class="cat-grid"></div>
+
+            <section class="how" aria-label="Nasıl oynanır">
+              <div class="section-head">
+                <h2>Nasıl oynanır?</h2>
+                <em>3 adımda resfebe ustası ol</em>
+              </div>
+              <div class="how-grid">
+                <article class="how-card">
+                  <span class="how-no">1</span>
+                  <h3>Resmi oku</h3>
+                  <p>Her resmin bir adı var: <b>❄️ = kar</b>, <b>✋ = el</b>, <b>🍯 = bal</b>, <b>🌙 = ay</b>… Yazılı harflerle birlikte sırayla oku: <b>❄️ + DEŞ = KARDEŞ</b>, <b>✋ + MA = ELMA</b>, <b>🍯 + IK = BALIK</b>.</p>
+                </article>
+                <article class="how-card">
+                  <span class="how-no">2</span>
+                  <h3>Harfleri diz</h3>
+                  <p>Harf bankasındaki taşlara dokunarak (bilgisayarda klavyeyle de yazabilirsin) cevabı boşluklara yerleştir. Cevap dolunca otomatik kontrol edilir; yanlışsa son harf bankaya döner.</p>
+                </article>
+                <article class="how-card">
+                  <span class="how-no">3</span>
+                  <h3>Yıldızları topla</h3>
+                  <p>Hiç ipucu almadan ve hata yapmadan çözersen <b>3 yıldız</b> kazanırsın. 💡 ipucu bir harfi açar, 🔀 karıştır bankayı düzenler. Toplam 180 yıldızı toplayabilir misin?</p>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <!-- ============================= BÖLÜMLER ============================= -->
+          <section id="screen-levels" class="screen" aria-label="Bölüm seçimi" hidden>
+            <div class="cat-hero" id="cat-hero">
+              <span class="cat-hero-icon" id="cat-hero-icon" aria-hidden="true">💻</span>
+              <div class="cat-hero-text">
+                <p class="eyebrow" id="cat-hero-tag">TEKNOLOJİ &amp; OKUL</p>
+                <h1 id="cat-hero-name">Bilişim</h1>
+                <p id="cat-hero-desc">Klavye, laptop, e-posta…</p>
+              </div>
+              <div class="cat-hero-side">
+                <div class="cat-progress"><strong id="cat-solved">0 / 12</strong><span>çözülen</span></div>
+                <div class="cat-progress"><strong id="cat-stars">0 / 36</strong><span>yıldız</span></div>
+                <button id="btn-continue" class="btn btn-primary" type="button">
+                  <span id="btn-continue-label">BAŞLA</span>
+                  <em id="btn-continue-sub">1. RESFEBE</em>
+                </button>
+              </div>
+            </div>
+            <div id="level-grid" class="level-grid" aria-label="Resfebe bölümleri"></div>
+            <p class="note">Bölümler sırayla açılır. Çözdüğün bir bölümü tekrar oynayıp yıldızını yükseltebilirsin.</p>
+          </section>
+
+          <!-- ============================= OYUN ============================= -->
+          <section id="screen-play" class="screen" aria-label="Oyun" hidden>
+            <div class="play">
+              <div class="play-head">
+                <span class="chip" id="play-cat-chip">💻 BİLİŞİM</span>
+                <span class="chip ghost" id="play-num">RESFEBE 1 / 12</span>
+                <span class="chip gold" id="play-stars" aria-label="Kazanılacak yıldız">★★★</span>
+              </div>
+
+              <div id="rebus" class="rebus" role="img" aria-label="Resfebe"></div>
+
+              <div class="hint-line">
+                <span class="hint-tag">İPUCU</span>
+                <p id="hint-text">…</p>
+                <span class="meta-chip" id="meta-letters">4 harf</span>
+              </div>
+
+              <div class="answer-block">
+                <div class="answer-label"><span>CEVAP</span><em id="answer-count">0 / 4 harf</em></div>
+                <div id="slots" class="slots" aria-label="Cevap harfleri"></div>
+              </div>
+
+              <div class="bank-block">
+                <div class="answer-label"><span>HARF BANKASI</span><em>Fazladan harfler şaşırtmacadır</em></div>
+                <div id="bank" class="bank" aria-label="Harf bankası"></div>
+              </div>
+
+              <div class="controls">
+                <button id="btn-hint" class="btn btn-chip" type="button" title="Bir harf aç (yıldızı azaltır)"><span>💡 İPUCU</span><em id="hint-count">2</em></button>
+                <button id="btn-clear" class="btn btn-chip" type="button" title="Son harfi geri al (Backspace)"><span>⌫ SİL</span></button>
+                <button id="btn-shuffle" class="btn btn-chip" type="button" title="Harfleri karıştır"><span>🔀 KARIŞTIR</span></button>
+              </div>
+
+              <div class="play-foot">
+                <div class="formula-card is-locked" id="formula-card">
+                  <h2>ÇÖZÜM</h2>
+                  <p id="formula-text">Resfebeyi çözünce formül burada görünecek.</p>
+                </div>
+                <div class="side-actions">
+                  <button id="btn-levels" class="btn btn-ghost" type="button">← BÖLÜMLER</button>
+                  <button id="btn-next" class="btn btn-primary" type="button" hidden>SONRAKİ →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">Bilişim Dersliği · reklamsız, ücretsiz · ilerlemen yalnızca bu tarayıcıda saklanır.</footer>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- ============================= KAZANDIN PENCERESİ ============================= -->
+      <div id="win-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Resfebe çözüldü">
+        <div class="modal win-modal">
+          <p class="modal-kicker" id="win-kicker">RESFEBE ÇÖZÜLDÜ!</p>
+          <div class="win-stars" id="win-stars" aria-hidden="true">★★★</div>
+          <h2 id="win-answer">CEVAP</h2>
+          <p class="formula" id="win-formula">…</p>
+          <p class="win-badge" id="win-badge" hidden>🏅 YENİ REKOR</p>
+          <p class="win-desc" id="win-desc"></p>
+          <div class="modal-actions">
+            <button id="btn-win-next" class="btn btn-primary" type="button">SONRAKİ RESFEBE →</button>
+            <button id="btn-win-levels" class="btn btn-ghost" type="button">BÖLÜMLERE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun yüklenemedi</h1>
+        <p>Sayfayı yenilemeyi dene.</p>
+      </div>
+    </div>
+
+  </body>
+</html>
