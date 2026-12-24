@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on bir oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Mayın Tarlası** (`mayin-tarlasi/`) | Zeka & Strateji · Arcade | 2D mayın temizleme bulmacası | Mayınlara basmadan tarlayı temizle: 3 zorluk (9×9/10, 12×12/25, 14×14/45 mayın), ilk tıklama güvenli (ilk kare ve çevresi boş), açılmış sayıya bayraklar sayıya eşitken tıklayınca çevreyi açma (chord), KAZ/BAYRAK modu, sağ tık ve F ile bayrak, klavye ile gezinme, süre + zorluk başına rekor, otomatik kayıt. Reklamsız. |
 | **2048** (`2048/`) | Zeka & Strateji · Arcade | 4×4 sayı birleştirme bulmacası | Küpleri kaydır, aynı sayıları birleştir, 2048’e ulaş; “Devam Et” ile 4096+ hedefle. Ok tuşları / WASD / dokunmatik kaydırma + ekran yön tuşları, 10 adım geri al, skor + rekor, otomatik kayıt, 2048 kutlaması. Reklamsız. |
 | **Küp Dünyası** (`kup-dunyasi/`) | Yapı & Yaratıcılık · 3D | 3D voxel küp atölyesi (yaratıcı mod) | 20×20 adada 15 renkli, prosedürel piksel dokulu küple (çim, toprak, taş, kum, su, planka, kütük, yaprak, tuğla, cam, altın, kar, mor, pembe, turuncu) kendi dünyanı inşa et: küp koy, kır, boya; fareyle/parmakla döndür ve yakınlaş. Kırılan küplerden parçacıklar uçar, yapraklar saydam deliklidir. Geri al/ileri al, 9 kat yükseklik, otomatik kayıt, 145 küplük başlangıç dünyası (kütük köşeli ev, camlar, kiremit çatı, gölet, üç ağaç). Reklamsız. |
 | **Satranç** (`satranc/`) | Zeka & Strateji · 2 Kişilik | Satranç (bilgisayara karşı 3 zorluk + aynı cihazda 2 kişi) | Tam satranç kuralları: rok, en passant, terfi, şah mat, pat, 50 hamle ve üç kez tekrar. Alfa-beta budamalı negamax yapay zekâ (Kolay/Orta/Zor), Türkçe hamle notasyonu, geri al, tahtayı çevir, istatistikler. Reklamsız. |
@@ -17,11 +18,19 @@ Bu depo, tarayıcıda oynanan on oyunun yayınlanmış (statik) sürümünü ve 
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Onu da **ücretsizdir**; dokuzu statik oyun olarak kurulum gerektirmez ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on oyun statik dosyalardan oluşur (kurulum gerektirmez) ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Mayın Tarlası**
+
+- Amaç: Mayınlara basmadan bütün güvenli kareleri aç. Zorluklar: Kolay 9×9 · 10 mayın, Orta 12×12 · 25 mayın, Zor 14×14 · 45 mayın.
+- Fare/dokunmatik: **KAZ** modunda gizli kareye tıkla/dokun (açılmış sayıya tıklamak, komşu bayrak sayısı o sayıya eşitse çevresini açar — chord). **BAYRAK** modunda gizli kareye tıkla/dokun. Her modda sağ tık bayrak koyar/kaldırır.
+- Klavye: Ok tuşları kareler arasında gezinir, `F` bayrak koyar/kaldırır, `Enter` / `Boşluk` seçili kareyi açar, `M` ses, `Esc` menü/onay kapatır.
+- İlk tıklama her zaman güvenlidir: mayınlar ilk açılıştan sonra yerleşir; ilk kare ve 8 komşusu mayınsız olur. Süre ilk açılışta başlar. Yanlış bayraklar kaybedince ❌ ile gösterilir.
+- Kayıt: `oyun-mayin.state.v1` (tahta, süre, zorluk), `oyun-mayin.best.v1` (zorluk başına en iyi süre), `oyun-mayin.stats.v1` (oynanan/kazanılan), `oyun-mayin.settings.v1` (zorluk, ses). Yarım kalan oyun yenilemede “Devam Et” ile sürer.
 
 **2048**
 
@@ -95,7 +104,7 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönetilir:
 
 - `ads.json` içindeki `enabled` varsayılan olarak `false`'tur; hiçbir reklam gösterilmez. AdSense incelemesi onaylandıktan sonra `true` yapılır, `adsense.interstitialSlot` / `rewardedSlot` alanlarına birim kimlikleri yazılır.
-- `interstitial.everyLevels`: kaç bölümde/sıfırlamada/başlatmada bir reklam gösterileceği (Kelime Avı, Kelime Çarkı, Satranç, Küp Dünyası ve 2048'de varsayılan 3). Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca, Küp Dünyası'nda her 3. "Başlangıç Dünyası / İnşaatı Temizle" onayında, 2048'de her 3. yeni oyun başlatmada (oyun 3, 6, 9…) tetiklenir.
+- `interstitial.everyLevels`: kaç bölümde/sıfırlamada/başlatmada bir reklam gösterileceği (Kelime Avı, Kelime Çarkı, Satranç, Küp Dünyası, 2048 ve Mayın Tarlası'nda varsayılan 3). Mayın Tarlası'nda her 3. yeni oyun başlatmada (oyun 3, 6, 9…) tetiklenir. Kelime Çarkı'nda "Sonraki Bölüm" geçişinde, Satranç'ta tamamlanan 3. oyundan sonra "Tekrar Oyna"ya basınca, Küp Dünyası'nda her 3. "Başlangıç Dünyası / İnşaatı Temizle" onayında, 2048'de her 3. yeni oyun başlatmada (oyun 3, 6, 9…) tetiklenir.
 - `rewarded`: isteğe bağlı ödüllü reklam (günlük sınır, saniye).
 - Reklam yüklenemez veya engellenirse oyun otomatik devam eder; ödüllü reklamda erken kapatma ödül vermez.
 - Önizleme: sayfa adresine `?reklam=1` eklenince sponsor kartıyla reklam katmanı açılır; `?reklam=0` kapatır.
@@ -111,7 +120,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 mayin-tarlasi kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

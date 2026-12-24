@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#130e2e" />
+    <meta name="description" content="Mayın Tarlası — ilk tıklaman güvenli! Kolay 9×9, Orta 12×12 ve Zor 14×14 tarlada mayınları bayrakla işaretle, sayıları oku, tüm güvenli kareleri aç ve en iyi süreni kır. Reklamsız, ücretsiz, mobil uyumlu." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e2e'/%3E%3Ccircle cx='30' cy='36' r='16' fill='%23ffd166'/%3E%3Cpath d='M30 14v8M20 22l6 6M40 22l-6 6' stroke='%23ff8f6b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='31' r='3.5' fill='%23fff6e6'/%3E%3C/svg%3E" />
+    <title>Mayın Tarlası — İlk Tıklaman Güvenli, Tarlayı Temizle!</title>
+    <script type="module" crossorigin src="./assets/index-DSbc0kUH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C6CrxWZx.css">
+  </head>
+  <body>
+    <main id="app" data-state="menu" data-mode="dig">
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      <div id="fx-vignette" aria-hidden="true"></div>
+
+      <!-- ================================= HUD ================================= -->
+      <header id="hud" aria-label="Oyun bilgileri">
+        <div class="hud-inner">
+          <div class="hud-left">
+            <button id="btn-menu" class="round-btn" type="button" aria-label="Ana menüye dön" title="Ana menü">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="brand-text">
+              <strong class="brand-title">MAYIN TARLASI</strong>
+              <span class="brand-sub"><span id="hud-difficulty">KOLAY</span> · <span id="hud-size">9×9</span> · <span id="hud-mines">10 mayın</span></span>
+            </div>
+          </div>
+          <div class="hud-right">
+            <button id="btn-new" class="pill-btn alt" type="button" title="Yeni oyun başlat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+              <span>YENİ OYUN</span>
+            </button>
+            <button id="btn-mute" class="round-btn icon-mute" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- =============================== PLAY AREA ============================== -->
+      <section id="play-area" aria-label="Mayın Tarlası oyun alanı">
+        <div class="play-layout">
+          <div class="board-col">
+            <div class="board-card">
+              <div class="board-top">
+                <div class="mode-switch" role="group" aria-label="Tıklama modu">
+                  <button id="mode-dig" class="mode-btn is-active" type="button" data-mode="dig" aria-pressed="true" title="Kareyi aç (sol tık)">⛏️ KAZ</button>
+                  <button id="mode-flag" class="mode-btn" type="button" data-mode="flag" aria-pressed="false" title="Bayrak koy (sağ tık / F)">🚩 BAYRAK</button>
+                </div>
+                <div class="counters">
+                  <div class="counter" title="Kalan mayın sayısı (mayınlar − bayraklar)">
+                    <span aria-hidden="true">🚩</span>
+                    <div><small>KALAN MAYIN</small><strong id="mine-count">10</strong></div>
+                  </div>
+                  <div class="counter time" title="Geçen süre">
+                    <span aria-hidden="true">⏱️</span>
+                    <div><small>SÜRE</small><strong id="timer-value">00:00</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="board-scroll">
+                <div id="board" class="board" style="--size:9" role="group" aria-label="Mayın Tarlası tahtası"></div>
+              </div>
+            </div>
+            <p id="hint-line" class="board-caption" role="status" aria-live="polite">İlk tıklaman güvenli: mayınlar ilk açılıştan sonra yerleşir. Rahatça başla!</p>
+            <div id="board-live" class="sr-only" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-col">
+            <section class="panel mission-panel" aria-label="Görev durumu">
+              <div class="panel-head"><span>GÖREV</span><b id="mission-state">HAZIR</b></div>
+              <div class="progress-track" id="progress-track" role="progressbar" aria-label="Temizlenen güvenli kare ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-fill"></i></div>
+              <div class="mission-stats">
+                <span>AÇILAN KARE <b id="safe-opened">0</b>/<b id="safe-total">71</b></span>
+                <span>BAYRAK <b id="flags-count">0</b>/<b id="mines-total">10</b></span>
+              </div>
+              <p class="mission-note" id="mission-note">İpucu: İlk açtığın kare ve çevresi her zaman mayınsızdır; büyük bir alan açılır.</p>
+            </section>
+
+            <section class="panel best-panel" aria-label="En iyi süreler">
+              <div class="panel-head"><span>EN İYİ SÜRELER</span><b>3 ZORLUK</b></div>
+              <ul id="best-list" class="best-list"></ul>
+            </section>
+
+            <section class="panel help-panel" aria-label="Nasıl oynanır">
+              <div class="panel-head"><span>NASIL OYNANIR?</span><b>3 ADIM</b></div>
+              <div class="help-row"><span class="help-ico" aria-hidden="true">⛏️</span><p><b>Kaz:</b> Sol tıkla (veya KAZ modunda dokun). Sayı, komşu 8 karede kaç mayın olduğunu söyler.</p></div>
+              <div class="help-row"><span class="help-ico" aria-hidden="true">🚩</span><p><b>Bayrak koy:</b> Sağ tıkla, <b>F</b> tuşuna bas ya da BAYRAK moduna geçip dokun. Bayraklar mayın sayacını azaltır.</p></div>
+              <div class="help-row"><span class="help-ico" aria-hidden="true">🧠</span><p><b>Mantık yürüt:</b> Açılmış bir sayıya, komşu bayrak sayısı eşitken tıkla; çevresi birden açılır. Tüm güvenli kareleri aç!</p></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- ================================= MENU ================================ -->
+      <section id="menu" class="overlay overlay-menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MANTIK · DİKKAT · REKLAMSIZ</p>
+          <h1 class="logo"><span class="logo-a">MAYIN</span><span class="logo-b">TARLASI</span></h1>
+          <p class="menu-desc">Mayınlara basmadan tarlayı temizle! Sayıları oku, bayrakları yerleştir, mantığını kullan. <b>İlk tıklaman her zaman güvenli</b>; üç zorlukta en iyi süreni kır.</p>
+
+          <div id="difficulty-cards" class="difficulty-cards" role="group" aria-label="Zorluk seçimi">
+            <button class="diff-card is-active" type="button" data-diff="easy">
+              <span class="diff-ico" aria-hidden="true">🌱</span>
+              <span class="diff-name">KOLAY</span>
+              <span class="diff-meta">9×9 · 10 mayın</span>
+              <span class="diff-best" data-best="easy">Rekor: —</span>
+            </button>
+            <button class="diff-card" type="button" data-diff="medium">
+              <span class="diff-ico" aria-hidden="true">🔍</span>
+              <span class="diff-name">ORTA</span>
+              <span class="diff-meta">12×12 · 25 mayın</span>
+              <span class="diff-best" data-best="medium">Rekor: —</span>
+            </button>
+            <button class="diff-card" type="button" data-diff="hard">
+              <span class="diff-ico" aria-hidden="true">🔥</span>
+              <span class="diff-name">ZOR</span>
+              <span class="diff-meta">14×14 · 45 mayın</span>
+              <span class="diff-best" data-best="hard">Rekor: —</span>
+            </button>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span class="btn-main" id="btn-play-label">OYUNA BAŞLA</span>
+              <span class="btn-sub" id="btn-play-sub">KOLAY · 9×9 · 10 MAYIN</span>
+            </button>
+          </div>
+
+          <div class="menu-stats">
+            <div class="stat-pill"><span>OYNANAN</span><strong id="menu-played">0</strong></div>
+            <div class="stat-pill"><span>KAZANILAN</span><strong id="menu-wins">0</strong></div>
+            <div class="stat-pill"><span>SEÇİLİ REKOR</span><strong id="menu-best">—</strong></div>
+          </div>
+
+          <ul class="menu-tips">
+            <li><span class="tip-icon" aria-hidden="true">🛡️</span><div><b>İLK TIKLAMA GÜVENLİ</b><small>Mayınlar ilk açtığın kareden sonra yerleşir; ilk karen ve çevresi boş çıkar. Cesurca başla!</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🔢</span><div><b>SAYILARI OKU</b><small>“1” komşu 1 mayın, “3” komşu 3 mayın demektir. Boş kareler (0) komşu boşluklarla birlikte kendiliğinden açılır.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">🚩</span><div><b>BAYRAK VE MANTIK</b><small>Mayınlı olduğundan emin olduğun kareye bayrak koy. Açılmış sayıya, komşu bayrakları sayıya eşitken tıklarsan çevresini açar.</small></div></li>
+            <li><span class="tip-icon" aria-hidden="true">⏱️</span><div><b>REKORU KIR</b><small>Süre ilk kareyi açınca başlar. Tüm güvenli kareleri açınca tarla temizlenir; her zorlukta en iyi süren kaydedilir.</small></div></li>
+          </ul>
+          <p class="menu-foot">Fare: sol tık kaz · sağ tık bayrak · sayıya tıkla çevresini aç &nbsp;·&nbsp; Klavye: ok tuşları gez · Boşluk/Enter kaz · F bayrak · M ses &nbsp;·&nbsp; Telefon: KAZ / BAYRAK modu ve dokunma</p>
+        </div>
+
+        <div class="menu-visual" aria-hidden="true">
+          <div class="demo-card">
+            <div class="demo-head"><span>DEDEKTİF TAHTASI</span><b>MAYIN TARLASI</b></div>
+            <div class="demo-grid" id="demo-grid"></div>
+            <div class="demo-caption"><span>İPUCU</span> 1’lerin çevresinde tam 1 mayın var. Bayrağı koy, devam et!</div>
+          </div>
+        </div>
+
+        <button id="btn-mute-menu" class="round-btn menu-mute icon-mute" type="button" aria-label="Sesi kapat (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" /><path d="M15.5 9.2l5.2 5.6M20.7 9.2l-5.2 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+        <div class="menu-corner" aria-hidden="true"><span>3 ZORLUK</span><span>İLK TIKLAMA GÜVENLİ</span><span>OTOMATİK KAYIT</span></div>
+      </section>
+
+      <!-- ================================= WIN ================================= -->
+      <section id="win-modal" class="overlay overlay-modal" hidden aria-label="Tarla temizlendi">
+        <div class="modal-card win-card">
+          <span class="modal-eyebrow">TARLA TEMİZ!</span>
+          <div class="over-icon" aria-hidden="true">🏆</div>
+          <h2>KAZANDIN!</h2>
+          <p class="modal-desc" id="win-desc">Bütün güvenli kareleri açtın, mayınlara hiç basmadın. Harika bir dedektiflik!</p>
+          <div class="modal-stats">
+            <div class="mstat"><span>SÜRE</span><strong id="win-time">00:00</strong></div>
+            <div class="mstat"><span>EN İYİ SÜREN</span><strong id="win-best">00:00</strong></div>
+            <div class="mstat"><span>AÇILAN KARE</span><strong id="win-opened">0</strong></div>
+          </div>
+          <div id="win-record" class="record-badge" hidden>🏅 YENİ REKOR!</div>
+          <div class="modal-actions">
+            <button id="btn-win-retry" class="btn btn-primary" type="button">TEKRAR OYNA <kbd>ENTER</kbd></button>
+            <button id="btn-win-menu" class="btn btn-secondary" type="button">ZORLUK SEÇ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ LOSE ================================ -->
+      <section id="lose-modal" class="overlay overlay-modal" hidden aria-label="Mayına bastın">
+        <div class="modal-card lose-card">
+          <span class="modal-eyebrow">MAYINA BASTIN</span>
+          <div class="over-icon" aria-hidden="true">💥</div>
+          <h2>BOOM!</h2>
+          <p class="modal-desc" id="lose-desc">Mayına bastın! Sayıları ipucu olarak kullan, bayrakları doğru koy ve bir daha dene.</p>
+          <div class="modal-stats">
+            <div class="mstat"><span>SÜRE</span><strong id="lose-time">00:00</strong></div>
+            <div class="mstat"><span>AÇILAN KARE</span><strong id="lose-opened">0</strong></div>
+            <div class="mstat"><span>EN İYİ SÜREN</span><strong id="lose-best">—</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-lose-retry" class="btn btn-primary" type="button">TEKRAR DENE <kbd>ENTER</kbd></button>
+            <button id="btn-lose-menu" class="btn btn-secondary" type="button">ZORLUK SEÇ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== CONFIRM =============================== -->
+      <section id="confirm-modal" class="overlay overlay-modal" hidden aria-label="Yeni oyun onayı">
+        <div class="modal-card">
+          <span class="modal-eyebrow">YENİ OYUN</span>
+          <h2>EMİN MİSİN?</h2>
+          <p class="modal-desc" id="confirm-desc">Şu anki oyunun silinecek ve yeni bir tarla açılacak.</p>
+          <div class="modal-actions">
+            <button id="confirm-yes" class="btn btn-primary" type="button">EVET, YENİ OYUN</button>
+            <button id="confirm-no" class="btn btn-secondary" type="button">VAZGEÇ</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun başlatılamadı</h1>
+        <p>Lütfen sayfayı yenileyip tekrar dene. Sorun devam ederse güncel bir tarayıcı kullan.</p>
+      </div>
+    </main>
+  </body>
+</html>
