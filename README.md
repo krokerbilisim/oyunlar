@@ -6,7 +6,7 @@ Bu depo, tarayıcıda oynanan on iki oyunun yayınlanmış (statik) sürümünü
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
-| **Resfebe** (`resfebe/`) | Zeka & Strateji · Kelime | Resimli kelime bulmaca (resfebe) | Yazılı harflerin arasına karışan **resimleri** okuyup heceleri birleştirerek kelimeyi bul: ❄️ + DEŞ = KARDEŞ, ✋ + MA = ELMA, K + 🌋 + YE = KLAVYE. **Bilişim** (12), Günlük Yaşam (12), Mutfak & Lezzet (12), Doğa & Hayvanlar (12), Meslekler (12) — 60 resimli resfebe, 63 resim kartı. Harf bankası veya klavye, 2 ipucu hakkı, yanlışta son harfin dönmesi, sırayla açılan bölümler, 180 yıldız, çözümde resimli formül (ör. K + LAV (🌋) + YE = KLAVYE), otomatik kayıt. Reklamsız. |
+| **Resfebe** (`resfebe/`) | Zeka & Strateji · Kelime | Resimli kelime bulmaca (resfebe) | Yazılı harflerin arasına karışan **resimleri** okuyup heceleri birleştirerek kelimeyi bul: ❄️ + DEŞ = KARDEŞ, ✋ + MA = ELMA, K + 🌋 + YE = KLAVYE. **Bilişim** (20), Günlük Yaşam (20), Mutfak & Lezzet (20), Doğa & Hayvanlar (20), Meslekler (20) — 100 resimli resfebe, 100+ resim kartı. Harf bankası veya klavye, 2 ipucu hakkı, yanlışta son harfin dönmesi, sırayla açılan bölümler, 180 yıldız, çözümde resimli formül (ör. K + LAV (🌋) + YE = KLAVYE), otomatik kayıt. Reklamsız. |
 | **Mayın Tarlası** (`mayin-tarlasi/`) | Zeka & Strateji · Arcade | 2D mayın temizleme bulmacası | Mayınlara basmadan tarlayı temizle: 3 zorluk (9×9/10, 12×12/25, 14×14/45 mayın), ilk tıklama güvenli (ilk kare ve çevresi boş), açılmış sayıya bayraklar sayıya eşitken tıklayınca çevreyi açma (chord), KAZ/BAYRAK modu, sağ tık ve F ile bayrak, klavye ile gezinme, süre + zorluk başına rekor, otomatik kayıt. Reklamsız. |
 | **2048** (`2048/`) | Zeka & Strateji · Arcade | 4×4 sayı birleştirme bulmacası | Küpleri kaydır, aynı sayıları birleştir, 2048’e ulaş; “Devam Et” ile 4096+ hedefle. Ok tuşları / WASD / dokunmatik kaydırma + ekran yön tuşları, 10 adım geri al, skor + rekor, otomatik kayıt, 2048 kutlaması. Reklamsız. |
 | **Küp Dünyası** (`kup-dunyasi/`) | Yapı & Yaratıcılık · 3D | 3D voxel küp atölyesi (yaratıcı mod) | 20×20 adada 15 renkli, prosedürel piksel dokulu küple (çim, toprak, taş, kum, su, planka, kütük, yaprak, tuğla, cam, altın, kar, mor, pembe, turuncu) kendi dünyanı inşa et: küp koy, kır, boya; fareyle/parmakla döndür ve yakınlaş. Kırılan küplerden parçacıklar uçar, yapraklar saydam deliklidir. Geri al/ileri al, 9 kat yükseklik, otomatik kayıt, 145 küplük başlangıç dünyası (kütük köşeli ev, camlar, kiremit çatı, gölet, üç ağaç). Reklamsız. |
@@ -28,10 +28,10 @@ Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteli�
 **Resfebe (resimli kelime bulmaca)**
 
 - Amaç: Resfebenin parçalarını sırayla oku — yazılı harfler/heceler ve **resimler** (resmin Türkçe adı) — birleştirip gizli kelimeyi bul. Örnek: `K` + `🌋 (lav)` + `YE` = **KLAVYE**; `❄️ (kar)` + `DEŞ` = **KARDEŞ**; `✋ (el)` + `MA` = **ELMA**; `🍯 (bal)` + `IK` = **BALIK**; `❄️ (kar)` + `⚽ (top)` + `U` = **KARTOPU**; `🌙 (ay)` + `🌸 (çiçek)` + `İ` = **AYÇİÇEĞİ**.
-- Kategoriler (12’şer): **Bilişim** (KLAVYE, LAPTOP, ROBOT, E-POSTA, E-KİTAP, E-OKUL, E-DEVLET, ARAYÜZ, KULAKLIK, KALEMLİK, KİTAPLIK, ÖRÜMCEK AĞI), Günlük Yaşam, Mutfak & Lezzet, Doğa & Hayvanlar, Meslekler.
+- Kategoriler (20’şer): **Bilişim** (KLAVYE, LAPTOP, ROBOT, E-POSTA, E-KİTAP, E-OKUL, E-DEVLET, ARAYÜZ, KULAKLIK, KALEMLİK, KİTAPLIK, ÖRÜMCEK AĞI, E-FATURA, E-İMZA, KAPAT, E-GAZETE, E-BELGE, DONANIM, SÖZLÜK, ATLAS), Günlük Yaşam, Mutfak & Lezzet, Doğa & Hayvanlar, Meslekler.
 - Fare/dokunmatik: Harf bankasındaki taşa dokun → en soldaki boş kutuya gider. Dolu bir kutuya dokununca harf bankaya döner (ipucuyla açılan kilitli kutu hariç). `⌫ SİL` son harfi geri alır, `🔀 KARIŞTIR` bankayı yeniden dizer, `💡 İPUCU` (bölüm başına 2 hak) sıradaki boş kutuya doğru harfi kilitler.
 - Klavye: Harfleri yaz (Türkçe karakterler dahil), `Backspace` son harfi sil, `Enter` dolu cevabı kontrol et, `M` ses, `Esc` bölümlere dön. Cevap dolunca otomatik kontrol edilir; yanlışsa son harf bankaya dön… (son harf bankaya döner); ipucuyla açılan kilitli harf silinemez.
-- Yıldız: Hiç ipucu almadan ve yanlış denemeden çözersen 3 yıldız; her ipucu veya yanlış deneme yıldızı bir azaltır (en az 1). Toplam 180 yıldız. Bölümler sırayla açılır; çözülen bölüm tekrar oynanıp yıldızı yükseltilebilir, rekor düşmez.
+- Yıldız: Hiç ipucu almadan ve yanlış denemeden çözersen 3 yıldız; her ipucu veya yanlış deneme yıldızı bir azaltır (en az 1). Toplam 300 yıldız. Bölümler sırayla açılır; çözülen bölüm tekrar oynanıp yıldızı yükseltilebilir, rekor düşmez.
 - Kayıt: `oyun-resfebe.progress.v1` (bölüm başına en iyi yıldız), `oyun-resfebe.settings.v1` (ses). İlerleme yalnızca tarayıcıda saklanır.
 
 **Mayın Tarlası**
@@ -136,4 +136,4 @@ sudo cp -r 2048 mayin-tarlasi resfebe kup-dunyasi satranc kelime-carki tuzak-2d 
 
 ## Lisans / içerik
 
-Oyun kodu ve görseller bu proje için üretilmiştir. Yazı tipleri: Lilita One ve Nunito (SIL Open Font License).
+Oyun kodu ve görseller bu proje için üretilmiştir. Yazı tipleri: Paytone One (gösterim; tam Türkçe karakter desteği) ve Nunito (metin) — SIL Open Font License. Not: önceki Lilita One yazı tipinde Ğ/ğ/İ/Ş/ş glifleri yoktu; Türkçe karakterlerin başka fonttan gelip bozuk görünmemesi için tüm oyunlarda ve hub’da Paytone One’a geçildi.
