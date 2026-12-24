@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on bir oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on iki oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Resfebe Atölyesi** (`resfebe/`) | Zeka & Strateji · Kelime | Resfebe (harf/kelime bulmaca) | Harfleri, kelimeleri ve sembolleri birleştirip çıkararak gizli kelimeyi bul: **Bilişim** (12), Deyimler (12), Günlük Yaşam (12), Bilim & Doğa (12), Eğlence & Spor (12) — toplam 60 özgün resfebe. Harf bankasından dizme veya klavyeyle yazma, 2 ipucu hakkı, yanlışta son harfin geri dönmesi, kilit açılan 12’şer bölüm, 180 yıldız, çözüm formülü, otomatik kayıt. Reklamsız. |
 | **Mayın Tarlası** (`mayin-tarlasi/`) | Zeka & Strateji · Arcade | 2D mayın temizleme bulmacası | Mayınlara basmadan tarlayı temizle: 3 zorluk (9×9/10, 12×12/25, 14×14/45 mayın), ilk tıklama güvenli (ilk kare ve çevresi boş), açılmış sayıya bayraklar sayıya eşitken tıklayınca çevreyi açma (chord), KAZ/BAYRAK modu, sağ tık ve F ile bayrak, klavye ile gezinme, süre + zorluk başına rekor, otomatik kayıt. Reklamsız. |
 | **2048** (`2048/`) | Zeka & Strateji · Arcade | 4×4 sayı birleştirme bulmacası | Küpleri kaydır, aynı sayıları birleştir, 2048’e ulaş; “Devam Et” ile 4096+ hedefle. Ok tuşları / WASD / dokunmatik kaydırma + ekran yön tuşları, 10 adım geri al, skor + rekor, otomatik kayıt, 2048 kutlaması. Reklamsız. |
 | **Küp Dünyası** (`kup-dunyasi/`) | Yapı & Yaratıcılık · 3D | 3D voxel küp atölyesi (yaratıcı mod) | 20×20 adada 15 renkli, prosedürel piksel dokulu küple (çim, toprak, taş, kum, su, planka, kütük, yaprak, tuğla, cam, altın, kar, mor, pembe, turuncu) kendi dünyanı inşa et: küp koy, kır, boya; fareyle/parmakla döndür ve yakınlaş. Kırılan küplerden parçacıklar uçar, yapraklar saydam deliklidir. Geri al/ileri al, 9 kat yükseklik, otomatik kayıt, 145 küplük başlangıç dünyası (kütük köşeli ev, camlar, kiremit çatı, gölet, üç ağaç). Reklamsız. |
@@ -18,11 +19,19 @@ Bu depo, tarayıcıda oynanan on bir oyunun yayınlanmış (statik) sürümünü
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on oyun statik dosyalardan oluşur (kurulum gerektirmez) ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on bir oyun statik dosyalardan oluşur (kurulum gerektirmez) ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Resfebe Atölyesi**
+
+- Amaç: Resfebe görselindeki parçaları okuyup (birleştir, üstü çizik harfi çıkar, üstte beliren harfle değiştir, uzayan kelimeyi uzun oku, yukarıda/aşağıda/arada konumlananları yorumla) gizli kelimeyi bul. 5 kategori × 12 = 60 resfebe; kategoriler: **Bilişim**, Deyimler, Günlük Yaşam, Bilim & Doğa, Eğlence & Spor.
+- Fare/dokunmatik: Harf bankasındaki taşa dokun → en soldaki boş kutuya gider. Dolu bir kutuya dokununca harf bankaya döner (ipucuyla açılan kilitli kutu hariç). `⌫ SİL` son harfi geri alır, `🔀 KARIŞTIR` bankayı yeniden dizer, `💡 İPUCU` (bölüm başına 2 hak) sıradaki boş kutuya doğru harfi kilitler.
+- Klavye: Harfleri yaz (Türkçe karakterler dahil), `Backspace` son harfi sil, `Enter` dolu cevabı kontrol et, `M` ses, `Esc` bölümlere dön.
+- Yıldız: Hiç ipucu almadan ve yanlış denemeden çözersen 3 yıldız; her ipucu veya yanlış deneme yıldızı bir azaltır (en az 1). Toplam 180 yıldız. Cevap dolunca otomatik kontrol edilir; yanlışsa son harf bankaya döner. Bölümler sırayla açılır; çözülen bölüm tekrar oynanıp yıldızı yükseltilebilir, rekor düşmez.
+- Kayıt: `oyun-resfebe.progress.v1` (bölüm başına en iyi yıldız), `oyun-resfebe.settings.v1` (ses). İlerleme yalnızca tarayıcıda saklanır.
 
 **Mayın Tarlası**
 
@@ -120,7 +129,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 mayin-tarlasi kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 mayin-tarlasi resfebe kup-dunyasi satranc kelime-carki tuzak-2d sinif-kosusu tuzak-kacisi trafik-efsanesi kelime-avi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

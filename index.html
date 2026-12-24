@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Resfebe Atölyesi, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -261,6 +261,7 @@
       .card.lime { --accent: #a3e635; --accent2: #ffd166; --accent-ink: #21330a; }
       .card.aqua { --accent: #34d399; --accent2: #38bdf8; --accent-ink: #042f2e; }
       .card.blast { --accent: #ffb02e; --accent2: #ff6b6b; --accent-ink: #361800; }
+      .card.spark { --accent: #ffd166; --accent2: #a78bfa; --accent-ink: #2b1a00; }
 
       .media {
         position: relative;
@@ -530,7 +531,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On bir oyun, <span>tek tık.</span></h1>
+        <h1>On iki oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -546,13 +547,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card spark" data-cats="zeka kelime">
+          <div class="media">
+            <a href="./resfebe/" aria-label="Resfebe Atölyesi oyununu aç">
+              <img class="main" src="./assets/games/resfebe-main.jpg" alt="Resfebe Atölyesi: BİLGİ + SAYI − I + AR resfebesi, harf bankası ve yarım dizilmiş BİLGİSAYAR cevabı" />
+              <img class="peek" src="./assets/games/resfebe-peek.jpg" alt="Resfebe Atölyesi: BİLGİSAYAR cevabı, 3 yıldız ve çözüm formülüyle kazandın penceresi" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>RESFEBE</span><span>60 BULMACA</span><span>5 KATEGORİ</span></div>
+            <h2>Resfebe Atölyesi</h2>
+            <p class="desc">
+              Harfleri, kelimeleri ve sembolleri birleştir; saklanan kelimeyi bul! Bilişim, Deyimler, Günlük Yaşam,
+              Bilim &amp; Doğa ve Eğlence &amp; Spor kategorilerinde 60 özgün resfebe. Harf bankasından diz ya da klavyeyle yaz.
+            </p>
+            <ul class="chips">
+              <li>60 özgün resfebe</li>
+              <li>💻 Bilişim kategorisi</li>
+              <li>İpucu &amp; 3 yıldız</li>
+              <li>Klavye + dokunmatik</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./resfebe/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> Harfleri yaz · Backspace sil · Enter kontrol · M ses<br /><b>Telefon:</b> Harf taşlarına ve boşluklara dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card blast" data-cats="zeka arcade">
           <div class="media">
             <a href="./mayin-tarlasi/" aria-label="Mayın Tarlası oyununu aç">
               <img class="main" src="./assets/games/mayin-main.jpg" alt="Mayın Tarlası: sayılar, bayraklar ve ilerleme çubuğuyla 9×9 mayın tahtası" />
               <img class="peek" src="./assets/games/mayin-peek.jpg" alt="Mayın Tarlası: tarla temizlenince açılan KAZANDIN ekranı ve konfeti" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">MANTIK</span>
           </div>
           <div class="body">
             <div class="meta"><span>MANTIK</span><span>3 ZORLUK</span><span>9×9 · 12×12 · 14×14</span></div>
@@ -908,7 +940,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Resfebe Atölyesi, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
