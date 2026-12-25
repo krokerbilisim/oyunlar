@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Sudoku: Sayı Yerleştirme — 4 zorlukta (Kolay, Orta, Zor, Uzman) tek çözümlü, sınırsız Sudoku bulmacası. Not modu, ipucu, geri al, hata sayacı, süre, otomatik kayıt; klavye ve dokunmatik uyumlu, reklamsız, ücretsiz." />
+    <title>Sudoku: Sayı Yerleştirme — 4 Zorlukta Sınırsız Sudoku</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%94%A2%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DMNBLJYi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQZIOTTS.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="shell">
+        <header class="topbar">
+          <button id="btn-home" class="rbtn" type="button" aria-label="Ana ekrana dön" title="Ana ekran">🏠</button>
+          <div class="brand">
+            <span class="brand-kicker">MANTIK &amp; SAYI BULMACASI</span>
+            <strong class="brand-name">Sudoku: Sayı Yerleştirme</strong>
+          </div>
+          <div class="top-right">
+            <div class="pill" title="Çözülen bulmaca sayısı"><span aria-hidden="true">🏆</span><strong id="st-won">0</strong></div>
+            <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+          </div>
+        </header>
+
+        <main>
+          <!-- ==================== MENÜ ==================== -->
+          <section id="screen-menu" class="screen" aria-label="Ana menü">
+            <div class="hero">
+              <span class="chip">🔢 SUDOKU · 4 ZORLUK · SINIRSIZ BULMACA</span>
+              <h1>Rakamları <span>yerleştir!</span></h1>
+              <p>
+                Her <b>satır</b>, her <b>sütun</b> ve her <b>3×3 kutu</b>da 1’den 9’a kadar rakamlar tam bir kez yer almalı.
+                <b>4 zorluk</b> seviyesinde tek çözümlü, sınırsız bulmaca; <b>not modu</b> ile küçük adayları yaz,
+                <b>ipucu</b> al, hamleni <b>geri al</b>. Süre ve hata sayılır, en iyi derecen kaydedilir.
+              </p>
+              <div class="hero-stats">
+                <span><b>4</b> zorluk</span>
+                <span><b>81</b> kare</span>
+                <span><b>3</b> ipucu</span>
+                <span><b>Tek</b> çözüm</span>
+                <span><b>Sınırsız</b> bulmaca</span>
+              </div>
+            </div>
+
+            <button id="btn-continue" class="continue-btn" type="button" hidden>
+              <span class="cc-icon" aria-hidden="true">▶️</span>
+              <span class="cc-text"><b id="continue-title">DEVAM ET</b><small id="continue-desc"></small></span>
+              <span class="cc-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="diff-grid" id="diff-grid" role="group" aria-label="Zorluk seçimi">
+              <button class="diff-card" type="button" data-diff="kolay">
+                <span class="dc-icon" aria-hidden="true">🌱</span>
+                <span class="dc-name">Kolay</span>
+                <span class="dc-desc">Bol ipucu · rahat başlangıç</span>
+                <span class="dc-best" data-best="kolay">Henüz çözülmedi</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="diff-card" type="button" data-diff="orta">
+                <span class="dc-icon" aria-hidden="true">⚡</span>
+                <span class="dc-name">Orta</span>
+                <span class="dc-desc">Günlük antrenman</span>
+                <span class="dc-best" data-best="orta">Henüz çözülmedi</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="diff-card" type="button" data-diff="zor">
+                <span class="dc-icon" aria-hidden="true">🔥</span>
+                <span class="dc-name">Zor</span>
+                <span class="dc-desc">Dikkat ve mantık ister</span>
+                <span class="dc-best" data-best="zor">Henüz çözülmedi</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="diff-card" type="button" data-diff="uzman">
+                <span class="dc-icon" aria-hidden="true">👑</span>
+                <span class="dc-name">Uzman</span>
+                <span class="dc-desc">Gerçek ustalık seviyesi</span>
+                <span class="dc-best" data-best="uzman">Henüz çözülmedi</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+            </div>
+
+            <div class="how-grid">
+              <article class="how-card">
+                <span class="how-no">1</span>
+                <h3>Kural: 1–9, birer kez</h3>
+                <p>Her satırda, her sütunda ve kalın çizgili her 3×3 kutuda 1–9 rakamları yalnızca bir kez bulunur. Bir kareye tıkla, sonra rakama dokun.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-no">2</span>
+                <h3>✏️ Not modu &amp; yardımcılar</h3>
+                <p><b>Not</b> modunda (N) kareye birden çok küçük aday yazabilirsin. <b>İpucu</b> (H) seçili/boş bir kareyi doldurur, <b>Geri Al</b> (Z) son hamleyi geri çeker.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-no">3</span>
+                <h3>⏱️ Süre, hata ve kayıt</h3>
+                <p>Yanlış rakam kırmızı görünür ve <b>hata</b> sayacını artırır. Süre duraklatılabilir (P); oyun her hamlede otomatik kaydedilir, yarıda bırakıp sonra devam edebilirsin.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== OYUN ==================== -->
+          <section id="screen-game" class="screen" aria-label="Sudoku tahtası" hidden>
+            <div class="game-wrap">
+              <div class="hud-top">
+                <span class="chip gold" id="hud-diff">KOLAY</span>
+                <span class="chip ghost" id="hud-mistakes">HATA 0</span>
+                <button id="btn-pause" class="btn ghost small" type="button" title="Duraklat (P)">⏸️ Duraklat</button>
+                <button id="btn-quit" class="btn ghost small" type="button">← MENÜ</button>
+              </div>
+
+              <div class="game-layout">
+                <div class="board-col">
+                  <div class="board-frame">
+                    <div id="board" class="sboard" role="grid" aria-label="Sudoku tahtası 9'a 9"></div>
+                    <div id="pause-cover" class="pause-cover" hidden>
+                      <div class="pc-icon" aria-hidden="true">⏸️</div>
+                      <p>Oyun duraklatıldı</p>
+                      <button id="btn-resume" class="btn primary" type="button">DEVAM ET →</button>
+                    </div>
+                  </div>
+                  <p class="turn-hint" id="turn-hint">Kareyi seç, sonra rakama dokun. Klavye: 1–9 yaz · Ok tuşları gez · N not · H ipucu · Z geri al · P duraklat.</p>
+                </div>
+
+                <div class="side-col">
+                  <div class="stats">
+                    <div class="stat"><span>SÜRE</span><b id="st-time">⏱️ 0:00</b></div>
+                    <div class="stat"><span>HATA</span><b id="st-mistakes">0</b></div>
+                    <div class="stat"><span>İPUCU</span><b id="st-hints">3</b></div>
+                  </div>
+
+                  <div id="numpad" class="numpad" aria-label="Rakam tuşları">
+                    <button class="nbtn" type="button" data-n="1"><span class="nn">1</span><span class="nc" data-count="1">9</span></button>
+                    <button class="nbtn" type="button" data-n="2"><span class="nn">2</span><span class="nc" data-count="2">9</span></button>
+                    <button class="nbtn" type="button" data-n="3"><span class="nn">3</span><span class="nc" data-count="3">9</span></button>
+                    <button class="nbtn" type="button" data-n="4"><span class="nn">4</span><span class="nc" data-count="4">9</span></button>
+                    <button class="nbtn" type="button" data-n="5"><span class="nn">5</span><span class="nc" data-count="5">9</span></button>
+                    <button class="nbtn" type="button" data-n="6"><span class="nn">6</span><span class="nc" data-count="6">9</span></button>
+                    <button class="nbtn" type="button" data-n="7"><span class="nn">7</span><span class="nc" data-count="7">9</span></button>
+                    <button class="nbtn" type="button" data-n="8"><span class="nn">8</span><span class="nc" data-count="8">9</span></button>
+                    <button class="nbtn" type="button" data-n="9"><span class="nn">9</span><span class="nc" data-count="9">9</span></button>
+                    <button class="nbtn erase" type="button" id="btn-erase" title="Sil (Backspace)"><span class="nn" aria-hidden="true">⌫</span><span class="nl">Sil</span></button>
+                  </div>
+
+                  <div class="tools">
+                    <button id="btn-notes" class="tbtn" type="button" aria-pressed="false" title="Not modu (N)"><span aria-hidden="true">✏️</span> Not <b id="notes-state">Kapalı</b></button>
+                    <button id="btn-hint" class="tbtn" type="button" title="İpucu (H)"><span aria-hidden="true">💡</span> İpucu <b id="hint-count">3</b></button>
+                    <button id="btn-undo" class="tbtn" type="button" title="Geri al (Z)"><span aria-hidden="true">↶</span> Geri Al</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">Bilişim Dersliği · reklamsız, ücretsiz · ilerlemen yalnızca bu cihazda saklanır</footer>
+      </div>
+
+      <!-- SONUÇ -->
+      <div id="result" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Bulmaca sonucu">
+        <div class="modal result-modal">
+          <p class="modal-kicker" id="result-kicker">SUDOKU TAMAMLANDI</p>
+          <h2 id="result-title">🎉 Tebrikler!</h2>
+          <div class="result-icon" id="result-icon" aria-hidden="true">🏆</div>
+          <p class="result-desc" id="result-desc"></p>
+          <div class="modal-actions">
+            <button id="btn-again" class="btn primary" type="button">YENİ BULMACA →</button>
+            <button id="btn-menu" class="btn ghost" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
