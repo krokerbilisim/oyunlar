@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -255,6 +255,7 @@
       .card.violet { --accent: #a78bfa; --accent2: var(--amber); --accent-ink: #221543; }
       .card.sky { --accent: #38bdf8; --accent2: var(--amber); --accent-ink: #082f49; }
       .card.mint { --accent: #4ade80; --accent2: var(--amber); --accent-ink: #052e1b; }
+      .card.ember { --accent: #fb923c; --accent2: #fbbf24; --accent-ink: #3b1500; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -531,7 +532,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On iki oyun, <span>tek tık.</span></h1>
+        <h1>On üç oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -547,13 +548,46 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card ember" data-cats="zeka egitim">
+          <div class="media">
+            <a href="./bil-fethet/" aria-label="Bil ve Fethet: Ada Seferi oyununu aç">
+              <img class="main" src="./assets/games/bil-fethet-main.jpg" alt="Bil ve Fethet: Ada Seferi — 5 bölgeli, 20 topraklı ada haritası; beylikler, kalkanlar ve saldırılabilir komşu topraklar" loading="lazy" />
+              <img class="peek" src="./assets/games/bil-fethet-peek.jpg" alt="Bil ve Fethet: Ada Seferi — Bilişim sorusu, dört seçenek ve doğru cevap açıklaması" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>SINAV &amp; FETİH</span><span>80 SORU</span><span>5 DERS</span><span>20 TOPRAK</span></div>
+            <h2>Bil ve Fethet: Ada Seferi</h2>
+            <p class="desc">
+              Soruları doğru yanıtla, komşu topraklara saldır, kalkanları kır ve <b>20 topraklık adayı</b> ele geçir!
+              <b>Bilişim, Matematik, Fen Bilimleri, Türkçe ve Sosyal Bilgiler</b> sorularından oluşan 80 özgün soru;
+              Ejder, Şahin, Kurt ve Aslan beyliklerine karşı sınav-fetih stratejisi. Her saldırıda 3 soru, hedefin
+              kalkanı kadar doğru gerekir; rakipler her tur tarafsız topraklara yayılır. 3 can, 1–3 yıldız, otomatik kayıt.
+            </p>
+            <ul class="chips">
+              <li>80 özgün soru · 5 ders</li>
+              <li>20 toprak · 4 rakip beylik</li>
+              <li>3 soruluk savaşlar · kalkanlar</li>
+              <li>Reklamsız · çevrimdışı</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./bil-fethet/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> 1–4 / A–D cevap · Enter ilerle · M ses · Esc menü<br /><b>Telefon:</b> Toprağa dokun, seçeneğe dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card spark" data-cats="zeka kelime">
           <div class="media">
             <a href="./resfebe/" aria-label="Resfebe oyununu aç">
               <img class="main" src="./assets/games/resfebe-main.jpg" alt="Resfebe: K + volkan resmi + YE ile KLAVYE bulmacası, harf bankası ve dizilmiş harfler" />
               <img class="peek" src="./assets/games/resfebe-peek.jpg" alt="Resfebe: TAVAN bulmacası — baş aşağı at resmi (↺) + VAN, üç yıldız ve çözüm formülü" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">KELİME</span>
           </div>
           <div class="body">
             <div class="meta"><span>RESİMLİ KELİME</span><span>160 RESFEBE</span><span>8 KATEGORİ + SONSUZ</span><span>KADEME · DERS · ONLINE</span></div>
@@ -942,7 +976,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
@@ -963,6 +997,7 @@
           ['arcade', 'Arcade'],
           ['3d', '3D'],
           ['yapi', 'Yapı & Yaratıcılık'],
+          ['egitim', 'Eğitici'],
           ['iki-kisilik', '2 Kişilik'],
           ['cok-oyunculu', 'Çok Oyunculu']
         ];
