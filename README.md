@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on beş oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on altı oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Dama** (`dama/`) | Zeka & Strateji · 2 Kişilik | Klasik dama (8×8) + yapay zekâ | Klasik dama: 12’şer taş, çapraz ilerleme, **zorunlu yeme**, tek hamlede zincirleme **çoklu yiyiş**, son sırada **uçan dama** (uzaktaki taşı atlar) ve terfi. **Bilgisayara karşı 3 seviye:** Kolay (2 yarım hamle + rastgelelik), Orta (4 yarım hamle), Zor (yinelemeli derinleşme, 8 yarım hamleye kadar, 750 ms); alfa-beta + sessiz arama. **Aynı cihazda 2 kişilik düello** (1. Oyuncu Beyaz, 2. Oyuncu Kırmızı). Yasal hedefler yeşil nokta, yeme hedefleri kırmızı halka + `×2` rozeti; seçili taş, son hamle ve oynanabilir taş vurguları; **↶ Geri Al** (YZ modunda son turu, 2 kişilikte son hamleyi), **⏸️ Duraklat** (P / Esc / sekme gizlenince), süre, hamle ve yenen taş sayaçları, **otomatik kayıt / DEVAM ET**, seviye başına G/M/B istatistikleri; 30 tur kuralıyla beraberlik; WebAudio sesleri (M), ok tuşları + Enter + Z / P / M, dokunmatik; reklamsız, çevrimdışı. 100/100 Playwright testi (motor + masaüstü + mobil), 63 yerleşim ölçümü. |
 | **Sudoku: Sayı Yerleştirme** (`sudoku/`) | Zeka & Strateji · Eğitici | Mantık & sayı bulmacası (4 zorluk, sınırsız) | Her satır, sütun ve 3×3 kutuda 1’den 9’a rakamlar bir kez yer almalı. **4 zorluk:** Kolay (40 ipucu), Orta (~33), Zor (~28), Uzman (~25); her bulmaca MRV geri izlemeli üretici + tek çözüm doğrulamasıyla anında üretilir, sınırsız bulmaca. **✏️ Not modu** (karelere küçük aday rakamlar; aynı rakama tekrar basmak adayı siler), **💡 İpucu ×3** (seçili boş kareyi doğru rakamla doldurur, yeşil parlar; seçili kare verilen/boş değilse rastgele boş kare), **↶ Geri Al** (son 60 hamle; hata sayacı düşmez), **Sil** (⌫), yanlış rakamlar kırmızı kare + **hata sayacı**, süre, **⏸️ Duraklat** (P / Esc; tahta gizlenir, süre işlemez). Seçili kareye göre satır/sütun/kutu vurgusu, aynı rakamların işaretlenmesi, rakam tuşlarında kalan sayı rozetleri; yarım oyun otomatik kaydedilir (DEVAM ET), zorluk başına en iyi süre / en iyi hata / çözüm sayısı. Ses efektleri (M), klavye + dokunmatik, mobil uyumlu, reklamsız, çevrimdışı. 60/60 Playwright testi + 45 yerleşim ölçümü. |
 | **Hafıza Kartları: Eşini Bul 2.0** (`hafiza-kartlari/`) | Zeka & Strateji · Eğitici | Hafıza & eşleştirme · 3 mod | **Bölümler (15):** 9 tema; 6 → 18 çift (4 → 6 kolon; mobilde ≤430px’te 5–6 kolon 4 kolona düşer); 1–9 keşif, **10–15 ustalık** (🌪️ rüzgâr). **Mekanikler:** ⭐ altın çiftler (+40 puan; Zamana Karşı’da +2 sn), 🔥 kombo (peş peşe eşleşmede puan 10 × kombo, en çok ×5; yanlışta sıfırlanır), 🔍 İpucu ×2 (eş olan iki kartı 1,3 sn gösterir, H) ve 🔀 Karıştır ×1 (kapalı kartların yerini değiştirir, S); 10. bölümden sonra her 3–4 yanlışta 🌪️ rüzgâr iki kartın yerini değiştirir. Süre + hamle + puan; 1–3 yıldız (3★ ≤ 1,6×çift, 2★ ≤ 2,4×çift), toplam **45 yıldız**; bölüm/ders başına en iyi hamle, süre, yıldız (`oyun-hafiza-kartlari.state.v1`). **⚡ Zamana Karşı:** 60 sn, 4×4 (8 çift, 1 altın çift); eşleşme +2 sn (altın +4 sn), tablo temizleme +25 puan & +15 sn & yeni tablo; süre bitince skor, en iyi skor/tablo/oynama kaydı; ≤10 sn’de acil uyarı. **📚 Ders Modu:** 5 dersten rastgele 6 kavram ↔ karşılık çifti (12 metin kartı, 3 kolon; toplam **70 kavram çifti**), eşleşince açıklama notu; kombo & güçlendirmeler geçerli. Tema renkli tahtalar, 3D kart çevirme, uçan puan/kombo yazıları, WebAudio ses efektleri + hafif müzik (M / N / 🎵🔊 düğmeleri), sekmeli menü, mobil uyumlu; reklamsız, çevrimdışı. 77/77 Playwright testi + 126 yerleşim/metin sığma ölçümü. |
 | **Bil ve Fethet: Ada Seferi** (`bil-fethet/`) | Zeka & Strateji · Eğitici | Sınav-fetih stratejisi + karşılıklı düello | **Tek başına:** Soruları doğru yanıtla, komşu topraklara saldır, 20 topraklık adayı fethet. 5 ders × 16 = **80 özgün soru** (Bilişim, Matematik, Fen Bilimleri, Türkçe, Sosyal Bilgiler), 5 bölgeli ada haritası (SVG), 4 rakip beylik (Ejder, Şahin, Kurt, Aslan) + 7 tarafsız toprak. Her saldırıda 3 soru; **her soru için 20 saniyelik geri sayım** (süre dolarsa yanlış sayılır) + canlı **sefer süresi** sayacı (⏱️ dk:sn). Hedefin kalkanı (1–3) kadar doğru → fetih (+puan), yetersiz → 1 can kaybı; her turda rakipler tarafsız topraklara yayılır. 3 can, 1–3 yıldız, zafer/yenilgi ekranı (süre dahil), otomatik kayıt (`oyun-bil-fethet.state.v1`). **Karşılıklı Düello (2 kişi, aynı cihaz):** Oyuncu 1 Veri Kalesi’nden (2 toprak), Oyuncu 2 Başkent Tepesi’nden (2 toprak) başlar, 16 tarafsız; sırayla komşu topraklara saldırılır (kaleler 2, diğerleri 1 kalkan), başarısız saldırıda can gitmez sıra değişir; rakibi tamamen silen ya da 20 toprağa ulaşan kazanır. WebAudio ses, klavye (1–4/A–D, Enter, M, Esc) + dokunmatik; reklamsız, çevrimdışı. 64/64 Playwright testi + 30 yerleşim ölçümü. |
@@ -22,11 +23,19 @@ Bu depo, tarayıcıda oynanan on beş oyunun yayınlanmış (statik) sürümün�
 | **Trafik Efsanesi** (`trafik-efsanesi/`) | Yarış · 3D | 3D sonsuz otoban yarışı | Gün batımı sahil otobanında trafiğin arasından süzül; kil payı geçiş, nitro, seri/çarpan ve rekor. |
 | **Kelime Avı** (`kelime-avi/`) | Kelime · Zeka & Strateji | 2D kelime bulmaca | Harflerin arasına gizlenmiş kelimeleri bul; 4 kategori, 24 bölüm, yıldızlar ve ipucu. Sürükle ya da iki harfe dokun. |
 
-Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on dört oyun statik dosyalardan oluşur (kurulum gerektirmez) ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
+Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalardan oluşur (kurulum gerektirmez) ve mobil + masaüstü uyumludur. Rekorlar, yıldızlar ve ilerleme tarayıcının `localStorage` alanında saklanır; sunucuya hesap verisi gönderilmez.
 
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Dama**
+
+- **Amaç:** 8×8 tahtada 12’şer taşla oyna; rakibin taşlarını yiyip hamlesiz bırak. Taşlar çapraz **öne** bir kare gider; **yeme zorunludur**, komşu karedeki rakip taşın arkası boşsa atlanır (geriye doğru da yenebilir). Aynı hamlede art arda birkaç taş yenebilir (**çoklu yiyiş**); taşın son durağı kırmızı halkalı hedeflerden birine dokunularak seçilir. Son sıraya ulaşan taş **dama** olur; dama çaprazda istediği kadar uzağa gider ve aradaki boş kareler üzerinden uzaktaki taşı atlar (yeme yine zorunlu).
+- **Seçim / hamle:** Önce kendi taşına, sonra yeşil noktalı (sessiz) ya da kırmızı halkalı (yeme) hedefe dokun. Yeme varsa yalnızca yeme hedefleri görünür, diğer taşlar uyarı verir. `×2`, `×3` rozeti o hedefin kaç taş yediğini gösterir. Yenen taşlar hamle bitince kalkar.
+- **Seviyeler:** Bilgisayara karşı Kolay / Orta / Zor; 2 kişilik modda sıra 1. Oyuncu (Beyaz) → 2. Oyuncu (Kırmızı) şeklindedir. **↶ Geri Al** YZ modunda son turu, 2 kişilikte son hamleyi geri alır; **⏸️ Duraklat** (P / Esc; sekme gizlenince otomatik) tahtayı gizler ve süreyi durdurur. Beraberlik: 30 tur boyunca taş yenmez ve taş ilerlemezse.
+- **Klavye:** Ok tuşları imleci gezdirir, `Enter` / `Boşluk` seçer veya oynar; `Z` geri al, `P` duraklat, `Esc` duraklat / menü, `M` ses. Sonuç penceresinde `Enter` yeni oyunu başlatır.
+- **Kayıt:** `oyun-dama.state.v1` (seviye başına galibiyet / mağlubiyet / beraberlik / oynanan, yarım kalan oyun, ses tercihi). Yalnızca bu cihazda saklanır.
 
 **Sudoku: Sayı Yerleştirme**
 
@@ -157,7 +166,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 bil-fethet hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1622" />
+    <meta name="description" content="Dama — klasik taş stratejisi: 8×8 tahtada zorunlu yeme, çoklu yiyiş ve uçan dama; bilgisayara karşı 3 seviye (Kolay, Orta, Zor) veya aynı cihazda 2 kişilik düello. Geri al, süre, otomatik kayıt; klavye ve dokunmatik uyumlu, reklamsız, ücretsiz." />
+    <title>Dama — Klasik Taş Stratejisi | Bilgisayara Karşı ve 2 Kişilik</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1622'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle'%3E%E2%99%9F%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DYciZBz1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9O0vr-G.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="shell">
+        <header class="topbar">
+          <button id="btn-home" class="rbtn" type="button" aria-label="Ana ekrana dön" title="Ana ekran">🏠</button>
+          <div class="brand">
+            <span class="brand-kicker">ZEKA &amp; STRATEJİ · 2 KİŞİLİK DAMA</span>
+            <strong class="brand-name">Dama</strong>
+          </div>
+          <div class="top-right">
+            <div class="pill" title="Bilgisayara karşı kazanılan oyunlar"><span aria-hidden="true">🏆</span><strong id="st-won">0</strong></div>
+            <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+          </div>
+        </header>
+
+        <main>
+          <!-- ==================== MENÜ ==================== -->
+          <section id="screen-menu" class="screen" aria-label="Ana menü">
+            <div class="hero">
+              <span class="chip">♟️ DAMA · 8×8 · ZORUNLU YEME · ÇOKLU YİYİŞ</span>
+              <h1>Taşları diz, <span>rakibi sıkıştır!</span></h1>
+              <p>
+                Klasik dama tadında: taşların çapraz ilerler, <b>yeme zorunludur</b> ve aynı hamlede zincirleme
+                <b>çoklu yiyiş</b> yapabilirsin. Son sıraya ulaşan taş <b>dama</b> olur; çaprazda uzun yollar boyunca uçar ve
+                uzaktaki taşı yiyebilir. Bilgisayara karşı <b>3 seviye</b> ya da aynı cihazda <b>2 kişilik düello</b>;
+                hamleni <b>geri al</b>, süreyi takip et, yarım kalan oyunu sonra sürdür. Reklamsız, çevrimdışı.
+              </p>
+              <div class="hero-stats">
+                <span><b>8×8</b> tahta</span>
+                <span><b>12</b> taş</span>
+                <span><b>3</b> seviye</span>
+                <span><b>2</b> kişilik</span>
+                <span><b>Çoklu</b> yiyiş</span>
+              </div>
+            </div>
+
+            <button id="btn-continue" class="continue-btn" type="button" hidden>
+              <span class="cc-icon" aria-hidden="true">▶️</span>
+              <span class="cc-text"><b id="continue-title">DEVAM ET</b><small id="continue-desc"></small></span>
+              <span class="cc-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="mode-label">
+              <span>🤖 Bilgisayara karşı</span>
+              <span class="mode-hint">Beyaz taşlarla sen başlarsın</span>
+            </div>
+            <div class="diff-grid" id="diff-grid" role="group" aria-label="Zorluk seçimi">
+              <button class="diff-card" type="button" data-diff="kolay">
+                <span class="dc-icon" aria-hidden="true">🌱</span>
+                <span class="dc-name">Kolay</span>
+                <span class="dc-desc">Çırak seviye · rahat başlangıç</span>
+                <span class="dc-best" data-best="kolay">Henüz oynanmadı</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="diff-card" type="button" data-diff="orta">
+                <span class="dc-icon" aria-hidden="true">⚔️</span>
+                <span class="dc-name">Orta</span>
+                <span class="dc-desc">Usta seviye · hamleyi hesaplar</span>
+                <span class="dc-best" data-best="orta">Henüz oynanmadı</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="diff-card" type="button" data-diff="zor">
+                <span class="dc-icon" aria-hidden="true">👑</span>
+                <span class="dc-name">Zor</span>
+                <span class="dc-desc">Şampiyon · derin hesap, az hata</span>
+                <span class="dc-best" data-best="zor">Henüz oynanmadı</span>
+                <span class="dc-play">OYNA <span aria-hidden="true">→</span></span>
+              </button>
+            </div>
+
+            <button class="duel-card" id="btn-duel" type="button">
+              <span class="duel-icon" aria-hidden="true">👥</span>
+              <span class="duel-text">
+                <b>AYNI CİHAZDA 2 KİŞİ</b>
+                <small>1. Oyuncu Beyaz · 2. Oyuncu Kırmızı — sırayla oynayın</small>
+              </span>
+              <span class="duel-play">BAŞLAT <span aria-hidden="true">→</span></span>
+            </button>
+
+            <div class="how-grid">
+              <article class="how-card">
+                <span class="how-no">1</span>
+                <h3>Çapraz ilerle, yeme zorunlu</h3>
+                <p>Taşlar çapraz öne bir kare gider. Komşu karede rakip taş varken arkası boşsa onu atlaman gerekir; <b>yeme varsa başka hamle yapılamaz</b>.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-no">2</span>
+                <h3>Çoklu yiyiş</h3>
+                <p>Aynı hamlede art arda birkaç taş yiyebilirsin. <b>Kırmızı halkalı</b> hedeflerden birine dokun; taşın zincirin sonundaki yere gider. Yenen taşlar hamle bitince kalkar.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-no">3</span>
+                <h3>Dama ol, rakibi sıkıştır</h3>
+                <p>Son sıraya ulaşan taş <b>♛ dama</b> olur; çaprazda istediği kadar uzağa gider ve uzaktaki taşı atlar. Rakibin taşı ya da hamlesi kalmazsa kazanırsın.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== OYUN ==================== -->
+          <section id="screen-game" class="screen" aria-label="Dama tahtası" hidden>
+            <div class="game-wrap">
+              <div class="hud-top">
+                <span class="chip gold" id="hud-mode">🤖 ORTA</span>
+                <span class="chip ghost" id="hud-turn">SIRA: SEN</span>
+                <span class="chip bad" id="hud-force" hidden>YEME ZORUNLU</span>
+                <button id="btn-pause" class="btn ghost small" type="button" title="Duraklat (P)">⏸️ Duraklat</button>
+                <button id="btn-quit" class="btn ghost small" type="button">← MENÜ</button>
+              </div>
+
+              <div class="game-layout">
+                <div class="board-col">
+                  <div class="pstrip" id="strip-top"></div>
+                  <div class="board-frame">
+                    <div id="board" class="dboard" role="grid" aria-label="Dama tahtası, 8'e 8"></div>
+                    <div id="toast" class="board-toast" hidden aria-live="polite"></div>
+                    <div id="pause-cover" class="pause-cover" hidden>
+                      <div class="pc-icon" aria-hidden="true">⏸️</div>
+                      <p>Oyun duraklatıldı</p>
+                      <small>Tahta gizlendi, süre durdu.</small>
+                      <button id="btn-resume" class="btn primary" type="button">DEVAM ET →</button>
+                    </div>
+                  </div>
+                  <div class="pstrip" id="strip-bottom"></div>
+                </div>
+
+                <aside class="side-col">
+                  <div class="stats">
+                    <div class="stat"><span>Süre</span><b id="st-time">0:00</b></div>
+                    <div class="stat"><span>Hamle</span><b id="st-moves">0</b></div>
+                    <div class="stat"><span>Yenen taş</span><b id="st-caps">0</b></div>
+                  </div>
+
+                  <div class="turn-card" id="turn-card">
+                    <span class="turn-disc w" id="turn-disc" aria-hidden="true"></span>
+                    <div class="turn-text">
+                      <b id="turn-title">Sıra sende</b>
+                      <small id="turn-sub">Beyaz taşlarından birini seç</small>
+                    </div>
+                  </div>
+
+                  <p class="status-line" id="status-line">Taşını seç, yeşil noktalara dokun.</p>
+
+                  <div class="tool-grid">
+                    <button id="btn-undo" class="tbtn" type="button" title="Geri al (Z)"><span aria-hidden="true">↶</span> <b>Geri Al</b></button>
+                    <button id="btn-new" class="tbtn" type="button"><span aria-hidden="true">🔁</span> <b>Yeni Oyun</b></button>
+                  </div>
+
+                  <div class="legend" aria-label="Tahta işaretleri">
+                    <span><i class="lg-dot" aria-hidden="true"></i> Oynanabilir kare</span>
+                    <span><i class="lg-cap" aria-hidden="true"></i> Yeme hamlesi</span>
+                    <span><i class="lg-crown" aria-hidden="true">♛</i> Dama (uçan taş)</span>
+                  </div>
+
+                  <div class="tips">
+                    <b>İpucu:</b> Yeme varsa başka hamle yapılamaz; çoklu yiyişte taşın son durak hedeflerden birine dokun.
+                    Dama olan taş çaprazda istediğin kadar uzağa gider ve uzaktaki taşı atlar. Klavye: ok tuşları + Enter, Z geri al, P duraklat, M ses.
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">Bilişim Dersliği · Dama · reklamsız, ücretsiz · ilerlemen yalnızca bu cihazda saklanır</footer>
+      </div>
+
+      <div id="result" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="result-icon" id="result-icon" aria-hidden="true">🏆</div>
+          <p class="modal-kicker" id="result-kicker">DAMA BİTTİ</p>
+          <h2 id="result-title">Kazandın!</h2>
+          <p class="result-desc" id="result-desc"></p>
+          <div class="modal-actions">
+            <button id="btn-again" class="btn primary" type="button">YENİ OYUN →</button>
+            <button id="btn-menu" class="btn ghost" type="button">ANA MENÜ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
