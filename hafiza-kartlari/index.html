@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
-    <meta name="description" content="Hafıza Kartları: Eşini Bul — 9 temalı bölümde (6'dan 18 çifte) ve Bilişim, Matematik, Fen, Türkçe, Sosyal Bilgiler ders modunda kavram-karşılık eşleştirme. Süre, hamle, 1–3 yıldız; reklamsız, ücretsiz." />
-    <title>Hafıza Kartları: Eşini Bul — Eşleştirme Oyunu</title>
+    <meta name="description" content="Hafıza Kartları: Eşini Bul 2.0 — 15 temalı bölüm (6'dan 18 çifte), altın çiftler, kombo ve puan, rüzgâr, ipucu & karıştır güçlendirmeleri, 60 saniyelik Zamana Karşı modu ve 5 dersten 70 kavram çiftiyle Ders Modu. Reklamsız, ücretsiz." />
+    <title>Hafıza Kartları: Eşini Bul 2.0 — Eşleştirme & Zamana Karşı</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-BtaqIbfW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-AzAIeyTJ.css">
+    <script type="module" crossorigin src="./assets/index-Cy7agBTL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dt6U48B7.css">
   </head>
   <body>
     <div id="app">
@@ -20,8 +20,9 @@
             <strong class="brand-name">Hafıza Kartları: Eşini Bul</strong>
           </div>
           <div class="top-right">
-            <div class="pill" title="Bölümlerden kazanılan toplam yıldız"><span aria-hidden="true">⭐</span><strong id="st-stars">0 / 27</strong></div>
-            <button id="btn-mute" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+            <div class="pill" title="Bölümlerden kazanılan toplam yıldız"><span aria-hidden="true">⭐</span><strong id="st-stars">0 / 45</strong></div>
+            <button id="btn-sound" class="rbtn" type="button" aria-label="Ses efektleri (M)" title="Ses efektleri (M)">🔊</button>
+            <button id="btn-music" class="rbtn" type="button" aria-label="Müzik (N)" title="Müzik (N)" aria-pressed="true">🎵</button>
           </div>
         </header>
 
@@ -29,75 +30,118 @@
           <!-- ==================== MENÜ ==================== -->
           <section id="screen-menu" class="screen" aria-label="Ana menü">
             <div class="hero">
-              <span class="chip">🃏 HAFIZA KARTLARI: EŞİNİ BUL</span>
+              <span class="chip">🃏 HAFIZA KARTLARI 2.0 · EŞİNİ BUL</span>
               <h1>Çevir, <span>eşini bul!</span></h1>
               <p>
-                Kartları çevir, aynı olanları eşleştir. <b>9 temalı bölümde</b> 6 çiftten 18 çifte kadar zorlaşan tablolar;
-                <b>Ders Modu’nda</b> Bilişim, Matematik, Fen Bilimleri, Türkçe ve Sosyal Bilgiler’den <b>70 kavram çifti</b>:
-                kavramı karşılığıyla eşleştir. Az hamlede bitir, 3 yıldız kazan!
+                <b>15 temalı bölümde</b> aynı resimleri eşleştir; <b>⭐ altın çiftleri</b> yakala, <b>🔥 kombo</b> yap,
+                <b>🔍 ipucu</b> ve <b>🔀 karıştır</b> güçlendirmelerini kullan. <b>Ders Modu’nda</b> 5 dersten 70 kavram
+                çiftini karşılığıyla eşleştir; <b>⚡ Zamana Karşı’da</b> 60 saniyede en yüksek skoru kır!
               </p>
               <div class="hero-stats">
-                <span><b>9</b> bölüm</span>
-                <span><b>9</b> tema</span>
-                <span><b>5</b> ders</span>
+                <span><b>15</b> bölüm</span>
+                <span><b>45</b> yıldız</span>
+                <span><b>3</b> mod</span>
                 <span><b>70</b> kavram çifti</span>
-                <span><b>1–3</b> yıldız</span>
+                <span><b>9</b> tema</span>
               </div>
             </div>
 
-            <div class="mode-grid">
-              <article class="mode-card" aria-label="Bölümler">
-                <div class="mode-head">
-                  <h2>🧠 Bölümler</h2>
-                  <span class="mode-tag">Eşini bul</span>
-                </div>
-                <p class="mode-desc">Her bölümde yeni bir tema ve daha büyük tablo. Bölümü bitirince sıradaki açılır; kalan yıldızları toplamak için tekrar oyna.</p>
-                <div id="levels-grid" class="levels-grid"></div>
-              </article>
+            <div class="tabs" role="tablist" aria-label="Oyun modları">
+              <button class="tab-btn is-active" type="button" role="tab" data-tab="levels" aria-selected="true">🗺️ Bölümler</button>
+              <button class="tab-btn" type="button" role="tab" data-tab="subject" aria-selected="false">📚 Ders Modu</button>
+              <button class="tab-btn" type="button" role="tab" data-tab="blitz" aria-selected="false">⚡ Zamana Karşı</button>
+            </div>
 
-              <article class="mode-card" aria-label="Ders Modu">
-                <div class="mode-head">
-                  <h2>📚 Ders Modu</h2>
-                  <span class="mode-tag">Kavram ↔ Karşılık</span>
+            <div class="tab-panels">
+              <section id="panel-levels" class="tab-panel" role="tabpanel" aria-label="Bölümler">
+                <div class="panel-head">
+                  <h2>Bölümler</h2>
+                  <span class="panel-note">1–9 keşif · 10–15 ustalık (🌪️ rüzgâr) · 1–3 yıldız</span>
                 </div>
-                <p class="mode-desc">Bir ders seç; o dersten rastgele 6 kavram çifti (12 kart) gelir. Kavramı karşılığıyla eşleştir, eşleşince açıklamayı oku.</p>
+                <div id="levels-grid" class="levels-grid"></div>
+              </section>
+
+              <section id="panel-subject" class="tab-panel" role="tabpanel" aria-label="Ders Modu" hidden>
+                <div class="panel-head">
+                  <h2>Ders Modu</h2>
+                  <span class="panel-note">Kavram ↔ karşılık · her turda rastgele 6 çift</span>
+                </div>
                 <div id="subjects-grid" class="subjects-grid"></div>
-                <p class="mini-note">Her turda farklı 6 çift · toplam 70 kavram çifti</p>
-              </article>
+                <p class="mini-note">5 ders · toplam 70 kavram çifti · eşleşince açıklama notu · kombo ve güçlendirmeler burada da geçerli</p>
+              </section>
+
+              <section id="panel-blitz" class="tab-panel" role="tabpanel" aria-label="Zamana Karşı" hidden>
+                <div class="blitz-card">
+                  <div class="blitz-icon" aria-hidden="true">⚡</div>
+                  <div class="blitz-info">
+                    <h2>Zamana Karşı</h2>
+                    <p>
+                      <b>60 saniyen var.</b> Her eşleşme <b>+2 sn</b> (⭐ altın çift <b>+2 sn</b> daha) kazandırır ve komboyla puan katlanır.
+                      4×4 tabloyu tamamen temizlerse <b>+15 sn</b> ve yepyeni bir tablo gelir. Süre bitince skorun kaydedilir!
+                    </p>
+                    <div class="blitz-stats">
+                      <div class="bst"><span>🏆 En iyi skor</span><b id="blitz-best">0</b></div>
+                      <div class="bst"><span>🧹 En çok tablo</span><b id="blitz-best-boards">0</b></div>
+                      <div class="bst"><span>🎮 Oynama</span><b id="blitz-plays">0</b></div>
+                    </div>
+                    <button id="btn-blitz" class="btn blitz" type="button">⚡ ZAMANA KARŞI BAŞLAT</button>
+                  </div>
+                </div>
+              </section>
             </div>
 
             <div class="how-grid">
               <article class="how-card">
                 <span class="how-no">1</span>
-                <h3>İki kart çevir</h3>
-                <p>Bir karta dokun, açılır. Sonra ikinci bir karta dokun. Farklıysa iki kart da geri kapanır; aynıysa açık kalır.</p>
+                <h3>Kart çevir, eşini bul</h3>
+                <p>İki kart çevir: aynıysa açık kalır ve puan kazanırsın; farklıysa geri kapanır ve <b>kombo sıfırlanır</b>.</p>
               </article>
               <article class="how-card">
                 <span class="how-no">2</span>
-                <h3>Eşini bul</h3>
-                <p>Emoji bölümlerinde aynı resmi, Ders Modu’nda kavramı karşılığını bul (ör. <b>CPU ↔ İşlemci</b>). Tüm çiftleri eşleştirince bölüm biter.</p>
+                <h3>🔥 Kombo &amp; ⭐ altın çift</h3>
+                <p>Peş peşe eşleşmeler komboyu büyütür: her eşleşme <b>10 × kombo</b> (en çok ×5) puan. Altın çiftler <b>+40 puan</b> (Zamana Karşı’da +2 sn) verir.</p>
               </article>
               <article class="how-card">
                 <span class="how-no">3</span>
-                <h3>Az hamlede 3 yıldız</h3>
-                <p>Çift sayısının 1,6 katına kadar hamlede bitirirsen <b>★★★</b>, 2,4 katına kadar <b>★★☆</b>, fazlası <b>★☆☆</b>. Süre ve hamle sayılır, en iyi derecen kaydedilir.</p>
+                <h3>🔍 İpucu &amp; 🔀 Karıştır</h3>
+                <p>İpucu (2 jeton) eş olan iki kartı kısa süre gösterir; Karıştır (1 jeton) kapalı kartların yerini değiştirir. Kısayol: <b>H</b> ve <b>S</b>.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-no">4</span>
+                <h3>🌪️ Rüzgâr &amp; yıldızlar</h3>
+                <p>10. bölümden sonra her birkaç yanlışta rüzgâr kartları karıştırır. Çift sayısının 1,6 katına kadar hamlede bitir: <b>★★★</b>; 2,4 katına kadar <b>★★☆</b>.</p>
               </article>
             </div>
           </section>
 
           <!-- ==================== OYUN ==================== -->
           <section id="screen-game" class="screen" aria-label="Oyun tablosu" hidden>
-            <div class="game-wrap">
-              <div class="hud">
-                <span class="chip gold" id="hud-level">BÖLÜM 1</span>
-                <span class="chip ghost" id="hud-pairs">EŞ 0 / 6</span>
-                <span class="chip ghost" id="hud-moves">HAMLE 0</span>
-                <span class="chip ghost" id="hud-time" title="Süre">⏱️ 0:00</span>
+            <div class="game-wrap" id="game-wrap">
+              <div class="hud-top">
+                <span class="chip gold" id="hud-level">BÖLÜM 1 · MEYVE BAHÇESİ</span>
+                <span class="chip combo" id="hud-combo" hidden>🔥 KOMBO ×2</span>
                 <button id="btn-quit" class="btn ghost small" type="button">← MENÜ</button>
               </div>
+              <div class="stats" aria-label="Oyun bilgileri">
+                <div class="stat"><span>EŞ</span><b id="hud-pairs">0 / 6</b></div>
+                <div class="stat"><span>HAMLE</span><b id="hud-moves">0</b></div>
+                <div class="stat"><span>SÜRE</span><b id="hud-time">⏱️ 0:00</b></div>
+                <div class="stat"><span>PUAN</span><b id="hud-score">0</b></div>
+              </div>
               <p id="pair-note" class="pair-note" role="status" hidden></p>
-              <div id="board" class="board" role="group" aria-label="Hafıza kartları"></div>
-              <p class="turn-hint">Aynı olan kartlar açık kalır, farklı olanlar geri kapanır. Tüm çiftleri bulunca bölüm tamamlanır.</p>
+              <div id="board-wrap" class="board-wrap">
+                <div id="board" class="board" role="group" aria-label="Hafıza kartları"></div>
+                <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+              </div>
+              <div class="powerups" aria-label="Güçlendirmeler">
+                <button id="btn-hint" class="pbtn" type="button" title="Eş olan iki kartı kısa süre göster (H)">
+                  <span class="picon" aria-hidden="true">🔍</span><span class="plabel">İpucu</span><span class="pcount" id="hint-count">2</span>
+                </button>
+                <button id="btn-shuffle" class="pbtn" type="button" title="Kapalı kartların yerini karıştır (S)">
+                  <span class="picon" aria-hidden="true">🔀</span><span class="plabel">Karıştır</span><span class="pcount" id="shuffle-count">1</span>
+                </button>
+              </div>
+              <p class="turn-hint" id="turn-hint">Aynı olan kartlar açık kalır, farklı olanlar geri kapanır.</p>
             </div>
           </section>
         </main>
