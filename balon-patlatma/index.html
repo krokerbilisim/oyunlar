@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1230" />
+    <meta
+      name="description"
+      content="Balon Patlatma — gökyüzünde yükselen renkli balonları nişan alıp patlat! 12 bölüm, 3 tema (Gündüz, Gün Batımı, Yıldızlı Gece), kombo çarpanı, altın balon, bombalardan kaçış, yıldızlar ve otomatik kayıt. Dokunmatik ve fare/klavye uyumlu, reklamsız, ücretsiz."
+    />
+    <title>Balon Patlatma — Renkli Balonları Patlat · 12 Bölüm, 3 Tema, Kombo</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1230'/%3E%3Cellipse cx='32' cy='27' rx='15' ry='18' fill='%23f472b6'/%3E%3Cellipse cx='26' cy='20' rx='5' ry='7' fill='%23ffffff' opacity='.45'/%3E%3Cpath d='M32 45l-4 7h8z' fill='%23f472b6'/%3E%3Cpath d='M32 52c-5 3 5 5 0 8' fill='none' stroke='%23e2e8f0' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BwZn1JqT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2DRprIR.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-theme="gunduz">
+      <canvas id="game-canvas" aria-label="Balon Patlatma oyun alanı: gökyüzünde yükselen renkli balonlar"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+        <button id="btn-pause" class="rbtn" type="button" aria-label="Oyunu duraklat (P)" title="Duraklat (P)" hidden>⏸️</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">BP</span>
+            <div class="brand-text">
+              <span class="kicker">GÖKYÜZÜNDE BALON AVI · 12 BÖLÜM</span>
+              <strong class="logo">BALON <em>PATLATMA</em></strong>
+            </div>
+          </div>
+          <h1>Balonları patlat, <span>yıldızları topla!</span></h1>
+          <p class="lead">
+            Gökyüzünde yükselen renkli balonlara <b>nişan al, dokun ve patlat</b>. Üst üste hızlı patlatırsan <b>kombo çarpanı</b> büyür;
+            <b>altın balon</b> can verir, <b>bombalara</b> dokunmak ya da balonları kaçırmak canını götürür. 12 bölüm, 3 tema, 36 yıldız!
+          </p>
+          <div class="stat-row">
+            <span><b>12</b> bölüm</span>
+            <span><b>3</b> tema</span>
+            <span><b>36</b> yıldız</span>
+            <span><b>×5</b> kombo</span>
+          </div>
+
+          <button id="btn-resume" class="resume" type="button">
+            <span class="resume-icon" aria-hidden="true">▶</span>
+            <span class="resume-text"><b id="resume-title">BAŞLA</b><small id="resume-sub">Bölüm 1 · Gündüz</small></span>
+            <span class="resume-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>ÇÖZÜLEN BÖLÜM</span><strong id="menu-solved">0 / 12</strong></div>
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 36</strong></div>
+          </div>
+
+          <div class="section-head">
+            <h2>Bölümler</h2>
+            <em>🌤️ Gündüz 1–4 · 🌇 Gün Batımı 5–8 · 🌙 Yıldızlı Gece 9–12</em>
+          </div>
+          <div id="level-grid" class="level-grid" role="group" aria-label="Bölüm seçimi"></div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Nişan al, dokun</h3>
+              <p>Balona <b>dokun</b> ya da <b>tıkla</b>; alttaki oyuncu dartı fırlatır. Klavyede <b>← →</b> ile nişancıyı kaydır, <b>Boşluk</b> ile yukarı at.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Bombalardan kaç</h3>
+              <p>💣 bombaya isabet ettirmek ya da balonun ekranın üstünden kaçmasına izin vermek <b>1 can</b> götürür. 3 canın var.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Kombo yap</h3>
+              <p>Aynı renk değil, <b>hızlı üst üste</b> patlat! Her ardışık patlama çarpanı büyütür (×5’e kadar). Altın balon <b>+1 can</b> ve bonus puan verir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="hud-top">
+          <div class="hud-card">
+            <div class="hud-line"><span class="hud-k">BÖLÜM</span><strong id="hud-level">1 · Gündüz</strong></div>
+            <div class="hud-line hud-line-2"><span class="hud-k">HEDEF</span><strong id="hud-goal">0 / 8 balon</strong></div>
+          </div>
+          <div class="hud-center">
+            <div id="hud-hearts" class="hud-hearts" aria-label="Kalan can">❤️❤️❤️</div>
+            <div class="goal-track" role="progressbar" aria-label="Bölüm hedefi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="goal-fill" class="goal-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="score-card">
+            <span class="hud-k">PUAN</span>
+            <strong id="hud-score" class="hud-score">0</strong>
+            <span id="hud-combo" class="combo-chip" hidden>×1 KOMBO</span>
+          </div>
+          <div id="hud-hint" class="hint-chip">🎯 Balona dokun ya da tıkla</div>
+        </div>
+      </section>
+
+      <!-- ============================== DURAKLAT ============================== -->
+      <div id="pause-overlay" class="overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı">
+          <p class="modal-kicker">DURAKLATILDI</p>
+          <h2>Mola zamanı</h2>
+          <p class="modal-desc">Balonlar ve süre durdu. Hazır olunca devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume-game" class="btn-gold" type="button">▶ DEVAM ET</button>
+            <button id="btn-restart" class="btn-ghost" type="button">🔄 BAŞTAN BAŞLA</button>
+            <button id="btn-pause-menu" class="btn-ghost" type="button">← BÖLÜMLERE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-label="Bölüm sonucu">
+          <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">BÖLÜM 1 · GÜNDÜZ</p>
+          <div class="win-stars" id="res-stars" aria-hidden="true">★★★</div>
+          <h2 id="res-title">BÖLÜM TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">Harika! Balonları patlattın.</p>
+          <p class="res-score-line"><span>PUAN</span> <strong id="res-score">0</strong> <span id="res-best" class="best-badge" hidden>🏅 YENİ REKOR!</span></p>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">SONRAKİ BÖLÜM →</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">← BÖLÜMLERE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun yüklenemedi</h1>
+        <p>Sayfayı yenilemeyi dene.</p>
+      </div>
+    </div>
+
+  </body>
+</html>

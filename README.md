@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on dokuz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan yirmi oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Balon Patlatma** (`balon-patlatma/`) | Arcade · Aksiyon | 2D nişan & balon patlatma (12 bölüm, 3 tema) | Gökyüzünde yükselen renkli balonlara **nişan al, dokun/tıkla ve patlat**: alttaki nişancı dart fırlatır. **12 bölüm, 3 tema:** 🌤️ Gündüz (1–4), 🌇 Gün Batımı (5–8), 🌙 Yıldızlı Gece (9–12); hedef 8 → 20 balon. **Renk puanları:** mavi 10, yeşil 15, sarı 20, pembe 25, mor 30. **Kombo:** 1,6 sn içinde ardışık patlatmalar çarpanı ×1,25 adımlarla ×5’e kadar büyütür. 🌟 **Altın balon** +1 can (en fazla 3) ve 75 puan; 💣 **bomba** patlarsa ya da normal balon üstten kaçarsa −1 can. **3 can**; bölüm sonunda kalan cana göre **1–3 yıldız** + bonus (can × 100) ve bölüm başına en iyi puan (toplam 36 yıldız). **Kontroller:** doğrudan balona tıkla/dokun; ← → / A D nişancıyı kaydırır, Boşluk yukarı atar; P/Esc duraklat, R baştan, M ses; mobilde dokunmatik. Canvas 2D gökyüzü (bulutlar, güneş/ay, yıldızlar, tepeler), parçacık patlamaları, süzülen ip ve ışıltılar, WebAudio sesleri (atış, patlama, altın, bomba, fanfar), otomatik kayıt (`oyun-balon-patlatma.state.v1`), duraklatma, reklamsız, çevrimdışı, mobil + masaüstü. 59/59 Playwright testi, 24/24 yerleşim ölçümü. |
 | **Neon Ralli** (`neon-ralli/`) | Yarış · 3D | 3D yağmurlu dağ yarışı (Three.js) | Fırtınalı dağ geçidinde **4 araçlık sprint**: 3 rakip (KIZIL, MAVİ ŞİMŞEK, KARA KURT) + sen; **3 pist** — 🌆 Alacakaranlık Geçidi (1,5 km, gün batımı sağanağı), 🌩️ Gece Fırtınası (1,7 km, şimşekli neon mavisi/pembe), 🌄 Şafak Seli (1,9 km, sel gibi yağmur) ve **3 zorluk** (Kolay/Normal/Zor; rakip hızı + çizgi ustalığı). **Gerçek zamanlı WebGL görseller:** prosedürel gökyüzü shader'ı (fırtına bulutları + gün batımı), ıslak asfalt (PBR clearcoat + su birikintisi pürüzlülük haritası + PMREM ortam yansımaları), kayalık kanyon duvarları (vertex renkli, flat-shaded), sırtlarda çam ormanı (InstancedMesh), parlayan **neon kemer kapılar + yan çerçeveler + bariyer rayları**, viraj okları, START/FİNİŞ takları, hacimsel far huzmeleri, stop lambası yansıma izleri, **yağmur çizgileri** (2 katman LineSegments, hıza göre eğilir), lastik su sıçraması (parçacık), şimşek çakmaları, **HDR + UnrealBloom + hareket bulanıklığı + kromatik sapma + vinyet + film greni** (EffectComposer, HalfFloat). **Oynanış:** otomatik gaz, ← → / A D direksiyon, ↓ / S fren, Boşluk drift (daha çevik), rüzgâr gölgesi (öndeki aracın arkasında +%7,5 son hız), bariyer çarpması (hız kaybı + sarsıntı), araç teması (yanal itme), 3–2–1–GO geri sayımı, canlı sıra (1.–4.) ve hız (km/s) HUD'ı, ilerleme çubuğu, süre, en iyi sıra/süre kaydı (pist × zorluk), zafer sayacı, duraklatma, dokunmatik ◀ ▶ / 💨 drift / 🛑 fren düğmeleri, WebAudio sesleri (motor, yağmur, şimşek, çarpışma, fanfar). Reklamsız, çevrimdışı, mobil + masaüstü. 78/78 Playwright testi (fizik, HUD, girdi, 3 pist, 3 zorluk, mobil, WebGL tuval örneklemesi), 12/12 yerleşim ölçümü. |
 | **Labirent** (`labirent/`) | Zeka & Strateji · Arcade | Prosedürel labirent (30 bölüm, 3 dünya) | Her bölümde yeniden üretilen labirentte 🏠 başlangıçtan 🏁 çıkışa ulaş: **7×7 → 19×19** büyüyen **30 bölüm**, üç dünya (🌿 Bahçe 1–10, 🕳️ Mağara 11–20, 🌌 Uzay 21–30). Her bölümün **3★ hedef süresi** var (en kısa yol × 520 ms + 2 sn); hedefi aşınca 2★, çok aşınca 1★. **💡 Yol Göster** (bölüm başına 1 hak) çıkışa giden altın patikayı 2,8 sn gösterir ve kazanılacak yıldızı bir azaltır. **⏸️ Duraklat** (P / Esc / sekme gizlenince) süreyi durdurur, **🔄 Baştan** (R) bölümü sıfırlar; yarım kalan bölüm otomatik kaydedilir ve menüdeki **DEVAM ET** ile sürer. Ok tuşları / WASD, labirent üzerinde kaydırma, ekran yön tuşları (D-pad); ziyaret izi, anlık potansiyel yıldız, en iyi süreler, rekor rozeti, konfeti ve WebAudio sesleri (M). Reklamsız, çevrimdışı, mobil + masaüstü. 66/66 Playwright testi, 96 yerleşim ölçümü (30 bölüm × 3 görünüm). |
 | **XOX: Üç Taş** (`xox/`) | Zeka & Strateji · 2 Kişilik | Üç taş (3×3) + yapay zekâ | 3×3 tahtada sırayla boş kareye **X** ya da **O** koy; yatay, dikey veya çapraz **üçlüyü** ilk kuran turu kazanır. **Bilgisayara karşı 3 seviye:** Kolay (rastgele oynar, hata yapar), Orta (kazanır ve bloklar, bazen şaşırır), Zor (**minimax** + alfa-beta: her hamleyi hesaplar, en iyi sonuç beraberlik). **Aynı cihazda 2 kişilik düello** (X başlar, her yeni turda başlayan taraf değişir). **↶ Geri Al** (YZ modunda AI + oyuncu hamlesini birlikte geri alır), **🔄 Yeni Tur**, **⏸️ Duraklat** (P / Esc / sekme gizlenince), tur, hamle ve süre sayaçları, kazanan üçlüde altın ışıltı, **otomatik kayıt / DEVAM ET**, seviye başına G / M / B istatistikleri ve galibiyet serisi; WebAudio sesleri (M), klavye (1–9, ok tuşları + Enter, Z, P, R, M) + dokunmatik; reklamsız, çevrimdışı. 92/92 Playwright testi (motor + arayüz + kalıcılık), 60 yerleşim ölçümü. |
@@ -31,6 +32,15 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Balon Patlatma**
+
+- **Amaç:** Her bölümde hedef sayıda balonu (1. bölüm 8 → 12. bölüm 20) patlat; ekranın üstünden kaçmalarına izin verme. 3 canın var; kalan can bölüm sonundaki yıldızı belirler (3 can = 3★, 2 can = 2★, 1 can = 1★) ve can × 100 bonus puan verir.
+- **Kontroller:** Balona **tıkla/dokun** — alttaki nişancı o yöne dart fırlatır. Klavyede **← → / A D** nişancıyı kaydırır, **Boşluk** yukarı dart atar, **P / Esc** duraklat, **R** baştan, **M** ses.
+- **Puan & kombo:** mavi 10, yeşil 15, sarı 20, pembe 25, mor 30 puan. 1,6 sn içinde ardışık patlatma kombo çarpanını ×1,25 → ×1,5 → … → ×5’e çıkarır; ara verirsen sıfırlanır.
+- **Özel balonlar:** 🌟 **Altın balon** +1 can (en fazla 3) ve 75 puan (çarpanlı); 💣 **bomba** patlarsa −1 can ve sarsıntı/flaş. Normal balon üstten kaçarsa da −1 can; kaçan bomba zarar vermez.
+- **Bölümler & temalar:** 1–4 🌤️ Gündüz, 5–8 🌇 Gün Batımı, 9–12 🌙 Yıldızlı Gece. Bölüm ilerledikçe hedef, balon hızı ve bomba oranı artar, balon çıkış aralığı kısalır (1–2. bölümde bomba yok).
+- **Kayıt:** `oyun-balon-patlatma.state.v1` (`unlocked`, `stars`, `best`, `lastLevel`, `muted`), `oyun-balon-patlatma.settings.v1` (`{ muted }`). Daha zayıf tekrar oynama rekoru ve yıldızı düşürmez. Test kancası: `window.__balon`.
 
 **Neon Ralli**
 
@@ -197,7 +207,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi labirent neon-ralli xox index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

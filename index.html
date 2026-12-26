@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -262,6 +262,7 @@
       .card.xox { --accent: #38bdf8; --accent2: #f472b6; --accent-ink: #06243b; }
       .card.maze { --accent: #4ade80; --accent2: #fde047; --accent-ink: #052e1b; }
       .card.neon { --accent: #b8ff3c; --accent2: #b45cff; --accent-ink: #0c1a05; }
+      .card.balloon { --accent: #fb7185; --accent2: #fbbf24; --accent-ink: #3a0713; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -538,7 +539,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On dokuz oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -554,13 +555,48 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card balloon" data-cats="arcade aksiyon">
+          <div class="media">
+            <a href="./balon-patlatma/" aria-label="Balon Patlatma oyununu aç">
+              <img class="main" src="./assets/games/balon-patlatma-main.jpg" alt="Balon Patlatma: gün batımı gökyüzünde renkli balonlar ve altın balon; dart, +113 ALTIN ve ×1.75 KOMBO yazıları, 3 kalp ve 176 puan" loading="lazy" />
+              <img class="peek" src="./assets/games/balon-patlatma-peek.jpg" alt="Balon Patlatma menüsü: gündüz gökyüzünde süzülen balonlar, 12 bölüm kartı (5/12 çözülen, 13/36 yıldız) ve DEVAM ET düğmesi" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ARCADE</span><span>12 BÖLÜM</span><span>3 TEMA</span><span>KOMBO ×5</span><span>36 YILDIZ</span></div>
+            <h2>Balon Patlatma</h2>
+            <p class="desc">
+              Gökyüzünde yükselen renkli balonlara <b>nişan al, dokun ve patlat</b>! <b>12 bölüm, 3 tema</b>: 🌤️ Gündüz (1–4), 🌇 Gün Batımı (5–8), 🌙 Yıldızlı Gece (9–12).
+              Her bölümde hedef sayıda balonu patlat; <b>üst üste hızlı patlatınca kombo çarpanı</b> ×5’e kadar büyür (mavi 10, yeşil 15, sarı 20, pembe 25, mor 30 puan).
+              🌟 <b>Altın balon</b> +1 can ve 75 puan verir; 💣 <b>bombaya dokunmak</b> ya da balonun ekranın üstünden kaçmasına izin vermek 1 can götürür (3 can).
+              Bölüm bitince kalan cana göre 1–3 yıldız ve bonus puan (can × 100) kazanılır; bölüm başına en iyi puan ve 36 yıldız kaydedilir.
+              <b>← → / A D</b> nişancıyı kaydırır, <b>Boşluk</b> yukarı dart atar; doğrudan balona tıkla/dokun da olur. <b>P</b> duraklat, <b>R</b> baştan, <b>M</b> ses.
+              Canvas 2D gökyüzü, parçacık efektleri, WebAudio sesleri, otomatik kayıt, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🎈 12 bölüm · 3 tema · 36 yıldız</li>
+              <li>🔥 kombo ×5 · altın balon · bombalar</li>
+              <li>📱 dokunmatik · klavye (← → / Boşluk)</li>
+              <li>💾 Otomatik kayıt · reklamsız · çevrimdışı</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./balon-patlatma/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> ← → / A D nişancı · Boşluk at · P duraklat · R baştan · M ses<br /><b>Telefon:</b> balona dokun — alttaki nişancı dart fırlatır</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card neon" data-cats="yaris 3d">
           <div class="media">
             <a href="./neon-ralli/" aria-label="Neon Ralli oyununu aç">
               <img class="main" src="./assets/games/neon-ralli-main.jpg" alt="Neon Ralli: Alacakaranlık Geçidi'nde yağmurlu dağ yolunda yeşil ralli aracı, kırmızı rakip, pembe neon kapı ve viraj oku; 1. sıra, 191 km/s" loading="lazy" />
               <img class="peek" src="./assets/games/neon-ralli-peek.jpg" alt="Neon Ralli: Gece Fırtınası'nda şimşek çakarken mavi ve pembe neon ışıklı virajda dört araç yarışıyor; 2. sıra, 150 km/s" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3D YARIŞ</span>
           </div>
           <div class="body">
             <div class="meta"><span>3D YARIŞ</span><span>3 PİST</span><span>4 ARAÇ</span><span>3 ZORLUK</span><span>YAĞMUR · ŞİMŞEK</span></div>
@@ -1206,7 +1242,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
