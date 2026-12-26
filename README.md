@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan yirmi bir oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan yirmi iki oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Mangala** (`mangala/`) | Zeka & Strateji · Arcade · 2 Kişilik | Geleneksel Türk mangalası (12 çukur, 48 taş, 2 kale) | Kendi çukurundaki **tüm taşları** al, saat yönünün tersine (soldan sağa → kendi kalen → rakibin çukurları sağdan sola; rakip kalesi atlanır) **birer birer dağıt**. Son taş **kendi kalene** düşerse yeniden oyna; **kendi boş çukuruna** düşer ve karşı çukur doluysa ikisini de kalene topla (**içerik**). Sırası gelenin çukurları boşalınca oyun biter, kalan taşlar sahiplerinin kalesine gider; **kalede çok taşı olan kazanır**. **Modlar:** 🤖 Bilgisayara karşı **Kolay / Orta / Zor** (Zor: alfa-beta minimax, 6 yarı-hamle; Orta 3; Kolay 1 + rastgelelik), 👥 aynı cihazda **2 kişilik**, 📅 her gün tarihe göre karışan 4–7 taşlı özel dizilimle **Günün Mangalası** (rakip Zor, günün en iyi skoru). **Yıldız:** galibiyet 1★, 26+ taş 2★, 32+ taş 3★ (zorluk başına 3, toplam 9 yıldız); en iyi kale, galibiyet/oyun sayısı, günlük rekorlar kaydedilir. **Kontroller:** çukuruna dokun/tıkla; P/Esc duraklat, R baştan, Z geri al, M ses. Taş dağıtım izi animasyonu, içerik/kale geri bildirimi, bildirimler, WebAudio sesleri (taş, içerik, kale, fanfar), yarım kalan oyunu otomatik kaydetme + DEVAM ET, duraklatma, kurallar penceresi, reklamsız, çevrimdışı, mobil + masaüstü. 92/92 Playwright testi, 24/24 yerleşim ölçümü. |
 | **15 Bulmaca** (`15-bulmaca/`) | Zeka & Strateji · Arcade | Kayan taş bulmacası (24 bölüm · 3×3/4×4/5×5 · günlük) | Boş kareye komşu taşa **dokun/tıkla, kaydır (swipe)** ya da ok tuşlarını kullan; taşları kaydırarak **1’den başlayarak** sırala (boş kare en sağ altta). **24 bölüm:** 1–8 → 3×3 (karıştırma 6→20, hedef 15→36), 9–16 → 4×4 (22→50, hedef 41→83), 17–24 → 5×5 (36→78, hedef 64→127). **Yıldız:** hamle ≤ hedef → 3★, hedef×1,6’ya kadar → 2★, ötesi → 1★ (toplam **72 yıldız**); bölüm başına en iyi hamle/süre kaydedilir. 📅 **Günün Bulmacası:** tarihe göre karıştırılan 4×4 (34 karıştırma), gün boyu herkes için aynı; günün en iyi hamle/süresi saklanır. ♾️ **Serbest mod:** 3×3 (18), 4×4 (36), 5×5 (60 karıştırma) sınırsız yeni dizilim, boyut başına ayrı rekor. **Kontroller:** dokun/tıkla, kaydırma, ok tuşları / WASD, ekran pedi ▲ ◀ ▼ ▶; Z geri al, R baştan, H hedef numaraları, P/Esc duraklat, M ses. Geri Al, Baştan, Hedef Numaraları katmanı, duraklatma, süre/hamle sayacı, yarım kalan oyunu otomatik kaydetme + DEVAM ET, WebAudio sesleri, reklamsız, çevrimdışı, mobil + masaüstü. 91/91 Playwright testi, 33/33 yerleşim ölçümü. |
 | **Balon Patlatma** (`balon-patlatma/`) | Arcade · Aksiyon | 2D nişan & balon patlatma (12 bölüm, 3 tema) | Gökyüzünde yükselen renkli balonlara **nişan al, dokun/tıkla ve patlat**: alttaki nişancı dart fırlatır. **12 bölüm, 3 tema:** 🌤️ Gündüz (1–4), 🌇 Gün Batımı (5–8), 🌙 Yıldızlı Gece (9–12); hedef 8 → 20 balon. **Renk puanları:** mavi 10, yeşil 15, sarı 20, pembe 25, mor 30. **Kombo:** 1,6 sn içinde ardışık patlatmalar çarpanı ×1,25 adımlarla ×5’e kadar büyütür. 🌟 **Altın balon** +1 can (en fazla 3) ve 75 puan; 💣 **bomba** patlarsa ya da normal balon üstten kaçarsa −1 can. **3 can**; bölüm sonunda kalan cana göre **1–3 yıldız** + bonus (can × 100) ve bölüm başına en iyi puan (toplam 36 yıldız). **Kontroller:** doğrudan balona tıkla/dokun; ← → / A D nişancıyı kaydırır, Boşluk yukarı atar; P/Esc duraklat, R baştan, M ses; mobilde dokunmatik. Canvas 2D gökyüzü (bulutlar, güneş/ay, yıldızlar, tepeler), parçacık patlamaları, süzülen ip ve ışıltılar, WebAudio sesleri (atış, patlama, altın, bomba, fanfar), otomatik kayıt (`oyun-balon-patlatma.state.v1`), duraklatma, reklamsız, çevrimdışı, mobil + masaüstü. 59/59 Playwright testi, 24/24 yerleşim ölçümü. |
 | **Neon Ralli** (`neon-ralli/`) | Yarış · 3D | 3D yağmurlu dağ yarışı (Three.js) | Fırtınalı dağ geçidinde **4 araçlık sprint**: 3 rakip (KIZIL, MAVİ ŞİMŞEK, KARA KURT) + sen; **3 pist** — 🌆 Alacakaranlık Geçidi (1,5 km, gün batımı sağanağı), 🌩️ Gece Fırtınası (1,7 km, şimşekli neon mavisi/pembe), 🌄 Şafak Seli (1,9 km, sel gibi yağmur) ve **3 zorluk** (Kolay/Normal/Zor; rakip hızı + çizgi ustalığı). **Gerçek zamanlı WebGL görseller:** prosedürel gökyüzü shader'ı (fırtına bulutları + gün batımı), ıslak asfalt (PBR clearcoat + su birikintisi pürüzlülük haritası + PMREM ortam yansımaları), kayalık kanyon duvarları (vertex renkli, flat-shaded), sırtlarda çam ormanı (InstancedMesh), parlayan **neon kemer kapılar + yan çerçeveler + bariyer rayları**, viraj okları, START/FİNİŞ takları, hacimsel far huzmeleri, stop lambası yansıma izleri, **yağmur çizgileri** (2 katman LineSegments, hıza göre eğilir), lastik su sıçraması (parçacık), şimşek çakmaları, **HDR + UnrealBloom + hareket bulanıklığı + kromatik sapma + vinyet + film greni** (EffectComposer, HalfFloat). **Oynanış:** otomatik gaz, ← → / A D direksiyon, ↓ / S fren, Boşluk drift (daha çevik), rüzgâr gölgesi (öndeki aracın arkasında +%7,5 son hız), bariyer çarpması (hız kaybı + sarsıntı), araç teması (yanal itme), 3–2–1–GO geri sayımı, canlı sıra (1.–4.) ve hız (km/s) HUD'ı, ilerleme çubuğu, süre, en iyi sıra/süre kaydı (pist × zorluk), zafer sayacı, duraklatma, dokunmatik ◀ ▶ / 💨 drift / 🛑 fren düğmeleri, WebAudio sesleri (motor, yağmur, şimşek, çarpışma, fanfar). Reklamsız, çevrimdışı, mobil + masaüstü. 78/78 Playwright testi (fizik, HUD, girdi, 3 pist, 3 zorluk, mobil, WebGL tuval örneklemesi), 12/12 yerleşim ölçümü. |
@@ -33,6 +34,18 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Mangala**
+
+- **Amaç:** 12 çukurda 48 taş (her çukurda 4) + iki kale. Kendi çukurlarındaki taşları dağıtarak kalende en çok taşı toplayan kazanır; eşitlikte berabere.
+- **Dağıtım:** Seçtiğin çukurdaki tüm taşları al, saat yönünün tersine sıradaki çukurlara birer birer bırak (senin sıran: 1→6, kendi kalen, rakibin 7→12 çukurları, onun kalesi atlanır). Rakibin kalesine taş düşmez.
+- **Kale (ekstra sıra):** Son taş kendi kalene düşerse aynı oyuncu yeniden oynar.
+- **İçerik:** Son taş kendi **boş** çukuruna düşer ve tam karşısındaki rakibin çukurunda taş varsa, son taş + karşı çukur kalene gider.
+- **Oyunun sonu:** Sırası gelen oyuncunun tüm çukurları boşsa oyun biter; kalan taşlar sahiplerinin kalesine konur. Kalesinde çok taş olan kazanır.
+- **Zorluk & yıldız:** Kolay (rastgele + açgözlü), Orta (3 yarı-hamle minimax), Zor (6 yarı-hamle alfa-beta minimax + değerlendirme). Galibiyet 1★, 26+ taş 2★, 32+ taş 3★ (toplam 9 yıldız); daha zayıf tekrar rekoru/yıldızı düşürmez.
+- **Günün Mangalası:** Tarihe göre karıştırılan 4–7 taşlı 4×4 dizilim (toplam 48), gün boyu herkes için aynı; rakip Zor, günün en iyi taş sayısı kaydedilir.
+- **Kontroller:** Kendi çukuruna **dokun/tıkla**; **P / Esc** duraklat, **R** baştan, **Z** geri al, **M** ses.
+- **Kayıt:** `oyun-mangala.state.v1` (`stars`, `bestStones`, `wins`, `played`, `stats`, `dailyBests`, `dailyDone`, `session`, `muted`, `lastDiff`), `oyun-mangala.settings.v1` (`{ muted }`). Test kancası: `window.__mangala`.
 
 **15 Bulmaca**
 
@@ -217,7 +230,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 15-bulmaca 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli xox index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 15-bulmaca 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mangala mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

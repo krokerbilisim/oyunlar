@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07211b" />
+    <meta
+      name="description"
+      content="Mangala — geleneksel Türk zeka oyunu! 12 çukur, 48 taş, 2 kale: taşları saat yönünün tersine dağıt, kendi kalene düşerse yeniden oyna, içerikle karşı çukuru kap. Bilgisayara karşı 3 zorluk (Kolay/Orta/Zor), aynı cihazda 2 kişilik ve her gün yeni Günün Mangalası; yıldızlar, istatistikler ve otomatik kayıt. Reklamsız, çevrimdışı, mobil + masaüstü."
+    />
+    <title>Mangala — Taşları Ek, Kalede Biriktir · 3 Zorluk, 2 Kişilik, Günlük</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307211b'/%3E%3Crect x='6' y='22' width='52' height='20' rx='10' fill='%23f6c453'/%3E%3Ccircle cx='16' cy='32' r='4' fill='%2307211b'/%3E%3Ccircle cx='26' cy='32' r='4' fill='%2307211b'/%3E%3Ccircle cx='36' cy='32' r='4' fill='%2307211b'/%3E%3Ccircle cx='48' cy='32' r='6' fill='%23e2725b'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-D324AULz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dw25HbQF.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+        <button id="btn-pause" class="rbtn" type="button" aria-label="Oyunu duraklat (P)" title="Duraklat (P)" hidden>⏸️</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">M</span>
+            <div class="brand-text">
+              <span class="kicker">GELENEKSEL TÜRK ZEKA OYUNU · 48 TAŞ · 12 ÇUKUR</span>
+              <strong class="logo">MANGALA</strong>
+            </div>
+          </div>
+          <h1>Taşları ek, <span>kalede biriktir!</span></h1>
+          <p class="lead">
+            Kendi çukurundaki tüm taşları al, saat yönünün tersine <b>birer birer dağıt</b>. Son taş <b>kendi kalene</b> düşerse yeniden oyna;
+            <b>kendi boş çukuruna</b> düşer ve karşı çukur doluysa ikisini de kalene topla (<b>içerik</b>). 48 taşın çoğunu kalede toplayan kazanır!
+            Bilgisayara karşı 3 zorluk, aynı cihazda 2 kişilik ve her gün yeni <b>Günün Mangalası</b>.
+          </p>
+          <div class="stat-row">
+            <span><b>48</b> taş</span><span><b>3</b> zorluk</span><span><b>9</b> yıldız</span><span><b>2</b> kişilik</span><span><b>📅</b> günlük</span>
+          </div>
+
+          <button id="btn-resume" class="resume" type="button" hidden>
+            <span class="resume-icon" aria-hidden="true">▶</span>
+            <span class="resume-text"><b id="resume-title">DEVAM ET</b><small id="resume-sub">Bilgisayara karşı · Zor · 12 hamle</small></span>
+            <span class="resume-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="progress-row">
+            <div class="pstat"><span>GALİBİYET</span><strong id="stat-wins">0</strong></div>
+            <div class="pstat"><span>EN İYİ KALE</span><strong id="stat-best">—</strong></div>
+            <div class="pstat"><span>YILDIZ</span><strong id="menu-stars">0 / 9</strong></div>
+          </div>
+
+          <div class="section-head"><h2>Bilgisayara Karşı</h2><em>Kazan → 1★ · 26+ taş → 2★ · 32+ taş → 3★</em></div>
+          <div id="diff-grid" class="diff-grid" role="group" aria-label="Zorluk seçimi"></div>
+
+          <div class="section-head"><h2>Aynı Cihazda 2 Kişi &amp; Günün Mangalası</h2><em>sırayla oynayın · her gün yeni dizilim</em></div>
+          <div class="modes-row">
+            <button id="btn-duo" class="mode-card" type="button" data-act="duo">
+              <span class="mode-icon" aria-hidden="true">👥</span>
+              <b>2 Kişilik Düello</b>
+              <small>Telefonu sırayla el değiştir; kazanan kalede çok taş toplayan olur.</small>
+              <span class="mode-cta">OYNA →</span>
+            </button>
+            <button id="btn-daily" class="mode-card" type="button" data-act="daily">
+              <span class="mode-icon" aria-hidden="true">📅</span>
+              <b>Günün Mangalası</b>
+              <small id="daily-sub">26 Aralık · özel dizilim · rakibi Zor seviye</small>
+              <span class="mode-daily-best" id="daily-best">Bugün henüz oynanmadı</span>
+              <span class="mode-cta" id="daily-cta">OYNA →</span>
+            </button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Taşları dağıt</h3>
+              <p>Kendi çukurundaki <b>tüm taşları</b> al, saat yönünün tersine sıradaki çukurlara <b>birer birer</b> bırak. Rakibin kalesine taş düşmez.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Kale &amp; içerik</h3>
+              <p>Son taş <b>kendi kalene</b> düşerse yeniden oyna. Son taş <b>kendi boş çukuruna</b> düşer ve karşı çukur doluysa ikisini de kalene topla.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Oyunun sonu</h3>
+              <p>Bir tarafın çukurları boşalınca oyun biter; kalan taşlar sahibinin kalesine gider. <b>Kalede çok taş toplayan</b> kazanır.</p>
+            </article>
+          </div>
+          <div class="menu-links">
+            <button id="btn-menu-rules" class="link-btn" type="button">📖 Nasıl Oynanır? (tüm kurallar)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">BİLGİSAYARA KARŞI · KOLAY</span>
+              <strong id="play-title">Sıra sende!</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box hud-p1"><span class="hud-k" id="hud-p1-label">SEN</span><strong id="hud-p1">0</strong><small>kale</small></div>
+              <div class="hud-box hud-p2"><span class="hud-k" id="hud-p2-label">RAKİP</span><strong id="hud-p2">0</strong><small>kale</small></div>
+            </div>
+          </div>
+
+          <div class="turn-bar">
+            <span id="turn-chip" class="turn-chip">SIRA SENDE</span>
+            <span class="move-chip" id="move-chip">Hamle 0</span>
+          </div>
+
+          <div class="board-zone">
+            <div id="board" class="board" data-turn="0" data-mode="ai">
+              <div class="store store-b" id="store-b" data-role="store" aria-label="Rakibin kalesi">
+                <span class="store-k" id="store-b-k">RAKİP KALESİ</span>
+                <span class="store-num" id="store-b-num">0</span>
+                <span class="store-dots" id="store-b-dots" aria-hidden="true"></span>
+              </div>
+              <div id="top-row" class="pit-row top" role="group" aria-label="Rakibin çukurları"></div>
+              <div id="bottom-row" class="pit-row bottom" role="group" aria-label="Senin çukurların"></div>
+              <div class="store store-a" id="store-a" data-role="store" aria-label="Senin kalen">
+                <span class="store-k" id="store-a-k">SENİN KALEN</span>
+                <span class="store-num" id="store-a-num">0</span>
+                <span class="store-dots" id="store-a-dots" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="btn-undo" class="ctrl" type="button" disabled>↶ Geri Al <small id="can-undo">0</small></button>
+            <button id="btn-restart" class="ctrl" type="button">🔄 Baştan</button>
+            <button id="btn-rules" class="ctrl" type="button">📖 Kurallar</button>
+            <button id="btn-menu" class="ctrl" type="button">🏠 Menü</button>
+          </div>
+          <p class="play-hint" id="play-hint">Çukurundaki bir taşa dokun — taşlar saat yönünün tersine dağıtılır</p>
+        </div>
+      </section>
+
+      <!-- ============================== KURALLAR ============================== -->
+      <div id="rules-overlay" class="overlay" hidden>
+        <div class="modal rules-modal" role="dialog" aria-modal="true" aria-label="Mangala nasıl oynanır?">
+          <p class="modal-kicker">NASIL OYNANIR?</p>
+          <h2>Mangala kuralları</h2>
+          <div class="rules-body">
+            <p><b>🎯 Amaç:</b> 12 çukurda <b>48 taş</b> (her çukurda 4) ve iki <b>kale</b> (hazine) vardır. Kendi çukurlarındaki taşları dağıtarak <b>kalende en çok taşı</b> toplayan oyuncu kazanır.</p>
+            <p><b>✋ Sıra:</b> Kendi çukurundaki bir çukurun <b>tüm taşlarını</b> al, saat yönünün tersine (senin sıran: soldan sağa → kendi kalen → rakibin çukurları sağdan sola → onun kalesi atlanır) sıradaki her çukura <b>birer taş</b> bırak.</p>
+            <p><b>🔁 Kale (ekstra sıra):</b> Son taş <b>kendi kalene</b> düşerse aynı oyuncu yeniden oynar.</p>
+            <p><b>💥 İçerik:</b> Son taş kendi <b>boş</b> çukuruna düşer ve tam karşısındaki rakibin çukurunda taş varsa, o taşların hepsi son taşla birlikte senin kalene gider.</p>
+            <p><b>🏁 Oyunun sonu:</b> Sırası gelen oyuncunun tüm çukurları boşsa oyun biter; tahtada kalan taşlar sahiplerinin kalesine konur. Kalesinde çok taş olan kazanır; eşitlikte berabere.</p>
+            <p><b>⭐ Yıldızlar:</b> Bilgisayara karşı galibiyet 1★, 26+ taşla galibiyet 2★, 32+ taşla galibiyet 3★ (her zorluk için ayrı, toplam 9 yıldız).</p>
+            <p><b>💡 İpucu:</b> Rakibe çok taş vermemek için kalene yakın çukurları boş bırakma; rakibin son taşıyla kendi boş çukuruna düşüp içerik alacağı hamleleri engelle.</p>
+          </div>
+          <div class="modal-actions"><button id="btn-rules-close" class="btn-gold" type="button">ANLADIM</button></div>
+        </div>
+      </div>
+
+      <!-- ============================== DURAKLAT ============================== -->
+      <div id="pause-overlay" class="overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı">
+          <p class="modal-kicker">DURAKLATILDI</p>
+          <h2>Mola zamanı</h2>
+          <p class="modal-desc">Tahta ve sıra dondu. Hazır olunca kaldığın yerden devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume-game" class="btn-gold" type="button">▶ DEVAM ET</button>
+            <button id="btn-pause-restart" class="btn-ghost" type="button">🔄 BAŞTAN BAŞLAT</button>
+            <button id="btn-pause-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">BİLGİSAYARA KARŞI · KOLAY</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">KAZANDIN!</h2>
+          <p class="modal-desc" id="res-desc">Kalede daha çok taş topladın.</p>
+          <div class="score-line">
+            <div class="score-box score-p1"><span id="res-p1-label">SEN</span><strong id="res-p1">0</strong></div>
+            <span class="score-vs">—</span>
+            <div class="score-box score-p2"><span id="res-p2-label">RAKİP</span><strong id="res-p2">0</strong></div>
+          </div>
+          <div class="res-meta">
+            <span class="meta-chip" id="res-moves">0 hamle</span>
+            <span class="best-badge" id="res-best" hidden>YENİ REKOR!</span>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ OYUN</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
