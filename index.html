@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -259,6 +259,7 @@
       .card.candy { --accent: #f0abfc; --accent2: #ffd166; --accent-ink: #3a0a3f; }
       .card.board { --accent: #5eead4; --accent2: #fbbf24; --accent-ink: #062c2e; }
       .card.chess { --accent: #fbbf24; --accent2: #f0564a; --accent-ink: #3b1500; }
+      .card.xox { --accent: #38bdf8; --accent2: #f472b6; --accent-ink: #06243b; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -535,7 +536,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On altı oyun, <span>tek tık.</span></h1>
+        <h1>On yedi oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -551,13 +552,50 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card xox" data-cats="zeka iki-kisilik">
+          <div class="media">
+            <a href="./xox/" aria-label="XOX: Üç Taş oyununu aç">
+              <img class="main" src="./assets/games/xox-main.jpg" alt="XOX: Üç Taş — Orta seviye oyun ortası: X’in 0-4 çaprazı ve O’nun 2-5 sütunu 8 numaralı karede kesişiyor; süre 00:43, 4 hamle, sıra oyuncuda" loading="lazy" />
+              <img class="peek" src="./assets/games/xox-peek.jpg" alt="XOX: Üç Taş menüsü — Kolay, Orta ve Zor seviyeleri (galibiyet/mağlubiyet/beraberlik istatistikleri), iki kişilik düello ve nasıl oynanır kartları" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA &amp; STRATEJİ</span><span>2 KİŞİLİK</span><span>3×3</span><span>3 SEVİYE YZ</span><span>GERİ AL</span></div>
+            <h2>XOX: Üç Taş</h2>
+            <p class="desc">
+              3×3 tahtada sırayla boş kareye <b>X</b> ya da <b>O</b> koy; <b>yatay, dikey veya çapraz üçlüyü</b> ilk kuran turu kazanır.
+              <b>🤖 Bilgisayara karşı 3 seviye:</b> Kolay (rastgele oynar, hata yapar), Orta (kazanır ve bloklar, bazen şaşırır),
+              Zor (<b>minimax</b> ile her hamleyi hesaplar — en iyi sonucun beraberlik). Ya da aynı cihazda <b>👥 2 kişilik düello:</b>
+              X başlar, her yeni turda başlayan taraf değişir. <b>↶ Geri Al</b> (YZ modunda AI + senin hamleni birlikte geri alır),
+              <b>🔄 Yeni Tur</b>, <b>⏸️ Duraklat</b> (P / Esc), tur, hamle ve süre sayacı; kazanan üçlü altın ışıltıyla vurgulanır.
+              Yarım kalan oyun otomatik kaydedilir (<b>DEVAM ET</b>), seviye başına G / M / B istatistikleri ve galibiyet serisi tutulur.
+              Klavye (1–9, ok tuşları + Enter, Z, P, R, M) + dokunmatik, ses efektleri, reklamsız, çevrimdışı, mobil + masaüstü.
+            </p>
+            <ul class="chips">
+              <li>🤖 3 seviye YZ · 👥 2 kişilik</li>
+              <li>❌⭕ 3×3 · 8 kazanma çizgisi</li>
+              <li>↶ Geri Al · 🔄 Yeni Tur</li>
+              <li>⏸️ Duraklat · ⏱️ Süre ve hamle</li>
+              <li>💾 Otomatik kayıt · seviye istatistikleri</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./xox/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Fare / dokunmatik:</b> Boş kareye dokun · <b>Klavye:</b> 1–9 kare · Ok tuşları + Enter · Z geri al · P / Esc duraklat · R yeni tur · M ses<br /><b>Telefon:</b> Kareye dokunarak oyna</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card chess" data-cats="zeka iki-kisilik">
           <div class="media">
             <a href="./dama/" aria-label="Dama oyununu aç">
               <img class="main" src="./assets/games/dama-main.jpg" alt="Dama — Orta seviye oyun ortası: b2’deki beyaz taş seçili, f6’da ×2 çoklu yiyiş hedefi; iki dama, şeritler, süre ve hamle sayacı" loading="lazy" />
               <img class="peek" src="./assets/games/dama-peek.jpg" alt="Dama menüsü — Kolay, Orta ve Zor seviyeleri, galibiyet/mağlubiyet istatistikleri ve aynı cihazda 2 kişi kartı" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">8×8</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA &amp; STRATEJİ</span><span>2 KİŞİLİK</span><span>8×8</span><span>3 SEVİYE</span><span>ÇOKLU YİYİŞ</span></div>
@@ -1094,7 +1132,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>

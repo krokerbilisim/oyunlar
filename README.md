@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on altı oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on yedi oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **XOX: Üç Taş** (`xox/`) | Zeka & Strateji · 2 Kişilik | Üç taş (3×3) + yapay zekâ | 3×3 tahtada sırayla boş kareye **X** ya da **O** koy; yatay, dikey veya çapraz **üçlüyü** ilk kuran turu kazanır. **Bilgisayara karşı 3 seviye:** Kolay (rastgele oynar, hata yapar), Orta (kazanır ve bloklar, bazen şaşırır), Zor (**minimax** + alfa-beta: her hamleyi hesaplar, en iyi sonuç beraberlik). **Aynı cihazda 2 kişilik düello** (X başlar, her yeni turda başlayan taraf değişir). **↶ Geri Al** (YZ modunda AI + oyuncu hamlesini birlikte geri alır), **🔄 Yeni Tur**, **⏸️ Duraklat** (P / Esc / sekme gizlenince), tur, hamle ve süre sayaçları, kazanan üçlüde altın ışıltı, **otomatik kayıt / DEVAM ET**, seviye başına G / M / B istatistikleri ve galibiyet serisi; WebAudio sesleri (M), klavye (1–9, ok tuşları + Enter, Z, P, R, M) + dokunmatik; reklamsız, çevrimdışı. 92/92 Playwright testi (motor + arayüz + kalıcılık), 60 yerleşim ölçümü. |
 | **Dama** (`dama/`) | Zeka & Strateji · 2 Kişilik | Klasik dama (8×8) + yapay zekâ | Klasik dama: 12’şer taş, çapraz ilerleme, **zorunlu yeme**, tek hamlede zincirleme **çoklu yiyiş**, son sırada **uçan dama** (uzaktaki taşı atlar) ve terfi. **Bilgisayara karşı 3 seviye:** Kolay (2 yarım hamle + rastgelelik), Orta (4 yarım hamle), Zor (yinelemeli derinleşme, 8 yarım hamleye kadar, 750 ms); alfa-beta + sessiz arama. **Aynı cihazda 2 kişilik düello** (1. Oyuncu Beyaz, 2. Oyuncu Kırmızı). Yasal hedefler yeşil nokta, yeme hedefleri kırmızı halka + `×2` rozeti; seçili taş, son hamle ve oynanabilir taş vurguları; **↶ Geri Al** (YZ modunda son turu, 2 kişilikte son hamleyi), **⏸️ Duraklat** (P / Esc / sekme gizlenince), süre, hamle ve yenen taş sayaçları, **otomatik kayıt / DEVAM ET**, seviye başına G/M/B istatistikleri; 30 tur kuralıyla beraberlik; WebAudio sesleri (M), ok tuşları + Enter + Z / P / M, dokunmatik; reklamsız, çevrimdışı. 100/100 Playwright testi (motor + masaüstü + mobil), 63 yerleşim ölçümü. |
 | **Sudoku: Sayı Yerleştirme** (`sudoku/`) | Zeka & Strateji · Eğitici | Mantık & sayı bulmacası (4 zorluk, sınırsız) | Her satır, sütun ve 3×3 kutuda 1’den 9’a rakamlar bir kez yer almalı. **4 zorluk:** Kolay (40 ipucu), Orta (~33), Zor (~28), Uzman (~25); her bulmaca MRV geri izlemeli üretici + tek çözüm doğrulamasıyla anında üretilir, sınırsız bulmaca. **✏️ Not modu** (karelere küçük aday rakamlar; aynı rakama tekrar basmak adayı siler), **💡 İpucu ×3** (seçili boş kareyi doğru rakamla doldurur, yeşil parlar; seçili kare verilen/boş değilse rastgele boş kare), **↶ Geri Al** (son 60 hamle; hata sayacı düşmez), **Sil** (⌫), yanlış rakamlar kırmızı kare + **hata sayacı**, süre, **⏸️ Duraklat** (P / Esc; tahta gizlenir, süre işlemez). Seçili kareye göre satır/sütun/kutu vurgusu, aynı rakamların işaretlenmesi, rakam tuşlarında kalan sayı rozetleri; yarım oyun otomatik kaydedilir (DEVAM ET), zorluk başına en iyi süre / en iyi hata / çözüm sayısı. Ses efektleri (M), klavye + dokunmatik, mobil uyumlu, reklamsız, çevrimdışı. 60/60 Playwright testi + 45 yerleşim ölçümü. |
 | **Hafıza Kartları: Eşini Bul 2.0** (`hafiza-kartlari/`) | Zeka & Strateji · Eğitici | Hafıza & eşleştirme · 3 mod | **Bölümler (15):** 9 tema; 6 → 18 çift (4 → 6 kolon; mobilde ≤430px’te 5–6 kolon 4 kolona düşer); 1–9 keşif, **10–15 ustalık** (🌪️ rüzgâr). **Mekanikler:** ⭐ altın çiftler (+40 puan; Zamana Karşı’da +2 sn), 🔥 kombo (peş peşe eşleşmede puan 10 × kombo, en çok ×5; yanlışta sıfırlanır), 🔍 İpucu ×2 (eş olan iki kartı 1,3 sn gösterir, H) ve 🔀 Karıştır ×1 (kapalı kartların yerini değiştirir, S); 10. bölümden sonra her 3–4 yanlışta 🌪️ rüzgâr iki kartın yerini değiştirir. Süre + hamle + puan; 1–3 yıldız (3★ ≤ 1,6×çift, 2★ ≤ 2,4×çift), toplam **45 yıldız**; bölüm/ders başına en iyi hamle, süre, yıldız (`oyun-hafiza-kartlari.state.v1`). **⚡ Zamana Karşı:** 60 sn, 4×4 (8 çift, 1 altın çift); eşleşme +2 sn (altın +4 sn), tablo temizleme +25 puan & +15 sn & yeni tablo; süre bitince skor, en iyi skor/tablo/oynama kaydı; ≤10 sn’de acil uyarı. **📚 Ders Modu:** 5 dersten rastgele 6 kavram ↔ karşılık çifti (12 metin kartı, 3 kolon; toplam **70 kavram çifti**), eşleşince açıklama notu; kombo & güçlendirmeler geçerli. Tema renkli tahtalar, 3D kart çevirme, uçan puan/kombo yazıları, WebAudio ses efektleri + hafif müzik (M / N / 🎵🔊 düğmeleri), sekmeli menü, mobil uyumlu; reklamsız, çevrimdışı. 77/77 Playwright testi + 126 yerleşim/metin sığma ölçümü. |
@@ -28,6 +29,15 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**XOX: Üç Taş**
+
+- **Amaç:** 3×3 tahtada sırayla boş kareye işaretini koy; yatay, dikey ya da çapraz **üçlüyü** ilk kuran turu kazanır. Tahta dolarsa berabere biter.
+- **Seviyeler (bilgisayara karşı):** Oyuncu her zaman **X** ile başlar. **Kolay:** %75 rastgele, %25 en iyi hamle. **Orta:** %62 en iyi hamle (minimax), %38 rastgele. **Zor:** her zaman en iyi hamle — kazanır, bloklar, çatal kurar; en iyi sonucun beraberliktir.
+- **2 kişilik:** Aynı cihazda sırayla; X başlar, **her yeni turda başlayan taraf değişir**. Skor X galibiyetleri – O galibiyetleri olarak tutulur.
+- **Düğmeler:** **↶ Geri Al** (YZ modunda son AI + oyuncu hamlesini, 2 kişilikte son hamleyi geri alır; oyun bitince pasif), **🔄 Yeni Tur** (tahtayı temizler, süreyi sıfırlar, turu artırır), **⏸️ Duraklat** (P / Esc / sekme gizlenince; tahta bulanıklaşır, süre durur), **🏠 Menü** (oyun kaydedilir, menüde **DEVAM ET** görünür).
+- **Klavye:** `1–9` kareye oyna (sol üstten sağa doğru), ok tuşları odaktaki kareyi gezdirir, `Enter` / `Boşluk` odaktaki kareye oynar, `Z` geri al, `R` yeni tur, `P` / `Esc` duraklat / devam et, `M` ses. Sonuç ekranında `Enter` yeni turu başlatır.
+- **Kayıt:** `oyun-xox.state.v1` (seviye başına galibiyet / mağlubiyet / beraberlik, 2 kişilik X–O skoru, galibiyet serisi, yarım kalan oyun, tur, süre, ses tercihi). Yalnızca bu cihazda saklanır.
 
 **Dama**
 
@@ -166,7 +176,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 
