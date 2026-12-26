@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -263,6 +263,7 @@
       .card.maze { --accent: #4ade80; --accent2: #fde047; --accent-ink: #052e1b; }
       .card.neon { --accent: #b8ff3c; --accent2: #b45cff; --accent-ink: #0c1a05; }
       .card.balloon { --accent: #fb7185; --accent2: #fbbf24; --accent-ink: #3a0713; }
+      .card.sliding { --accent: #f6c453; --accent2: #fde68a; --accent-ink: #2a1504; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -539,7 +540,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi bir oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -555,13 +556,47 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card sliding" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./15-bulmaca/" aria-label="15 Bulmaca oyununu aç">
+              <img class="main" src="./assets/games/15-bulmaca-main.jpg" alt="15 Bulmaca: Bölüm 9, 4×4 tahtada 1, 2, 3, 4 ve 15 yeşil (yerinde), diğer taşlar altın sarısı; 17 hamle, 0:48, hedef 41" loading="lazy" />
+              <img class="peek" src="./assets/games/15-bulmaca-peek.jpg" alt="15 Bulmaca menüsü: 7/24 çözülen bölüm, 18/72 yıldız, DEVAM ET kartı ve 3×3, 4×4, 5×5 renkli 24 bölüm ızgarası" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · ARCADE</span><span>24 BÖLÜM</span><span>3×3 · 4×4 · 5×5</span><span>72 YILDIZ</span><span>GÜNLÜK BULMACA</span></div>
+            <h2>15 Bulmaca</h2>
+            <p class="desc">
+              Kayan taşların efsanevi bulmacası: boş kareye komşu taşa <b>dokun / tıkla</b>, <b>kaydır (swipe)</b> ya da ok tuşlarını kullan; taşlar kayarak <b>1’den başlayarak</b> sıralansın, boş kare en sağ altta kalsın!
+              <b>24 bölüm:</b> 1–8 → 3×3, 9–16 → 4×4, 17–24 → 5×5 tahtalarda giderek zorlaşan karıştırmalar (6 → 78 hamle) ve her bölümün <b>hedef hamle sayısı</b> (15 → 127).
+              Hedefi aşmazsan <b>3★</b>, %60 fazlasına kadar <b>2★</b>, ötesi <b>1★</b> — toplam <b>72 yıldız</b>; bölüm başına en iyi hamle ve süre kaydedilir.
+              📅 <b>Günün Bulmacası:</b> her gün herkes için aynı 4×4 dizilim, günün en iyi hamle/süresi tutulur. ♾️ <b>Serbest mod:</b> 3×3, 4×4, 5×5 sınırsız karıştırma, boyut başına ayrı rekor.
+              ↶ <b>Geri Al</b>, 🔄 <b>Baştan</b>, 💡 <b>Hedef Numaraları</b> (yerleşim kılavuzu), duraklatma, süre/hamle sayacı, otomatik kayıt + DEVAM ET, WebAudio sesleri, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🧩 24 bölüm · 3×3 / 4×4 / 5×5 · 72 yıldız</li>
+              <li>📅 Günün Bulmacası · ♾️ sınırsız serbest mod</li>
+              <li>🔁 Geri Al · Baştan · Hedef Numaraları · otomatik kayıt</li>
+              <li>📱 dokunmatik · kaydırma · ok tuşları / WASD · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./15-bulmaca/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> ok tuşları / WASD taşı kaydırır · Z geri al · R baştan · H hedefler · P duraklat · M ses<br /><b>Telefon:</b> taşa dokun, tahtada kaydır (swipe) ya da ▲ ◀ ▼ ▶ düğmelerini kullan</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card balloon" data-cats="arcade aksiyon">
           <div class="media">
             <a href="./balon-patlatma/" aria-label="Balon Patlatma oyununu aç">
               <img class="main" src="./assets/games/balon-patlatma-main.jpg" alt="Balon Patlatma: gün batımı gökyüzünde renkli balonlar ve altın balon; dart, +113 ALTIN ve ×1.75 KOMBO yazıları, 3 kalp ve 176 puan" loading="lazy" />
               <img class="peek" src="./assets/games/balon-patlatma-peek.jpg" alt="Balon Patlatma menüsü: gündüz gökyüzünde süzülen balonlar, 12 bölüm kartı (5/12 çözülen, 13/36 yıldız) ve DEVAM ET düğmesi" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3 TEMA</span>
           </div>
           <div class="body">
             <div class="meta"><span>ARCADE</span><span>12 BÖLÜM</span><span>3 TEMA</span><span>KOMBO ×5</span><span>36 YILDIZ</span></div>
@@ -1242,7 +1277,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
