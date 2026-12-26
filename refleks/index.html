@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="Refleks Arenası — ne kadar hızlısın? Reaksiyon Testi: yeşil yanınca dokun, 5 tur ortalamanı ölç (250 ms altı 3★). Hedef Avı: 1’den 16’ya hedefleri sırayla avla. Günün Refleksi: her gün tarihe göre aynı bekleme süreleriyle 5 turluk günlük test. En iyi dereceler, yıldızlar ve otomatik kayıt. Dokunmatik ve klavye uyumlu, reklamsız, çevrimdışı."
+    />
+    <title>Refleks Arenası — Ne Kadar Hızlısın? · Reaksiyon Testi, Hedef Avı, Günün Refleksi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Cpath d='M36 6 16 36h12l-4 22 24-32H34z' fill='%23facc15'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BmcR8U7W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-T-1ceB.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">⚡</span>
+            <div class="brand-text">
+              <span class="kicker">REFLEKS &amp; HIZ OYUNU · 3 TEST · MİLİSANİYE ÖLÇÜMÜ</span>
+              <strong class="logo">REFLEKS <em>ARENASI</em></strong>
+            </div>
+          </div>
+          <h1>Ne kadar <span>hızlısın?</span></h1>
+          <p class="lead">
+            Reflekslerini milisaniye hassasiyetinde ölç: <b>kırmızıda bekle, yeşil yanınca dokun</b> (5 turun ortalaması).
+            <b>Hedef Avı</b>’nda 1’den 16’ya sayıları sırayla avla; her gün yeni <b>Günün Refleksi</b> ile kendini dene.
+            Reaksiyonun <b>250 ms</b> altındaysa <b>3★</b>, <b>340 ms</b> altındaysa <b>2★</b>!
+          </p>
+          <div class="stat-row">
+            <span><b>3</b> test</span><span><b>⚡</b> ms ölçümü</span><span><b>🎯</b> 16 hedef</span><span><b>📅</b> günlük</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>REAKSİYON</span><strong id="menu-reaction">— ms</strong></div>
+            <div class="pstat"><span>HEDEF AVI</span><strong id="menu-hedef">—</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="reaction">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">⚡</span>
+                <div><h2>Reaksiyon Testi</h2><span class="mc-tag">5 TUR · ORTALAMA</span></div>
+              </div>
+              <p class="mc-desc">Kırmızıda bekle, <b>yeşil yanınca</b> olabildiğince hızlı dokun. 5 turun ortalaması ölçülür.</p>
+              <div class="mc-stars" id="stars-reaction" aria-label="Reaksiyon yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-reaction">En iyi: — ms</div>
+              <button class="mode-play" type="button" data-mode="reaction">⚡ OYNA</button>
+            </article>
+            <article class="mode-card" data-mode="hedef">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Hedef Avı</h2><span class="mc-tag">1 → 16 · SIRAYLA</span></div>
+              </div>
+              <p class="mc-desc">4×4 tahtada <b>1’den 16’ya</b> hedefleri sırayla bul ve dokun. Yanlış her dokunuş <b>+0,5 sn</b> ceza.</p>
+              <div class="mc-stars" id="stars-hedef" aria-label="Hedef Avı yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-hedef">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="hedef">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-daily" data-mode="daily">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">📅</span>
+                <div><h2>Günün Refleksi</h2><span class="mc-tag" id="daily-date">27 Aralık 2026</span></div>
+              </div>
+              <p class="mc-desc">Her gün tarihe göre belirlenen bekleme süreleriyle <b>5 turluk</b> günlük reaksiyon testi — herkes aynı sürelerle yarışır.</p>
+              <div class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="daily-best">Bugün henüz oynanmadı</div>
+              <button class="mode-play" type="button" id="btn-daily">📅 GÜNÜN REFLEKSİNİ OYNA</button>
+            </article>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Yeşili bekle, sonra dokun</h3>
+              <p>Alanda <b>“BEKLE…”</b> yazarken erken dokunursan <b>“Çok erken!”</b> olur ve o tur yeniden başlar. <b>“TIKLA!”</b> yazdığı an dokun; süren yeşile döndüğün andan itibaren ölçülür.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Yıldız eşikleri</h3>
+              <p><b>Reaksiyon:</b> ortalama <b>≤ 250 ms → 3★</b>, ≤ 340 ms → 2★, üstü 1★. <b>Hedef Avı:</b> <b>≤ 9 sn → 3★</b>, ≤ 13 sn → 2★, üstü 1★ (her hata +0,5 sn). En iyi derecen ve yıldızların kaydedilir.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Her gün yeni bir deneme</h3>
+              <p><b>📅 Günün Refleksi</b> her tarih için farklı bekleme süreleri üretir; günün en iyi ortalaman ve yıldızı saklanır. <b>Baştan</b> ile aynı testi tekrar deneyebilir, daha iyi dereceyle rekorunu kırabilirsin.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">REAKSİYON TESTİ</span>
+              <strong id="play-title">Reaksiyon Testi</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">TUR</span><strong id="hud-v1">1 / 5</strong><small id="hud-s1">Ortalama —</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">SON</span><strong id="hud-v2">—</strong><small id="hud-s2">En iyi —</small></div>
+            </div>
+          </div>
+
+          <!-- REAKSİYON ALANI -->
+          <div id="arena-wrap" class="arena-wrap">
+            <div id="arena" class="arena is-ready" role="button" tabindex="0" data-state="ready" aria-label="Reaksiyon alanı: başlamak için dokun">
+              <span class="arena-bolt" id="arena-icon" aria-hidden="true">⚡</span>
+              <strong id="arena-title">Başlamak için dokun</strong>
+              <span id="arena-sub">Yeşil yanınca olabildiğince hızlı dokun</span>
+              <div class="arena-dots" id="arena-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="round-chips" id="round-chips" aria-label="Tur sonuçları"></div>
+
+          <!-- HEDEF AVI -->
+          <div id="hedef-wrap" class="hedef-wrap" hidden>
+            <div class="status-row">
+              <span class="goal-chip" id="hedef-target">🎯 Sıradaki: 1</span>
+              <span class="left-chip" id="hedef-stat">⏱️ 0,00 sn · Hata 0</span>
+            </div>
+            <div id="hedef-grid" class="hedef-grid" role="group" aria-label="Hedef tahtası 1’den 16’ya"></div>
+          </div>
+
+          <div class="controls">
+            <button id="btn-restart" class="ctrl" type="button">🔄 Baştan</button>
+            <button id="btn-menu" class="ctrl" type="button">🏠 Menü</button>
+          </div>
+          <p class="play-hint" id="play-hint">Alanda “BEKLE…” yazarken bekle; yeşil “TIKLA!” yazınca hemen dokun.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">REAKSİYON TESTİ</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">REAKSİYON TAMAM!</h2>
+          <p class="modal-desc" id="res-desc">5 turun ortalaması hesaplandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">ORTALAMA</span><strong id="res-v1">0 ms</strong></div>
+            <div class="res-stat"><span id="res-k2">EN İYİ TUR</span><strong id="res-v2">0 ms</strong></div>
+            <div class="res-stat"><span id="res-k3">TOPLAM</span><strong id="res-v3">5 tur</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 TEKRAR DENE</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
