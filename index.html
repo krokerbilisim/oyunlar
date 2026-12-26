@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -265,6 +265,7 @@
       .card.balloon { --accent: #fb7185; --accent2: #fbbf24; --accent-ink: #3a0713; }
       .card.sliding { --accent: #f6c453; --accent2: #fde68a; --accent-ink: #2a1504; }
       .card.mangala { --accent: #f6c453; --accent2: #e2725b; --accent-ink: #2a1504; }
+      .card.hanoi { --accent: #8b7bff; --accent2: #f6c453; --accent-ink: #0c0a26; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -541,7 +542,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi iki oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi üç oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -557,13 +558,46 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card hanoi" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./hanoi/" aria-label="Hanoi Kulesi oyununu aç">
+              <img class="main" src="./assets/games/hanoi-main.jpg" alt="Hanoi Kulesi: Kule 4’te 4 disk; SOL direkte seçili 3 numaralı disk ve 4 numaralı disk, ORTA direk ipucuyla vurgulu, SAĞ hedef direkte 1 ve 2 numaralı diskler; HAMLE 3, SÜRE 0:38, “Kalan en az: 12 hamle”" loading="lazy" />
+              <img class="peek" src="./assets/games/hanoi-peek.jpg" alt="Hanoi Kulesi menüsü: DEVAM ET kartı (Kule 7 · 5 disk · 3 hamle), 5 / 18 çözülen kule, 10 / 54 yıldız; 18 kule karosu (1–6 3★/2★/1★, 7 açık, 8–18 kilitli) ve Kuleler / Serbest / Günlük sekmeleri" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · ARCADE</span><span>18 KULE · 3–8 DİSK</span><span>GÜNLÜK</span><span>SERBEST</span></div>
+            <h2>Hanoi Kulesi</h2>
+            <p class="desc">
+              Klasik disk taşıma bulmacası: <b>3 direk, farklı boylarda 3–8 disk</b>. Tek seferde yalnızca <b>en üstteki bir diski</b> oynatabilirsin ve <b>büyük disk küçüğün üstüne konmaz</b> — hedef, tüm diskleri hedef direğe taşımak.
+              🏰 <b>18 kule:</b> 3 diskten 8 diske, her boydan 3 kule (SOL→SAĞ, ORTA→SAĞ, SOL→ORTA). Tam çözüm <b>2^disk − 1 hamle</b> (3 disk → 7, 8 disk → 255): tam çözüm <b>3★</b>, %50 fazlasına kadar <b>2★</b>, ötesi <b>1★</b> (toplam 54 yıldız).
+              ♾️ <b>Serbest mod</b> (3–8 disk, sınırsız tekrar) ve 📅 her gün tarihe göre karışan 5 diskli <b>Günün Kulesi</b>.
+              💡 İpucu bulunduğun durumdan en kısa yolun ilk hamlesini gösterir; ↶ Geri Al, 🔄 Baştan, sürükle-bırak, otomatik kayıt + DEVAM ET, WebAudio sesleri, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🏰 18 kule · 3–8 disk · 54 yıldız · 3 direk</li>
+              <li>💡 İpucu (en kısa yol) · ↶ geri al · 🔄 baştan</li>
+              <li>♾️ serbest mod · 📅 Günün Kulesi · rekorlar</li>
+              <li>📱 dokunmatik · sürükle-bırak · klavye (1/2/3, Z/H/R/P/M)</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./hanoi/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> 1 / 2 / 3 direk seç · Z geri al · H ipucu · R baştan · P / Esc duraklat · M ses<br /><b>Telefon:</b> diski olan direğe, sonra hedef direğe dokun — ya da diski sürükle</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card mangala" data-cats="zeka arcade iki-kisilik">
           <div class="media">
             <a href="./mangala/" aria-label="Mangala oyununu aç">
               <img class="main" src="./assets/games/mangala-main.jpg" alt="Mangala: Bilgisayara karşı Zor seviye maçta 4×6 tahta; SEN 8 — RAKİP 4 kale, içerik hamlesiyle altın ve pembe halkalı çukurlar, “İçerik! Kalen +6 taş kaptı!” bildirimi, 10. hamle" loading="lazy" />
               <img class="peek" src="./assets/games/mangala-peek.jpg" alt="Mangala menüsü: DEVAM ET kartı, 8 galibiyet, en iyi kale 32 taş, 6/9 yıldız; Kolay 3★, Orta 2★, Zor 1★ zorluk kartları, 2 kişilik ve Günün Mangalası" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">48 TAŞ</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · ARCADE</span><span>48 TAŞ · 12 ÇUKUR</span><span>3 ZORLUK</span><span>2 KİŞİLİK</span><span>GÜNLÜK</span></div>
@@ -1312,7 +1346,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
