@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -261,6 +261,7 @@
       .card.chess { --accent: #fbbf24; --accent2: #f0564a; --accent-ink: #3b1500; }
       .card.xox { --accent: #38bdf8; --accent2: #f472b6; --accent-ink: #06243b; }
       .card.maze { --accent: #4ade80; --accent2: #fde047; --accent-ink: #052e1b; }
+      .card.neon { --accent: #b8ff3c; --accent2: #b45cff; --accent-ink: #0c1a05; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -537,7 +538,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On sekiz oyun, <span>tek tık.</span></h1>
+        <h1>On dokuz oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -553,13 +554,49 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card neon" data-cats="yaris 3d">
+          <div class="media">
+            <a href="./neon-ralli/" aria-label="Neon Ralli oyununu aç">
+              <img class="main" src="./assets/games/neon-ralli-main.jpg" alt="Neon Ralli: Alacakaranlık Geçidi'nde yağmurlu dağ yolunda yeşil ralli aracı, kırmızı rakip, pembe neon kapı ve viraj oku; 1. sıra, 191 km/s" loading="lazy" />
+              <img class="peek" src="./assets/games/neon-ralli-peek.jpg" alt="Neon Ralli: Gece Fırtınası'nda şimşek çakarken mavi ve pembe neon ışıklı virajda dört araç yarışıyor; 2. sıra, 150 km/s" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>3D YARIŞ</span><span>3 PİST</span><span>4 ARAÇ</span><span>3 ZORLUK</span><span>YAĞMUR · ŞİMŞEK</span></div>
+            <h2>Neon Ralli</h2>
+            <p class="desc">
+              Fırtınalı dağ geçidinde <b>3D yağmur rallisi</b>: 3 rakibe karşı 4 araçlık sprint! <b>3 pist</b> — 🌆 Alacakaranlık Geçidi (gün batımı sağanağı),
+              🌩️ Gece Fırtınası (şimşekli neon mavisi/pembe) ve 🌄 Şafak Seli (sel gibi yağmur). Gerçek zamanlı WebGL: <b>ıslak asfalt yansımaları</b>,
+              parlayan <b>neon kapılar ve bariyer rayları</b>, hacimsel far huzmeleri, <b>yağmur çizgileri</b>, lastik su sıçraması, şimşek çakmaları,
+              hızla artan <b>hareket bulanıklığı</b>, bloom ve sinematik renk düzenlemesi. <b>3 zorluk</b> (Kolay/Normal/Zor) rakiplerin hızını ve çizgisini değiştirir;
+              rüzgâr gölgesine gir, bariyerlerden ve temastan kaç, virajları temiz dön. Büyük <b>sıra (1.–4.)</b> ve <b>hız (km/s)</b> göstergesi,
+              ilerleme çubuğu, benzin yok — saf hız! Ok tuşları / WASD, dokunmatik direksiyon + drift/fren düğmeleri; süre, en iyi derece ve zafer kaydı,
+              duraklatma, ses efektleri (motor, yağmur, şimşek), reklamsız, çevrimdışı çalışır.
+            </p>
+            <ul class="chips">
+              <li>🌧️ 3D yağmur · şimşek · neon kapılar</li>
+              <li>🏁 3 pist · 4 araç · 3 zorluk</li>
+              <li>📱 dokunmatik · klavye (oklar / WASD / Boşluk drift)</li>
+              <li>💾 Otomatik kayıt · reklamsız · çevrimdışı</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./neon-ralli/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> ← → / A D direksiyon · ↓ / S fren · Boşluk drift · P duraklat · M ses<br /><b>Telefon:</b> ◀ ▶ direksiyon, 💨 drift, 🛑 fren düğmelerine dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card maze" data-cats="zeka arcade">
           <div class="media">
             <a href="./labirent/" aria-label="Labirent oyununu aç">
               <img class="main" src="./assets/games/labirent-main.jpg" alt="Labirent: Bahçe dünyasında 11×11 labirent, başlangıç evi, altın yol gösterimi, çıkış bayrağı ve oyuncu; süre 00:10, 3★ hedef 00:41" loading="lazy" />
               <img class="peek" src="./assets/games/labirent-peek.jpg" alt="Labirent menüsü: 30 bölüm ızgarası, Bahçe–Mağara–Uzay renkleri, kazanılan yıldızlar ve DEVAM ET düğmesi" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">30 BÖLÜM</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA &amp; ARCADE</span><span>30 BÖLÜM</span><span>3 DÜNYA</span><span>7×7 → 19×19</span><span>90 YILDIZ</span></div>
@@ -1169,7 +1206,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b16" />
+    <meta
+      name="description"
+      content="Neon Ralli: yağmurlu dağ geçidinde 3D rallİ yarışı! 3 rakibe karşı 3 pistte (Alacakaranlık Geçidi, Gece Fırtınası, Şafak Seli) yarış; ıslak asfalt, neon kapılar, şimşekler ve yağmur. 3 zorluk, otomatik kayıt, mobil + klavye, reklamsız."
+    />
+    <title>Neon Ralli — Yağmurda 3D Dağ Yarışı · 3 Pist, 4 Araç, 3 Zorluk</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b16'/%3E%3Cpath d='M10 42h44l-4-12-8-7H22l-8 7z' fill='%237ed321'/%3E%3Cpath d='M14 42h36' stroke='%23b45cff' stroke-width='4'/%3E%3Ccircle cx='21' cy='45' r='5' fill='%23070b16' stroke='%23d9e2ff' stroke-width='2.5'/%3E%3Ccircle cx='43' cy='45' r='5' fill='%23070b16' stroke='%23d9e2ff' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CXJckYk_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DumsF9o9.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-stage="alacakaranlik">
+      <canvas id="game-canvas" tabindex="-1" aria-label="Neon Ralli 3D yarış alanı: yağmurlu dağ geçidi, ıslak yol, neon kapılar"></canvas>
+      <div class="fx-scan" aria-hidden="true"></div>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+        <button id="btn-pause" class="rbtn" type="button" aria-label="Yarışı duraklat (P)" title="Duraklat (P)" hidden>⏸️</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">NR</span>
+            <div class="brand-text">
+              <span class="kicker">3D YAĞMUR RALLİSİ · DAĞ GEÇİDİ</span>
+              <strong class="logo">NEON <em>RALLİ</em></strong>
+            </div>
+          </div>
+          <h1>Yağmuru yar, <span>zirveye çık!</span></h1>
+          <p class="lead">
+            Fırtınalı dağ yolunda <b>3 rakiple</b> kıyasıya yarış: ıslak asfalt, mor neon kapılar, şimşekler ve savrulan yağmur.
+            Dört araç, tek şampiyon — virajları temiz dön, rüzgâr gölgesine gir, <b>1.</b> ol!
+          </p>
+          <div class="stat-row">
+            <span><b>3</b> pist</span>
+            <span><b>4</b> araç</span>
+            <span><b>3</b> zorluk</span>
+            <span>🏆 <b id="menu-wins">0</b> zafer</span>
+          </div>
+
+          <div class="pick-block">
+            <span class="pick-label">ZORLUK</span>
+            <div class="diff-row" role="group" aria-label="Zorluk seçimi">
+              <button class="diff-btn" data-diff="kolay" type="button" aria-pressed="false">🟢 Kolay</button>
+              <button class="diff-btn" data-diff="normal" type="button" aria-pressed="false">🟡 Normal</button>
+              <button class="diff-btn" data-diff="zor" type="button" aria-pressed="false">🔴 Zor</button>
+            </div>
+          </div>
+
+          <div class="pick-block">
+            <span class="pick-label">PİST</span>
+            <div id="stage-list" class="stage-list" role="group" aria-label="Pist seçimi"></div>
+          </div>
+
+          <button id="btn-start" class="btn-start" type="button" aria-label="Yarışa başla">
+            <span class="bs-main">🏁 YARIŞA BAŞLA</span>
+            <span id="start-sub" class="bs-sub">Alacakaranlık Geçidi · Normal</span>
+          </button>
+          <p class="hint-line">⌨️ <b>← →</b> / <b>A D</b> direksiyon · <b>↓</b> / <b>S</b> fren · <b>Boşluk</b> drift · <b>Enter</b> başlat · <b>P</b> duraklat · <b>M</b> ses</p>
+        </div>
+      </section>
+
+      <!-- ============================== YARIŞ ============================== -->
+      <section id="screen-race" class="screen race" aria-label="Yarış" hidden>
+        <div class="hud-top">
+          <div class="hud-card">
+            <div class="hud-line">
+              <span class="hud-k">PİST</span>
+              <strong id="hud-stage">Alacakaranlık Geçidi</strong>
+            </div>
+            <div class="hud-line hud-line-2">
+              <span class="hud-k">ZORLUK</span><span id="hud-diff" class="hud-v">Normal</span>
+              <span class="hud-k">SÜRE</span><strong id="hud-time" class="hud-time">00:00.0</strong>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="hud-progress" class="progress-fill"></div>
+            <span class="pdot p1" id="pdot-1"></span>
+            <span class="pdot p2" id="pdot-2"></span>
+            <span class="pdot p3" id="pdot-3"></span>
+            <span class="pdot p0" id="pdot-0"></span>
+            <span class="pflag">🏁</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="hud-place-box">
+            <span class="hb-k">SIRA</span>
+            <strong id="hud-place" class="hud-place" data-place="4">4.</strong>
+          </div>
+          <div class="hud-speed-box">
+            <strong id="hud-speed" class="hud-speed">0</strong>
+            <span class="hb-k hb-unit">km/s</span>
+          </div>
+        </div>
+
+        <div id="touch-controls" class="touch-controls" hidden>
+          <div class="tc-left">
+            <button id="btn-left" class="tc-btn" type="button" aria-label="Sola dön">◀</button>
+            <button id="btn-right" class="tc-btn" type="button" aria-label="Sağa dön">▶</button>
+          </div>
+          <div class="tc-right">
+            <button id="btn-drift" class="tc-btn tc-small" type="button" aria-label="Drift">💨</button>
+            <button id="btn-brake" class="tc-btn tc-small" type="button" aria-label="Fren">🛑</button>
+          </div>
+        </div>
+
+        <div id="countdown" class="countdown" hidden aria-live="assertive"></div>
+      </section>
+
+      <!-- ============================== DURAKLAT ============================== -->
+      <div id="pause-overlay" class="overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Yarış duraklatıldı">
+          <p class="modal-kicker">DURAKLATILDI</p>
+          <h2>Mola zamanı</h2>
+          <p class="modal-desc">Yarış ve süre durdu. Hazır olunca devam et.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn-gold" type="button">▶ DEVAM ET</button>
+            <button id="btn-restart" class="btn-ghost" type="button">🔄 BAŞTAN BAŞLA</button>
+            <button id="btn-pause-menu" class="btn-ghost" type="button">← ANA MENÜ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-label="Yarış sonucu">
+          <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">ALACAKARANLIK GEÇİDİ · NORMAL</p>
+          <div class="res-head">
+            <strong id="res-place" class="res-place" data-place="1">1.</strong>
+            <div class="res-head-text">
+              <h2 id="res-title">ŞAMPİYON!</h2>
+              <p id="res-desc" class="modal-desc">Zirveye sen çıktın!</p>
+            </div>
+          </div>
+          <p id="res-desc-line" class="res-sub">Süre 00:00.0 · 1,5 km</p>
+          <span id="res-best" class="best-badge" hidden>🏅 YENİ REKOR!</span>
+          <div id="res-list" class="res-list" aria-label="Sıralama"></div>
+          <div class="modal-actions">
+            <button id="btn-again" class="btn-gold" type="button">🔄 TEKRAR YARIŞ</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">← ANA MENÜ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun yüklenemedi</h1>
+        <p>WebGL destekli bir tarayıcıyla sayfayı yenilemeyi dene.</p>
+      </div>
+    </div>
+
+  </body>
+</html>
