@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07142b" />
+    <meta
+      name="description"
+      content="Matematik Yarışı — zihnin kadar hızlı koş! 10 adımlık pistte 4 seçenekli soruları yanıtla: her doğru cevap 1 adım. Kolay (toplama/çıkarma), Orta (dört işlem), Zor (çarpma/bölme, işlem önceliği, eksik sayı) seviyelerinde bilgisayara karşı yarış; rakip 7 / 5,5 / 4,2 saniyede bir adım atar. Aynı cihazda 2 kişilik düello (ilk 8 doğru) ve her gün yeni 10 soruluk Günün Yarışı. Yıldızlar, en iyi süreler, otomatik kayıt, sesler; dokunmatik ve klavye uyumlu, reklamsız, çevrimdışı."
+    />
+    <title>Matematik Yarışı — Zihnin Kadar Hızlı Koş! · Kolay, Orta, Zor, Düello, Günün Yarışı</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307142b'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23fbbf24'%3E%C3%B7%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-SDZxyAXy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COCpMbaO.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">÷</span>
+            <div class="brand-text">
+              <span class="kicker">MATEMATİK &amp; HIZ OYUNU · 3 ZORLUK · 2 KİŞİLİK · GÜNLÜK</span>
+              <strong class="logo">MATEMATİK <em>YARIŞI</em></strong>
+            </div>
+          </div>
+          <h1>Zihnin kadar <span>hızlı koş!</span></h1>
+          <p class="lead">
+            10 adımlık pistte rakibini geç: her soruda 4 seçenekten doğru cevabı bul, <b>her doğru cevap koşucunu 1 adım ileri taşır</b>.
+            Rakip <b>Kolay’da 7 sn</b>, <b>Orta’da 5,5 sn</b>, <b>Zor’da 4,2 sn</b>’de bir adım atar — 10 adıma ilk sen ulaş!
+            <b>Düello</b> ile aynı cihazda iki kişi yarışır, <b>Günün Yarışı</b> her gün yeni 10 soru getirir.
+          </p>
+          <div class="stat-row">
+            <span><b>10</b> adım</span><span><b>3</b> zorluk</span><span><b>👥</b> düello</span><span><b>📅</b> günlük</span><span><b>9★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 9</strong></div>
+            <div class="pstat"><span>EN İYİ SÜRE</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-diff="kolay">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">⚡</span>
+                <div><h2>Kolay Yarış</h2><span class="mc-tag">TOPLAMA &amp; ÇIKARMA · 7 SN</span></div>
+              </div>
+              <p class="mc-desc">1–30 arası <b>toplama ve çıkarma</b>. Rakip her <b>7 saniyede</b> bir adım atar; 10 adıma ilk sen ulaş.</p>
+              <div class="mc-stars" id="stars-kolay" aria-label="Kolay yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-kolay">En iyi: —</div>
+              <button class="mode-play" type="button" data-diff="kolay">⚡ OYNA</button>
+            </article>
+            <article class="mode-card" data-diff="orta">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Orta Yarış</h2><span class="mc-tag">DÖRT İŞLEM · 5,5 SN</span></div>
+              </div>
+              <p class="mc-desc"><b>Toplama, çıkarma, çarpma, bölme</b> (2–9’luk işlemler). Rakip her <b>5,5 saniyede</b> bir adım atar.</p>
+              <div class="mc-stars" id="stars-orta" aria-label="Orta yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-orta">En iyi: —</div>
+              <button class="mode-play" type="button" data-diff="orta">🔥 OYNA</button>
+            </article>
+            <article class="mode-card" data-diff="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🧠</span>
+                <div><h2>Zor Yarış</h2><span class="mc-tag">ÖNCELİK &amp; EKSİK SAYI · 4,2 SN</span></div>
+              </div>
+              <p class="mc-desc"><b>Çarpma/bölme (3–12), işlem önceliği ve eksik sayı</b> soruları. Rakip her <b>4,2 saniyede</b> bir adım atar.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-diff="zor">🧠 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · İLK 8 DOĞRU</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda iki kişi <b>sırayla</b> cevaplar: doğru cevap <b>+1 adım</b>, yanlışta sıra karşıya geçer. <b>İlk 8 adıma</b> ulaşan kazanır.</p>
+              <div class="mc-best" id="best-duel">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 DÜELLO BAŞLAT</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Yarışı · 10 soru · Orta tempo (rakip 5,5 sn/adım)</b>
+              <p>Her gün tarihe göre yeni 10 soru. Günün en hızlı bitişi ve yıldızı kaydedilir.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz kazanılmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN YARIŞINA BAŞLA</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Doğru cevap = 1 adım</h3>
+              <p>Her soruda 4 seçenek var; <b>doğru cevabı seç</b>, koşucun 1 adım ilerlesin. Yanlış cevap adım kazandırmaz, zaman kaybettirir (1 / 2 / 3 / 4 tuşları da olur).</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Rakibi geç, yıldızları topla</h3>
+              <p>Rakip <b>Kolay’da 7</b>, <b>Orta’da 5,5</b>, <b>Zor’da 4,2 sn</b>’de bir adım atar. Bitirdiğinde rakip <b>≤ 5 adımdaysa 3★</b>, ≤ 8 adımdaysa 2★, 9 adımdaysa 1★ (toplam 9 yıldız).</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Düello &amp; Günün Yarışı</h3>
+              <p><b>Düello:</b> iki oyuncu sırayla cevaplar, ilk 8 doğru adıma ulaşan kazanır. <b>Günün Yarışı:</b> her gün aynı 10 soru ve Orta tempolu rakip; günün en iyi süresi kaydedilir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KOLAY YARIŞ · 10 ADIM</span>
+              <strong id="play-title">Kolay Yarış</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SÜRE</span><strong id="hud-v1">0,00 sn</strong><small id="hud-s1">En iyi —</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">ADIM</span><strong id="hud-v2">0 / 10</strong><small id="hud-s2">Hata 0</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🏃 SEN: 0 / 10</span>
+            <span class="left-chip" id="chip-2">🤖 RAKİP: 0 / 10</span>
+          </div>
+
+          <div id="track" class="track" role="img" aria-label="Yarış pisti: sen 0, rakip 0, 10 adım">
+            <div class="lane lane-1">
+              <span class="lane-label" id="lane-label-1">SEN</span>
+              <div class="lane-rail"><span class="runner" id="runner-1" aria-hidden="true">🏃</span></div>
+              <span class="lane-flag" aria-hidden="true">🏁</span>
+            </div>
+            <div class="lane lane-2">
+              <span class="lane-label" id="lane-label-2">RAKİP</span>
+              <div class="lane-rail"><span class="runner" id="runner-2" aria-hidden="true">🤖</span></div>
+              <span class="lane-flag" aria-hidden="true">🏁</span>
+            </div>
+            <span class="track-start" aria-hidden="true"></span>
+            <span class="track-finish" aria-hidden="true"></span>
+          </div>
+
+          <div class="q-card" id="q-card">
+            <div class="q-head"><span class="q-label" id="q-label">SORU 1</span><span class="q-sub" id="q-sub">Doğru cevabı seç</span></div>
+            <div class="q-text" id="q-text">1 + 1 = ?</div>
+            <div class="options" id="options" role="group" aria-label="Cevap seçenekleri"></div>
+          </div>
+
+          <div class="controls">
+            <button id="btn-restart" class="ctrl" type="button">🔄 Baştan</button>
+            <button id="btn-menu" class="ctrl" type="button">🏠 Menü</button>
+          </div>
+          <p class="play-hint" id="play-hint">Doğru cevabı seç — her doğru cevap koşucunu 1 adım ileri taşır. 1 / 2 / 3 / 4 tuşları da olur.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">ORTA YARIŞ · 10 ADIM</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">YARIŞI KAZANDIN!</h2>
+          <p class="modal-desc" id="res-desc">Rakibi geçtin.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">SÜRE</span><strong id="res-v1">0,00 sn</strong></div>
+            <div class="res-stat"><span id="res-k2">YANLIŞ</span><strong id="res-v2">0</strong></div>
+            <div class="res-stat"><span id="res-k3">RAKİP</span><strong id="res-v3">0 adım</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 TEKRAR DENE</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

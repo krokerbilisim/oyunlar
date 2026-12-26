@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -267,6 +267,7 @@
       .card.mangala { --accent: #f6c453; --accent2: #e2725b; --accent-ink: #2a1504; }
       .card.hanoi { --accent: #8b7bff; --accent2: #f6c453; --accent-ink: #0c0a26; }
       .card.refleks { --accent: #facc15; --accent2: #38bdf8; --accent-ink: #2a1504; }
+      .card.matematik { --accent: #38bdf8; --accent2: #fbbf24; --accent-ink: #082f49; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -543,7 +544,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi dört oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi beş oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -559,13 +560,46 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card matematik" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./matematik-yarisi/" aria-label="Matematik Yarışı oyununu aç">
+              <img class="main" src="./assets/games/matematik-main.jpg" alt="Matematik Yarışı: Orta Yarış’ta “42 ÷ 7 = ?” sorusu; 6 yeşil doğru, 26 kırmızı yanlış seçenek, “Yanlış! Doğrusu 6.” bildirimi; pistte SEN 3 / 10, RAKİP 2 / 10; SÜRE 11,61 sn" loading="lazy" />
+              <img class="peek" src="./assets/games/matematik-peek.jpg" alt="Matematik Yarışı menüsü: 9 / 9 yıldız, en iyi süre 21,40 sn, düello 3 — 2; Kolay Yarış, Orta Yarış, Zor Yarış, Düello kartları; Günün Yarışı “Bugün en iyi: 26,90 sn · ★★★ ✅”" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · ARCADE</span><span>3 ZORLUK · 10 ADIM</span><span>2 KİŞİLİK</span><span>GÜNLÜK</span></div>
+            <h2>Matematik Yarışı</h2>
+            <p class="desc">
+              Zihnin kadar hızlı koş: 10 adımlık pistte her soruda 4 seçenekten doğru cevabı bul, <b>her doğru cevap koşucunu 1 adım ileri taşır</b>.
+              ⚡ <b>Kolay Yarış</b> (toplama/çıkarma, rakip 7 sn/adım), 🔥 <b>Orta Yarış</b> (dört işlem, 5,5 sn/adım), 🧠 <b>Zor Yarış</b> (çarpma/bölme, işlem önceliği, eksik sayı; 4,2 sn/adım) — bitirdiğinde rakip <b>≤ 5 adımdaysa 3★</b>, ≤ 8 adımdaysa 2★, 9 adımdaysa 1★ (toplam 9 yıldız).
+              👥 <b>Düello:</b> aynı cihazda iki kişi sırayla cevaplar, ilk 8 doğru adıma ulaşan kazanır. 📅 <b>Günün Yarışı:</b> her gün tarihe göre yeni 10 soru, Orta tempolu rakip, günün en iyi süresi.
+              WebAudio sesleri, sarsılma/bildirimler, otomatik kayıt, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>⚡ Kolay · Orta · Zor Yarış — 10 adım, 9 yıldız, en iyi süreler</li>
+              <li>👥 Düello · 2 kişi · sırayla · ilk 8 doğruya ulaşan kazanır</li>
+              <li>📅 Günün Yarışı · tarih tohumlu 10 soru · günlük rekor</li>
+              <li>📱 dokunmatik · klavye (1–4, Enter, Esc, M) · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./matematik-yarisi/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> 1 / 2 / 3 / 4 doğru seçeneği seç · Enter sonuçta yeniden başlat · Esc menü · M ses<br /><b>Telefon:</b> doğru cevabın üstüne dokun — her doğru cevap koşucunu 1 adım ilerletir</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card refleks" data-cats="zeka arcade">
           <div class="media">
             <a href="./refleks/" aria-label="Refleks Arenası oyununu aç">
               <img class="main" src="./assets/games/refleks-main.jpg" alt="Refleks Arenası: Reaksiyon Testi 2. turda yeşil “TIKLA!” alanı; HUD TUR 2 / 5, SON 119 ms, Ortalama 119 ms; 1. tur çipi 119 ms" loading="lazy" />
               <img class="peek" src="./assets/games/refleks-peek.jpg" alt="Refleks Arenası menüsü: 6 / 6 yıldız, en iyi reaksiyon 214 ms, en iyi hedef 8,42 sn; Reaksiyon Testi 3★, Hedef Avı 3★, Günün Refleksi “Bugün en iyi: 231 ms · ★★★ ✅” kartları" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3 TEST</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · ARCADE</span><span>3 TEST · MS ÖLÇÜMÜ</span><span>16 HEDEF</span><span>GÜNLÜK</span></div>
@@ -1380,7 +1414,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
