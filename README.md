@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan on yedi oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan on sekiz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Labirent** (`labirent/`) | Zeka & Strateji · Arcade | Prosedürel labirent (30 bölüm, 3 dünya) | Her bölümde yeniden üretilen labirentte 🏠 başlangıçtan 🏁 çıkışa ulaş: **7×7 → 19×19** büyüyen **30 bölüm**, üç dünya (🌿 Bahçe 1–10, 🕳️ Mağara 11–20, 🌌 Uzay 21–30). Her bölümün **3★ hedef süresi** var (en kısa yol × 520 ms + 2 sn); hedefi aşınca 2★, çok aşınca 1★. **💡 Yol Göster** (bölüm başına 1 hak) çıkışa giden altın patikayı 2,8 sn gösterir ve kazanılacak yıldızı bir azaltır. **⏸️ Duraklat** (P / Esc / sekme gizlenince) süreyi durdurur, **🔄 Baştan** (R) bölümü sıfırlar; yarım kalan bölüm otomatik kaydedilir ve menüdeki **DEVAM ET** ile sürer. Ok tuşları / WASD, labirent üzerinde kaydırma, ekran yön tuşları (D-pad); ziyaret izi, anlık potansiyel yıldız, en iyi süreler, rekor rozeti, konfeti ve WebAudio sesleri (M). Reklamsız, çevrimdışı, mobil + masaüstü. 66/66 Playwright testi, 96 yerleşim ölçümü (30 bölüm × 3 görünüm). |
 | **XOX: Üç Taş** (`xox/`) | Zeka & Strateji · 2 Kişilik | Üç taş (3×3) + yapay zekâ | 3×3 tahtada sırayla boş kareye **X** ya da **O** koy; yatay, dikey veya çapraz **üçlüyü** ilk kuran turu kazanır. **Bilgisayara karşı 3 seviye:** Kolay (rastgele oynar, hata yapar), Orta (kazanır ve bloklar, bazen şaşırır), Zor (**minimax** + alfa-beta: her hamleyi hesaplar, en iyi sonuç beraberlik). **Aynı cihazda 2 kişilik düello** (X başlar, her yeni turda başlayan taraf değişir). **↶ Geri Al** (YZ modunda AI + oyuncu hamlesini birlikte geri alır), **🔄 Yeni Tur**, **⏸️ Duraklat** (P / Esc / sekme gizlenince), tur, hamle ve süre sayaçları, kazanan üçlüde altın ışıltı, **otomatik kayıt / DEVAM ET**, seviye başına G / M / B istatistikleri ve galibiyet serisi; WebAudio sesleri (M), klavye (1–9, ok tuşları + Enter, Z, P, R, M) + dokunmatik; reklamsız, çevrimdışı. 92/92 Playwright testi (motor + arayüz + kalıcılık), 60 yerleşim ölçümü. |
 | **Dama** (`dama/`) | Zeka & Strateji · 2 Kişilik | Klasik dama (8×8) + yapay zekâ | Klasik dama: 12’şer taş, çapraz ilerleme, **zorunlu yeme**, tek hamlede zincirleme **çoklu yiyiş**, son sırada **uçan dama** (uzaktaki taşı atlar) ve terfi. **Bilgisayara karşı 3 seviye:** Kolay (2 yarım hamle + rastgelelik), Orta (4 yarım hamle), Zor (yinelemeli derinleşme, 8 yarım hamleye kadar, 750 ms); alfa-beta + sessiz arama. **Aynı cihazda 2 kişilik düello** (1. Oyuncu Beyaz, 2. Oyuncu Kırmızı). Yasal hedefler yeşil nokta, yeme hedefleri kırmızı halka + `×2` rozeti; seçili taş, son hamle ve oynanabilir taş vurguları; **↶ Geri Al** (YZ modunda son turu, 2 kişilikte son hamleyi), **⏸️ Duraklat** (P / Esc / sekme gizlenince), süre, hamle ve yenen taş sayaçları, **otomatik kayıt / DEVAM ET**, seviye başına G/M/B istatistikleri; 30 tur kuralıyla beraberlik; WebAudio sesleri (M), ok tuşları + Enter + Z / P / M, dokunmatik; reklamsız, çevrimdışı. 100/100 Playwright testi (motor + masaüstü + mobil), 63 yerleşim ölçümü. |
 | **Sudoku: Sayı Yerleştirme** (`sudoku/`) | Zeka & Strateji · Eğitici | Mantık & sayı bulmacası (4 zorluk, sınırsız) | Her satır, sütun ve 3×3 kutuda 1’den 9’a rakamlar bir kez yer almalı. **4 zorluk:** Kolay (40 ipucu), Orta (~33), Zor (~28), Uzman (~25); her bulmaca MRV geri izlemeli üretici + tek çözüm doğrulamasıyla anında üretilir, sınırsız bulmaca. **✏️ Not modu** (karelere küçük aday rakamlar; aynı rakama tekrar basmak adayı siler), **💡 İpucu ×3** (seçili boş kareyi doğru rakamla doldurur, yeşil parlar; seçili kare verilen/boş değilse rastgele boş kare), **↶ Geri Al** (son 60 hamle; hata sayacı düşmez), **Sil** (⌫), yanlış rakamlar kırmızı kare + **hata sayacı**, süre, **⏸️ Duraklat** (P / Esc; tahta gizlenir, süre işlemez). Seçili kareye göre satır/sütun/kutu vurgusu, aynı rakamların işaretlenmesi, rakam tuşlarında kalan sayı rozetleri; yarım oyun otomatik kaydedilir (DEVAM ET), zorluk başına en iyi süre / en iyi hata / çözüm sayısı. Ses efektleri (M), klavye + dokunmatik, mobil uyumlu, reklamsız, çevrimdışı. 60/60 Playwright testi + 45 yerleşim ölçümü. |
@@ -29,6 +30,15 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Labirent**
+
+- **Amaç:** 🏠 başlangıçtan (sol üst) 🏁 çıkışa (en uzak hücre) giden yolu bul. Her bölüm tohumundan deterministik üretilen kusursuz bir labirenttir (recursive backtracker); aynı bölüm her zaman aynı labirenti verir.
+- **Bölümler:** 30 bölüm; boyut her 3 bölümde bir büyür: 1–3 → 7×7, 4–6 → 9×9, 7–9 → 11×11, 10–12 → 13×13, 13–15 → 15×15, 16–18 → 17×17, 19–30 → 19×19. Dünyalar: 🌿 Bahçe (1–10), 🕳️ Mağara (11–20), 🌌 Uzay (21–30). Bölümler sırayla açılır; çözülen bölüm tekrar oynanabilir, rekor düşmez.
+- **Yıldız:** Her bölümün 3★ hedef süresi = en kısa yol (hamle) × 520 ms + 2000 ms; 2★ sınırı bunun 1,75 katıdır. Süre hedefi tutarsa 3★, 2★ sınırını tutarsa 2★, daha uzunsa 1★. **💡 Yol Göster** kullanıldıysa kazanılacak yıldız bir azalır (en az 1★). Yıldızlar ve en iyi süre yalnızca yükselir.
+- **Düğmeler:** **💡 Yol Göster** (H; bölüm başına 1 hak, çıkışa giden yolu 2,8 sn altın noktalarla gösterir), **🔄 Baştan** (R), **⏸️ Duraklat / ▶ Devam** (P / Esc; süre durur), **← Bölümler** (oyun kaydedilir).
+- **Kontroller:** Ok tuşları veya WASD (basılı tutunca tekrarlar), labirent üzerinde kaydırma (swipe), ekran yön tuşları (D-pad). Duvara çarpmak hamle sayılmaz.
+- **Kayıt:** `oyun-labirent.state.v1` (ilerleme, yıldızlar, en iyi süreler, yarım kalan bölüm, ses), `oyun-labirent.progress.v1` (ilerleme kopyası), `oyun-labirent.settings.v1` (`{ muted }`). Yalnızca bu cihazda saklanır.
 
 **XOX: Üç Taş**
 
@@ -176,7 +186,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi xox index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 2048 bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kup-dunyasi mayin-tarlasi resfebe satranc sinif-kosusu sudoku tuzak-2d tuzak-kacisi trafik-efsanesi labirent xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

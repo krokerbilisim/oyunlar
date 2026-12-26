@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081a14" />
+    <meta
+      name="description"
+      content="Labirent — her bölümde yeniden üretilen labirentte çıkışı bul! 30 bölüm, 3 dünya (Bahçe, Mağara, Uzay), yıldız hedefleri, yol gösterimi, süre ve hamle sayacı, otomatik kayıt. Ok tuşları, WASD, kaydırma ve ekran yön tuşlarıyla oynanır; reklamsız, ücretsiz, mobil uyumlu."
+    />
+    <title>Labirent — Prosedürel Labirent Oyunu · 30 Bölüm, 3 Dünya, Yıldızlar</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081a14'/%3E%3Cpath d='M12 12h40v40H12z' fill='none' stroke='%234ade80' stroke-width='5'/%3E%3Cpath d='M22 12v22h20V22h-10' fill='none' stroke='%23fde047' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='44' r='5' fill='%2386efac'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BF9EGRZe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrsXAOMH.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu">
+      <div class="shell">
+        <header class="topbar">
+          <button id="btn-home" class="rbtn" type="button" aria-label="Ana ekrana dön" title="Ana ekran">🏠</button>
+          <div class="brand">
+            <span class="brand-kicker" id="top-kicker">PROSEDÜREL LABİRENT · 30 BÖLÜM</span>
+            <strong class="brand-name" id="top-title">Labirent</strong>
+          </div>
+          <div class="top-right">
+            <div class="pill" title="Toplam yıldızın"><span aria-hidden="true">⭐</span><strong id="total-stars">0</strong><span class="pill-max">/ 90</span></div>
+            <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat (M)" title="Ses (M)">🔊</button>
+          </div>
+        </header>
+
+        <main>
+          <!-- ==================== MENÜ ==================== -->
+          <section id="screen-menu" class="screen" aria-label="Ana menü">
+            <div class="hero">
+              <span class="chip">🌀 LABİRENT · 30 BÖLÜM · 3 DÜNYA</span>
+              <h1>Çıkışı bul, <span>yıldızları topla!</span></h1>
+              <p>
+                Her bölümde <b>yeniden üretilen</b> bir labirent: başlangıçtan 🏁 çıkışa giden yolu bul. Bölümler büyüdükçe labirent
+                genişler, <b>Bahçe</b>’den <b>Mağara</b> ve <b>Uzay</b>’a üç dünya seni bekler. Hızlı bitirirsen <b>3 yıldız</b>;
+                takılırsan <b>💡 Yol Göster</b> altın patikayı açar (yıldızı bir azaltır). Ok tuşları / WASD, kaydırma ya da ekran
+                yön tuşlarıyla oyna; yarım kalan bölüm otomatik kaydedilir.
+              </p>
+              <div class="hero-stats">
+                <span><b>30</b> bölüm</span>
+                <span><b>3</b> dünya</span>
+                <span><b>90</b> yıldız</span>
+                <span><b>7×7 → 19×19</b></span>
+              </div>
+            </div>
+
+            <button id="btn-resume" class="resume" type="button" hidden>
+              <span class="resume-icon" aria-hidden="true">▶</span>
+              <span class="resume-text"><b>DEVAM ET</b><small id="resume-sub">Yarım kalan bölümün duruyor</small></span>
+              <span class="resume-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="progress-row" aria-label="İlerleme">
+              <div class="pstat"><span>ÇÖZÜLEN BÖLÜM</span><strong id="menu-solved">0 / 30</strong></div>
+              <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 90</strong></div>
+            </div>
+
+            <div class="section-head">
+              <h2>Bölümler</h2>
+              <em>🌿 Bahçe 1–10 · 🕳️ Mağara 11–20 · 🌌 Uzay 21–30 · sırayla açılır</em>
+            </div>
+            <div id="level-grid" class="level-grid" aria-label="Bölüm seçimi"></div>
+
+            <section class="how" aria-label="Nasıl oynanır">
+              <div class="section-head">
+                <h2>Nasıl oynanır?</h2>
+                <em>3 adımda labirent ustası ol</em>
+              </div>
+              <div class="how-grid">
+                <article class="how-card">
+                  <span class="how-no">1</span>
+                  <h3>Yolu bul</h3>
+                  <p>🏠 başlangıçtan 🏁 bayrağa ulaş. Duvarlara çarpmak hamle sayılmaz; <b>ok tuşları</b>, <b>WASD</b>, ekrandaki <b>yön tuşları</b> ya da labirentin üzerinde <b>kaydırma</b> ile ilerle.</p>
+                </article>
+                <article class="how-card">
+                  <span class="how-no">2</span>
+                  <h3>Hızlı bitir</h3>
+                  <p>Her bölümün bir <b>3★ hedef süresi</b> var. Hedefi tutarsan 3 yıldız, biraz aşarsan 2, çok aşarsan 1 yıldız kazanırsın. <b>💡 Yol Göster</b> (bölüm başına 1 hak) çıkışa giden yolu gösterir ama kazanılacak yıldızı bir azaltır.</p>
+                </article>
+                <article class="how-card">
+                  <span class="how-no">3</span>
+                  <h3>Kaydet ve devam et</h3>
+                  <p>İlerleme ve en iyi süreler cihazında saklanır. <b>⏸️ Duraklat</b> (P / Esc) süreyi durdurur; <b>🔄 Baştan</b> (R) bölümü sıfırlar; yarım kalan bölümü menüdeki <b>DEVAM ET</b> ile sürdürürsün.</p>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==================== OYUN ==================== -->
+          <section id="screen-game" class="screen" aria-label="Oyun" hidden>
+            <div class="play">
+              <div class="play-head">
+                <span class="chip" id="play-world">🌿 BAHÇE</span>
+                <span class="chip ghost" id="play-level">BÖLÜM 1 / 30 · 7×7</span>
+                <span class="chip gold" id="play-stars" aria-label="Kazanılacak yıldız">★★★</span>
+              </div>
+
+              <div class="hud">
+                <div class="hud-item"><span>SÜRE</span><strong id="hud-time">00:00</strong></div>
+                <div class="hud-item"><span>3★ HEDEF</span><strong id="hud-par">00:00</strong></div>
+                <div class="hud-item"><span>YILDIZ</span><strong id="hud-stars" class="hud-stars" aria-hidden="true">★★★</strong></div>
+              </div>
+
+              <div class="maze-wrap">
+                <canvas id="maze-canvas" role="img" aria-label="Labirent"></canvas>
+                <div id="pause-overlay" class="pause-overlay" hidden>
+                  <div class="pause-card">
+                    <span class="pause-icon" aria-hidden="true">⏸️</span>
+                    <b>DURAKLATILDI</b>
+                    <small>Süre durdu. Hazır olunca devam et.</small>
+                    <div class="pause-actions">
+                      <button id="btn-resume-game" class="btn btn-gold" type="button">▶ DEVAM ET</button>
+                      <button id="btn-pause-restart" class="btn btn-ghost" type="button">🔄 BAŞTAN BAŞLA</button>
+                      <button id="btn-pause-menu" class="btn btn-ghost" type="button">← BÖLÜMLERE DÖN</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="controls">
+                <button id="btn-hint" class="btn btn-chip" type="button" title="Çıkışa giden yolu göster (H)"><span>💡 YOL GÖSTER</span><em>1</em></button>
+                <button id="btn-restart" class="btn btn-chip" type="button" title="Bölümü baştan başlat (R)"><span>🔄 BAŞTAN</span></button>
+                <button id="btn-pause" class="btn btn-chip" type="button" title="Duraklat (P / Esc)">⏸️ DURAKLAT</button>
+                <button id="btn-levels" class="btn btn-chip" type="button"><span>← BÖLÜMLER</span></button>
+              </div>
+
+              <div class="dpad" role="group" aria-label="Yön tuşları">
+                <button id="pad-n" class="pad-btn pad-n" type="button" aria-label="Yukarı git" title="Yukarı (↑ / W)">▲</button>
+                <button id="pad-w" class="pad-btn pad-w" type="button" aria-label="Sola git" title="Sol (← / A)">◀</button>
+                <span class="pad-mid" aria-hidden="true">🌀</span>
+                <button id="pad-e" class="pad-btn pad-e" type="button" aria-label="Sağa git" title="Sağ (→ / D)">▶</button>
+                <button id="pad-s" class="pad-btn pad-s" type="button" aria-label="Aşağı git" title="Aşağı (↓ / S)">▼</button>
+              </div>
+              <p class="legend"><b>↑ ↓ ← →</b> / <b>WASD</b> hareket · <b>H</b> yol göster · <b>R</b> baştan · <b>P</b> / <b>Esc</b> duraklat · <b>M</b> ses · <b>Telefon:</b> kaydır ya da yön tuşlarına dokun</p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">Bilişim Dersliği · reklamsız, ücretsiz · ilerlemen yalnızca bu cihazda saklanır</footer>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- ==================== KAZANDIN PENCERESİ ==================== -->
+      <div id="win-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Bölüm tamamlandı">
+        <div class="modal win-modal">
+          <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="win-kicker">BÖLÜM 1 TAMAMLANDI!</p>
+          <div class="win-stars" id="win-stars" aria-hidden="true">★★★</div>
+          <h2 id="win-title">Çıkışı buldun!</h2>
+          <p class="win-desc" id="win-desc">…</p>
+          <p class="win-best" id="win-best">…</p>
+          <p class="win-badge" id="win-badge" hidden>🏅 YENİ REKOR</p>
+          <div class="modal-actions">
+            <button id="btn-win-next" class="btn btn-gold" type="button">SONRAKİ BÖLÜM →</button>
+            <button id="btn-win-levels" class="btn btn-ghost" type="button">BÖLÜMLERE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <h1>Oyun yüklenemedi</h1>
+        <p>Sayfayı yenilemeyi dene.</p>
+      </div>
+    </div>
+
+  </body>
+</html>

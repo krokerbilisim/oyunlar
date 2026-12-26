@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -260,6 +260,7 @@
       .card.board { --accent: #5eead4; --accent2: #fbbf24; --accent-ink: #062c2e; }
       .card.chess { --accent: #fbbf24; --accent2: #f0564a; --accent-ink: #3b1500; }
       .card.xox { --accent: #38bdf8; --accent2: #f472b6; --accent-ink: #06243b; }
+      .card.maze { --accent: #4ade80; --accent2: #fde047; --accent-ink: #052e1b; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -536,7 +537,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>On yedi oyun, <span>tek tık.</span></h1>
+        <h1>On sekiz oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -552,13 +553,48 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card maze" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./labirent/" aria-label="Labirent oyununu aç">
+              <img class="main" src="./assets/games/labirent-main.jpg" alt="Labirent: Bahçe dünyasında 11×11 labirent, başlangıç evi, altın yol gösterimi, çıkış bayrağı ve oyuncu; süre 00:10, 3★ hedef 00:41" loading="lazy" />
+              <img class="peek" src="./assets/games/labirent-peek.jpg" alt="Labirent menüsü: 30 bölüm ızgarası, Bahçe–Mağara–Uzay renkleri, kazanılan yıldızlar ve DEVAM ET düğmesi" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA &amp; ARCADE</span><span>30 BÖLÜM</span><span>3 DÜNYA</span><span>7×7 → 19×19</span><span>90 YILDIZ</span></div>
+            <h2>Labirent</h2>
+            <p class="desc">
+              🏠 Başlangıçtan 🏁 çıkışa giden yolu bul! Her bölümde <b>yeniden üretilen</b> labirent: <b>7×7’den 19×19’a</b> büyüyen
+              <b>30 bölüm</b>, üç dünya (🌿 Bahçe, 🕳️ Mağara, 🌌 Uzay). Hedef sürede bitirirsen <b>3 yıldız</b>; takılırsan
+              <b>💡 Yol Göster</b> (bölüm başına 1 hak) altın patikayı açar ama yıldızı bir azaltır. <b>⏸️ Duraklat</b> (P / Esc) süreyi durdurur,
+              <b>🔄 Baştan</b> (R) bölümü sıfırlar, yarım kalan bölüm <b>otomatik kaydedilir</b> ve menüdeki <b>DEVAM ET</b> ile sürer.
+              <b>Ok tuşları / WASD</b>, labirent üzerinde <b>kaydırma</b> ya da ekran yön tuşları; ziyaret izi, en iyi süreler ve rekor rozeti;
+              ses efektleri, reklamsız, çevrimdışı, mobil + masaüstü.
+            </p>
+            <ul class="chips">
+              <li>🌀 30 bölüm · 3 dünya · 90 yıldız</li>
+              <li>🧩 Prosedürel labirent (7×7 → 19×19)</li>
+              <li>💡 Yol Göster · ⏸️ Duraklat · 🔄 Baştan</li>
+              <li>💾 Otomatik kayıt · 📱 mobil + klavye</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./labirent/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> Ok tuşları / WASD · H yol göster · R baştan · P / Esc duraklat · M ses<br /><b>Telefon:</b> Kaydır ya da ekran yön tuşlarına dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card xox" data-cats="zeka iki-kisilik">
           <div class="media">
             <a href="./xox/" aria-label="XOX: Üç Taş oyununu aç">
               <img class="main" src="./assets/games/xox-main.jpg" alt="XOX: Üç Taş — Orta seviye oyun ortası: X’in 0-4 çaprazı ve O’nun 2-5 sütunu 8 numaralı karede kesişiyor; süre 00:43, 4 hamle, sıra oyuncuda" loading="lazy" />
               <img class="peek" src="./assets/games/xox-peek.jpg" alt="XOX: Üç Taş menüsü — Kolay, Orta ve Zor seviyeleri (galibiyet/mağlubiyet/beraberlik istatistikleri), iki kişilik düello ve nasıl oynanır kartları" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3×3</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA &amp; STRATEJİ</span><span>2 KİŞİLİK</span><span>3×3</span><span>3 SEVİYE YZ</span><span>GERİ AL</span></div>
@@ -1133,7 +1169,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
