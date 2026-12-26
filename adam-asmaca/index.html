@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0a26" />
+    <meta
+      name="description"
+      content="Adam Asmaca — harfleri seç, kelimeyi bul! 6 kategoride 185 Türkçe kelime (Hayvanlar, Bitkiler & Doğa, Ülkeler, Yiyecek & İçecek, Eşyalar & Ev, Bilim & Teknoloji); 6 yanlış hakkı, 29 harflik Türk alfabesi klavyesi, 2 ipucu, 0 hata → 3★ (toplam 18 yıldız). Aynı cihazda 2 kişilik düello (sırayla harf seç, +10 puan) ve her gün herkes için aynı kelimeyle Günün Kelimesi. Dokunmatik ve fiziksel klavye uyumlu, reklamsız, çevrimdışı."
+    />
+    <title>Adam Asmaca — Harfleri Seç, Kelimeyi Bul! · 6 Kategori, Düello, Günün Kelimesi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0a26'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23c084fc'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CUdDXHoF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DX5l2xuT.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">A</span>
+            <div class="brand-text">
+              <span class="kicker">KELİME &amp; MANTIK OYUNU · 6 KATEGORİ · 2 KİŞİLİK · GÜNLÜK</span>
+              <strong class="logo">ADAM <em>ASMACA</em></strong>
+            </div>
+          </div>
+          <h1>Harfleri seç, <span>kelimeyi bul!</span></h1>
+          <p class="lead">
+            <b>6 kategoride 185 Türkçe kelime</b>: ipucu kategoridir, <b>6 yanlış hakkın</b> var. Harfleri tek tek seç; doğru harfler kelimede açılır,
+            yanlışlarda adam asılır. <b>Hiç hata yapmadan bitir → 3★</b>, 1–2 hata → 2★, 3–5 hata → 1★ (toplam 18 yıldız).
+            Takıldın mı? <b>2 ipucu hakkı</b> bir harfi açar. <b>Düello</b> ile aynı cihazda iki kişi yarışır, <b>Günün Kelimesi</b> her gün herkese aynı kelimeyi verir.
+          </p>
+          <div class="stat-row">
+            <span><b>6</b> kategori</span><span><b>185</b> kelime</span><span><b>6</b> hak</span><span><b>18★</b> + günlük</span><span><b>👥</b> düello</span><span><b>📅</b> günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 18</strong></div>
+            <div class="pstat"><span>ÇÖZÜLEN KELİME</span><strong id="menu-solved">0</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="cat-grid" class="cat-grid" aria-label="Kategoriler"></div>
+
+          <div class="extra-grid">
+            <article class="extra-card duel-card" data-mode="duel">
+              <div class="ec-head">
+                <span class="ec-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · SIRAYLA HARF SEÇ</span></div>
+              </div>
+              <p class="ec-desc">Aynı cihazda iki kişi <b>sırayla</b> harf seçer: <b>doğru harf +10 puan</b> ve sıra sizde kalır; yanlışta sıra karşıya geçer. <b>6. hatayı yapan kaybeder</b>; kelimeyi tamamlayan oyuncu puan üstünlüğüyle kazanır.</p>
+              <div class="ec-meta"><span class="mc-best" id="best-duel">Henüz oynanmadı</span></div>
+              <button class="mode-play" type="button" data-mode="duel">👥 DÜELLO BAŞLAT</button>
+            </article>
+            <article class="extra-card daily-card" data-mode="daily">
+              <div class="ec-head">
+                <span class="ec-icon" aria-hidden="true">📅</span>
+                <div><h2>Günün Kelimesi</h2><span class="mc-tag" id="daily-date">27 Aralık 2026</span></div>
+              </div>
+              <p class="ec-desc">Her gün herkes için <b>aynı kelime</b>: 6 hakkın var. Günün en iyi hatası ve süresi kaydedilir; aynı gün tekrar deneyip rekoru kırabilirsin.</p>
+              <div class="ec-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz çözülmedi</span>
+                <span class="daily-cat" id="daily-cat">Bugünün kategorisi: —</span>
+              </div>
+              <button id="btn-daily" class="mode-play" type="button">📅 GÜNÜN KELİMESİNİ OYNA</button>
+            </article>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Harfi seç, kelimeyi aç</h3>
+              <p>Ekrandaki <b>29 harflik Türk alfabesi</b> klavyesine dokun ya da klavyeden yaz. Doğru harf kelimedeki tüm yerlerinde açılır; yanlış harf bir hak götürür. <b>İpucu</b> (2 hak) doğru bir harfi açar, hata sayılmaz.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>6 hak, üç yıldız</h3>
+              <p><b>6 yanlışta</b> adam asılır ve tur kaybedilir. Kelimeyi <b>0 hatayla</b> bitir → <b>3★</b>, 1–2 hatayla → 2★, 3–5 hatayla → 1★. Her kategorinin en iyi yıldızı ve hatası kaydedilir (toplam 18★ + günlük).</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Düello &amp; Günün Kelimesi</h3>
+              <p><b>Düello:</b> doğru harf +10 puan, yanlışta sıra karşıya geçer; 6. hatayı yapan kaybeder. <b>Günün Kelimesi:</b> her gün tarihe göre seçilen tek kelime; en az hatayla (eşitlikte en hızlı) bitiren günün rekorunu kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">HAYVANLAR · 6 HARF</span>
+              <strong id="play-title">Hayvanlar</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">KALAN HAK</span><strong id="hud-v1">6</strong><small id="hud-s1">0 hata</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">AÇILAN</span><strong id="hud-v2">0 / 6</strong><small id="hud-s2">6 hak</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">❤️ Kalan hak: 6</span>
+            <span class="left-chip" id="chip-2">🔤 Açılan harf: 0 / 6</span>
+          </div>
+
+          <div class="board">
+            <div class="gallows-box">
+              <svg id="gallows" viewBox="0 0 160 180" role="img" aria-label="Adam asmaca: 0 / 6 hata">
+                <g class="g-frame" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="16" y1="168" x2="124" y2="168" />
+                  <line x1="44" y1="168" x2="44" y2="16" />
+                  <line x1="44" y1="16" x2="112" y2="16" />
+                  <line x1="44" y1="44" x2="72" y2="16" />
+                  <line x1="112" y1="16" x2="112" y2="36" />
+                </g>
+                <g class="g-body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <circle data-part="1" cx="112" cy="52" r="14" />
+                  <line data-part="2" x1="112" y1="66" x2="112" y2="112" />
+                  <line data-part="3" x1="112" y1="78" x2="86" y2="98" />
+                  <line data-part="4" x1="112" y1="78" x2="138" y2="98" />
+                  <line data-part="5" x1="112" y1="112" x2="90" y2="146" />
+                  <line data-part="6" x1="112" y1="112" x2="134" y2="146" />
+                </g>
+              </svg>
+            </div>
+            <div class="board-side">
+              <div class="hint-row" id="hint-row">Kategori: <b>Hayvanlar</b> · 6 harf</div>
+              <div class="wrong-row" id="wrong-row">Yanlış harf yok</div>
+              <div class="mini-stats" id="mini-stats">Kalan hak: <b>6</b> · İpucu: <b>2</b></div>
+            </div>
+          </div>
+
+          <div class="slots" id="slots" role="group" aria-label="Kelime harfleri"></div>
+
+          <div class="kb" id="kb" role="group" aria-label="Harf klavyesi"></div>
+
+          <div class="controls" id="controls">
+            <button id="btn-restart" class="ctrl" type="button">🔄 Baştan</button>
+            <button id="btn-hint" class="ctrl" type="button">💡 İpucu <small id="hint-left">2</small></button>
+            <button id="btn-menu" class="ctrl" type="button">🏠 Menü</button>
+          </div>
+          <p class="play-hint" id="play-hint">Ekrandan bir harfe dokun ya da klavyeden yaz. Doğru harfler açılır; 6 yanlışta adam asılır! (Esc: menü)</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">HAYVANLAR · 6 HARF</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">KELİMEYİ BULDUN!</h2>
+          <p class="modal-desc" id="res-desc">Harika!</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">HATA</span><strong id="res-v1">0</strong></div>
+            <div class="res-stat"><span id="res-k2">HARF</span><strong id="res-v2">6</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ KELİME</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

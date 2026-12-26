@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -268,6 +268,7 @@
       .card.hanoi { --accent: #8b7bff; --accent2: #f6c453; --accent-ink: #0c0a26; }
       .card.refleks { --accent: #facc15; --accent2: #38bdf8; --accent-ink: #2a1504; }
       .card.matematik { --accent: #38bdf8; --accent2: #fbbf24; --accent-ink: #082f49; }
+      .card.asmaca { --accent: #c084fc; --accent2: #fb7185; --accent-ink: #1e1035; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -544,7 +545,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi beş oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi altı oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -560,13 +561,46 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card asmaca" data-cats="zeka kelime">
+          <div class="media">
+            <a href="./adam-asmaca/" aria-label="Adam Asmaca oyununu aç">
+              <img class="main" src="./assets/games/asmaca-main.jpg" alt="Adam Asmaca: Bilim &amp; Teknoloji kategorisinde 7 harfli kelime; D ve N harfleri yeşil açık, B ve C yanlış (kırmızı), darağacında kafa ve gövde; HUD KALAN HAK 4 · 2 hata, AÇILAN 3 / 7 · 1 ipucu, “İpucu: D harfi açıldı.”" loading="lazy" />
+              <img class="peek" src="./assets/games/asmaca-peek.jpg" alt="Adam Asmaca menüsü: 8 / 18 yıldız, 12 çözülen kelime, düello 3 — 2; Hayvanlar 3★, Bitkiler &amp; Doğa 2★, Ülkeler 1★, Yiyecek &amp; İçecek 2★, Eşyalar &amp; Ev ve Bilim &amp; Teknoloji kartları; Günün Kelimesi “Bugün en iyi: 1 hata · ★★☆ ✅”" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · KELİME</span><span>6 KATEGORİ · 185 KELİME</span><span>2 KİŞİLİK</span><span>GÜNLÜK</span></div>
+            <h2>Adam Asmaca</h2>
+            <p class="desc">
+              Harfleri seç, kelimeyi bul! <b>6 kategoride 185 Türkçe kelime</b> (Hayvanlar, Bitkiler &amp; Doğa, Ülkeler, Yiyecek &amp; İçecek, Eşyalar &amp; Ev, Bilim &amp; Teknoloji); ipucu kategoridir, <b>6 yanlış hakkın</b> var.
+              29 harflik <b>Türk alfabesi klavyesi</b>: doğru harf kelimedeki tüm yerlerinde açılır, yanlışlarda adam asılır. <b>0 hata → 3★</b>, 1–2 hata → 2★, 3–5 hata → 1★ (toplam 18★); takılırsan <b>2 ipucu</b> bir harfi açar.
+              👥 <b>Düello:</b> aynı cihazda iki kişi sırayla harf seçer — doğru +10 puan, yanlışta sıra karşıya geçer, 6. hatayı yapan kaybeder. 📅 <b>Günün Kelimesi:</b> her gün herkese aynı kelime, günün en iyi hatası ve süresi.
+              WebAudio sesleri, sarsılma/bildirimler, otomatik kayıt, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🐾 6 kategori · 185 kelime · 29 harflik Türk alfabesi</li>
+              <li>⭐ 18★ + günlük · 6 hak · 2 ipucu · 0 hata = 3★</li>
+              <li>👥 Düello · 2 kişi · +10 puan · 6. hata kaybettirir</li>
+              <li>📱 dokunmatik · fiziksel klavye · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./adam-asmaca/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> harflere bas (Türkçe harfler dâhil) · Esc menü · Enter sonuçta yeniden başlat · ses: sağ üstteki 🔊<br /><b>Telefon:</b> ekrandaki 29 harflik klavyeden harfe dokun — doğru harfler açılır, 6 yanlışta adam asılır</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card matematik" data-cats="zeka arcade">
           <div class="media">
             <a href="./matematik-yarisi/" aria-label="Matematik Yarışı oyununu aç">
               <img class="main" src="./assets/games/matematik-main.jpg" alt="Matematik Yarışı: Orta Yarış’ta “42 ÷ 7 = ?” sorusu; 6 yeşil doğru, 26 kırmızı yanlış seçenek, “Yanlış! Doğrusu 6.” bildirimi; pistte SEN 3 / 10, RAKİP 2 / 10; SÜRE 11,61 sn" loading="lazy" />
               <img class="peek" src="./assets/games/matematik-peek.jpg" alt="Matematik Yarışı menüsü: 9 / 9 yıldız, en iyi süre 21,40 sn, düello 3 — 2; Kolay Yarış, Orta Yarış, Zor Yarış, Düello kartları; Günün Yarışı “Bugün en iyi: 26,90 sn · ★★★ ✅”" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3 ZORLUK</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · ARCADE</span><span>3 ZORLUK · 10 ADIM</span><span>2 KİŞİLİK</span><span>GÜNLÜK</span></div>
@@ -1414,7 +1448,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
