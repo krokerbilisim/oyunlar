@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071713" />
+    <meta
+      name="description"
+      content="Nim Ustası — taşları say, son taşı sen al! 3 yığın: Klasik (3-4-5, orta rakip), Zor Nim (4-5-6, Usta AI — her hamlede Nim toplamını sıfırlar), 2 kişilik Düello ve her gün aynı yığınlarla Günün Nim’i. Bir yığın seç, istediğin kadar taş al; son taşı alan kazanır. Kazanan 3★, toplam 6★ + günlük rekor, WebAudio sesleri, reklamsız, çevrimdışı."
+    />
+    <title>Nim Ustası — Taşları Say, Son Taşı Sen Al! · Klasik, Zor Nim, Düello, Günün Nim’i</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071713'/%3E%3Ccircle cx='22' cy='40' r='9' fill='%2334d399'/%3E%3Ccircle cx='42' cy='40' r='9' fill='%23fbbf24'/%3E%3Ccircle cx='32' cy='24' r='9' fill='%2334d399'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-dwliYRgJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DexaeAa7.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">●</span>
+            <div class="brand-text">
+              <span class="kicker">TAŞ &amp; STRATEJİ OYUNU · 3 MOD · NIM TOPLAMI · GÜNLÜK</span>
+              <strong class="logo">NİM <em>USTASI</em></strong>
+            </div>
+          </div>
+          <h1>Taşları say, <span>son taşı sen al!</span></h1>
+          <p class="lead">
+            3 yığın, tek kural: sırayla <b>tek bir yığından istediğin kadar taş</b> al; <b>son taşı alan kazanır</b>. Yığınlardaki taş sayılarının ikilik <b>XOR</b>’u (Nim toplamı) sıfırsa rakip kazanır — sen sıfırı rakibe bırak!
+            <b>🎯 Klasik:</b> 3-4-5, orta rakip. <b>🔥 Zor Nim:</b> 4-5-6, Usta AI her fırsatta Nim toplamını sıfırlar. <b>👥 Düello:</b> aynı cihazda 2 kişi. <b>📅 Günün Nim’i:</b> her gün aynı yığınlarla en az hamlede kazan. Kazanan <b>3★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>3</b> yığın</span><span><b>1</b> kural</span><span><b>🔥</b> Usta AI</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ HAMLE</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Nim</h2><span class="mc-tag">3-4-5 · ORTA RAKİP · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">3, 4 ve 5 taşlık yığınlar; orta akıllı rakip. <b>Son taşı alan kazanır</b>; kazanırsan 3★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Nim</h2><span class="mc-tag">4-5-6 · USTA AI · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">4, 5 ve 6 taşlık yığınlar; <b>Usta AI</b> her fırsatta Nim toplamını sıfırlar. Kusursuz oyna, 3★ kazan.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Nim yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 3-4-5 · SON TAŞ KAZANIR</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda sırayla oynayın; <b>son taşı alan</b> kazanır. Galibiyetler kaydedilir.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Nim’i · 3 yığın · Usta AI · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı yığınlar (2–6 taş). Usta AI’a karşı en az hamlede kazan; günün rekorunu kır.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN NİM’İNİ OYNA</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Yığın seç, taş al</h3>
+              <p>Bir yığına dokun (klavye: <b>1, 2, 3</b>), sonra alacağın taş sayısını seç. Yalnızca <b>tek bir yığından</b> istediğin kadar (1’den yığının tamamına) taş alabilirsin.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Son taşı alan kazanır</h3>
+              <p>Sırayla oynanır; tüm yığınlar boşaldığında <b>son taşı alan</b> kazanır. Tek başına oynarken rakip <b>Bilgisayar</b> (Usta AI), düelloda <b>diğer oyuncu</b>dur.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Nim toplamı ve yıldız</h3>
+              <p>Yığın sayılarının ikilik XOR’u (Nim toplamı) <b>0 ise rakip kazanır</b>. Her hamlede XOR’u 0’a indir! Kazanan <b>3★</b>; Klasik + Zor = <b>6★</b> + günlük rekor.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK NIM · YIĞINLAR 3-4-5 · ORTA RAKİP</span>
+              <strong id="play-title">Klasik Nim</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SIRA</span><strong id="hud-v1">SEN</strong><small id="hud-s1">Senin sıran</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">TAŞ</span><strong id="hud-v2">12</strong><small id="hud-s2">3 yığın</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🪨 0 hamle</span>
+            <span class="left-chip" id="chip-2">Sen 0 · Rakip 0</span>
+          </div>
+
+          <div id="piles" class="piles" role="group" aria-label="Yığınlar"></div>
+
+          <div id="take-panel" class="take-panel" aria-live="polite">
+            <p id="take-prompt" class="take-prompt">Bir yığın seç — sonra kaç taş alacağını seç.</p>
+            <div id="take-buttons" class="take-buttons"></div>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Sen başlıyorsun — bir yığın seç!</p>
+          <p class="play-hint" id="play-hint">Bir yığına dokun (1-2-3), sonra taş sayısını seç. Backspace seçimi iptal eder · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK NIM · YIĞINLAR 3-4-5 · ORTA RAKİP</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">KAZANDIN!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">TOPLAM HAMLE</span><strong id="res-v1">0</strong></div>
+            <div class="res-stat"><span id="res-k2">SENİN HAMLELEN</span><strong id="res-v2">0</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

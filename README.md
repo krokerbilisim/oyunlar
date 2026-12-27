@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan otuz oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan otuz bir oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Nim** (`nim/`) | Zeka & Strateji · Arcade · 2 Kişilik | Klasik taş alma oyunu (Klasik 3-4-5, Zor 4-5-6 Usta AI, Düello, Günün Nim’i; 3★ + günlük) | 3 yığın, tek kural: sırayla **tek bir yığından istediğin kadar taş** al; **son taşı alan kazanır**. Yığın sayılarının ikilik XOR’u (Nim toplamı) **0 ise rakip kazanır**; her hamlede XOR’u 0’a indir. **🎯 Klasik Nim:** 3-4-5 (12 taş), orta rakip (%65 optimal, %35 rastgele yasal hamle). **🔥 Zor Nim:** 4-5-6 (15 taş), Usta AI her fırsatta Nim toplamını sıfırlar. **👥 Düello:** aynı cihazda 2 kişi, 3-4-5; galibiyetler kaydedilir. **📅 Günün Nim’i:** tarihe göre seçilen aynı 3 yığın (2–6 taş, XOR ≠ 0), Usta AI, en az hamlede kazan. Kazanan **3★** (Klasik + Zor = **6★**); en iyi hamle sayısı (eşitlikte hızlı süre) ve günlük rekor saklanır. WebAudio sesleri, sonuç penceresi (3★/0★, YENİ REKOR, hedef açıklaması, 28 konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **86/86 Playwright testi, 36/36 yerleşim ölçümü.** |
 | **Taş Kağıt Makas** (`tas-kagit-makas/`) | Zeka & Strateji · Arcade · 2 Kişilik | El oyunu arenası (Klasik, Usta AI, Düello, Günün Hamlesi; 5 tur, 6★ + günlük) | **✊ Taş** Makas’ı, **✋ Kağıt** Taş’ı, **✌️ Makas** Kağıt’ı yener; aynı el berabere. Elini seç (tıkla/dokun veya 1-2-3), sonucu gör, **➡️ Sonraki Tur**’a bas (Enter). **🎲 Klasik:** 5 turda rastgele rakip. **🧠 Usta AI:** en sık seçtiğin ele karşı hamle yapan (son hamleye +0,5 ağırlık veren) akıllı rakip. **👥 Düello:** aynı cihazda sırayla gizlice el seçin; turu kazanan 1 puan alır, ilk 3 puana ulaşan kazanır (beraberlikte puan yok). **📅 Günün Hamlesi:** tarihe göre seçilen aynı 5 rakip hamlesi (deterministik). **Yıldızlar:** 5 turda maçı kazanırsan 4+ galibiyet 3★, 3 galibiyet 2★, 1–2 galibiyet 1★; kayıp/berabere 0★ (toplam **6★** + günlük rekor; daha çok galibiyet rekoru kırar). WebAudio sesleri, sonuç penceresi (3★/2★/1★, YENİ REKOR, hedef açıklaması, 28 konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **94/94 Playwright testi, 36/36 yerleşim ölçümü.** |
 | **Sayı Tahmin** (`sayi-tahmin/`) | Zeka & Strateji · Arcade | Gizli sayıyı aralığı daraltarak bulma (Klasik 1–100, Zor 1–500, Düello, Günün Sayısı) | Her tahminden sonra **⬆️ Daha büyük!** ya da **⬇️ Daha küçük!** yönünü ve **🔥 sıcaklık** ipucunu gör (çok yakın ≤5, sıcak ≤12, ılık ≤25, soğuk); aralık daralır, elenen sayılar hak harcamaz. **🎯 Klasik:** 1–100 arası, 7 hak — 4 tahmin → 3★, 5 → 2★, 6–7 → 1★. **🧠 Zor Mod:** 1–500 arası, 9 hak — 6 → 3★, 7 → 2★, 8–9 → 1★. Toplam **6★**. **👥 Düello:** aynı cihazda sırayla tahmin edin; gizli sayıyı ilk bulan kazanır, galibiyetler kaydedilir. **📅 Günün Sayısı:** tarihe göre seçilen aynı gizli sayı (1–100), 7 hak, günlük rekor (en az tahmin, eşitlikte hızlı süre). En iyi tahmin ve süre kaydedilir; ekran tuş takımı (0–9, ⌫ Sil, ✓ Tahmin) + fiziksel klavye, WebAudio sesleri, sonuç penceresi (3★/2★/1★, YENİ REKOR, hedef açıklaması, konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **100/100 Playwright testi, 33/33 yerleşim ölçümü.** |
 | **Anagram** (`anagram/`) | Zeka & Strateji · Kelime | Harfleri karıştırıp gizli kelimeyi bulma (3 zorluk, 851 kelime, 3 ipucu, Günün Anagramı) | Karışık verilen harflere **sırayla dokunup** gizli Türkçe kelimeyi oluştur ve **✓ Kontrol Et**’e bas. **🍀 Kolay** (4–5 harf, 10 kelime), **🔥 Orta** (5–6 harf, 10 kelime), **🧠 Zor** (7–8 harf, 8 kelime) ve her gün 6 kelimelik **📅 Günün Anagramı**. Doğru kelime **+10 puan** (ipucu kullanırsan +5), her yanlış deneme **−5 puan** (0’ın altına düşmez). Her turda **3 ipucu**: 💡 ilk harfi kilitler, 🔀 kalan harfleri karıştırır, ⏭️ kelimeyi atlar. **Yıldızlar:** Kolay/Orta 90/60/30, Zor 70/50/20, Günlük 50/35/15 puan → 3★/2★/1★ (toplam **9★** + günlük rekor). En iyi puan (eşit puanda daha hızlı süre) ve çözülen kelime sayısı kaydedilir. **Havuz:** 851 Türkçe kelime (4–8 harf; Kolay 538, Orta 534, Zor 129; 29 harflik alfabe, Türkçe büyük harf). **Günün Anagramı** tarihe göre seçilen aynı 6 kelimeyle oynanır (deterministik). WebAudio sesleri (karo, sil, doğru, red, ipucu, başlangıç, fanfar, kayıp), sonuç penceresi (3★/2★/1★, YENİ REKOR, hedef açıklaması, konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **Kontroller:** karolara/cevap kutularına dokun, **✓ Kontrol Et** veya Enter, **⌫ Sil** veya Backspace, **🔀 Karıştır**, **💡 İpucu**, **⏭️ Atla**, **Esc** menü; fiziksel klavyede harf tuşları eşleşen ilk boş karoyu yerleştirir. 121/121 Playwright testi, 33/33 yerleşim ölçümü. |
@@ -42,6 +43,15 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Nim**
+
+- **Amaç:** 3 yığın; sırayla **tek bir yığından istediğin kadar** (1’den yığının tamamına) taş al. Tüm yığınlar boşaldığında **son taşı alan kazanır**. Bir yığına dokun/tıkla (klavye: 1-2-3), sonra alacağın taş sayısını seç (1…n veya Vazgeç); Bilgisayar tek kişilik modlarda anında yanıt verir.
+- **Modlar:** **🎯 Klasik Nim** 3-4-5, orta rakip (fırsat varsa %65 Nim toplamını sıfırlar, yoksa yasal hamlelerden rastgele seçer). **🔥 Zor Nim** 4-5-6, Usta AI (Nim toplamı ≠ 0 ise her zaman sıfırlayan hamleyi yapar). **👥 Düello** 3-4-5, aynı cihazda 2 kişi sırayla. **📅 Günün Nim’i** tarihe göre seçilen aynı 3 yığın (2–6 taş), Usta AI, deterministik.
+- **Nim toplamı (XOR):** Yığınlardaki taş sayılarının ikilik XOR’u 0 ise sıradaki oyuncu kaybeder (kusursuz oynayan rakibe karşı); değilse bir yığını `yığın ^ XOR` değerine indirerek 0’a ulaşılır.
+- **Yıldız ve rekor:** Tek kişilik modlarda kazanan **3★**, kaybeden 0★. Klasik + Zor = **6★** + günlük rekor. En iyi hamle = kazanırken yaptığın hamle sayısı (daha az hamle, eşitlikte daha hızlı süre rekoru kırar). Düello galibiyetleri ayrı sayılır.
+- **Kontroller:** Ekrandaki yığın ve taş sayısı düğmeleri; klavyede **1-2-3** yığın seçer, seçiliyken **1-9** o kadar taş alır, **Backspace** seçimi iptal eder, **Esc** menüye döner. Ses sağ üstteki 🔊 düğmesiyle açılır/kapanır.
+- **Kayıt:** `oyun-nim.state.v1` (`best`, `duelWins`, `dailyBests`, `dailyDone`, `muted`), `oyun-nim.settings.v1` (`{ muted }`). Test kancası: `window.__nim`.
 
 **Taş Kağıt Makas**
 
@@ -318,7 +328,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 15-bulmaca 2048 adam-asmaca anagram bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kelime-zinciri kup-dunyasi hanoi mangala matematik-yarisi mayin-tarlasi refleks resfebe satranc sayi-tahmin sinif-kosusu sudoku tas-kagit-makas tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli xox index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 15-bulmaca 2048 adam-asmaca anagram bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kelime-zinciri kup-dunyasi hanoi mangala matematik-yarisi mayin-tarlasi refleks resfebe satranc sayi-tahmin sinif-kosusu sudoku tas-kagit-makas tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli nim xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 

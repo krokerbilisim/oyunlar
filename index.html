@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -273,6 +273,7 @@
       .card.anagram { --accent: #a3e635; --accent2: #38bdf8; --accent-ink: #1a2e05; }
       .card.sayi { --accent: #22d3ee; --accent2: #fb923c; --accent-ink: #083344; }
       .card.tkm { --accent: #f472b6; --accent2: #fbbf24; --accent-ink: #500724; }
+      .card.nim { --accent: #34d399; --accent2: #fbbf24; --accent-ink: #052e16; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -549,7 +550,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Otuz oyun, <span>tek tık.</span></h1>
+        <h1>Otuz bir oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -565,13 +566,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card nim" data-cats="zeka arcade iki-kisilik">
+          <div class="media">
+            <a href="./nim/" aria-label="Nim oyununu aç">
+              <img class="main" src="./assets/games/nim-main.jpg" alt="Nim Ustası: Zor Nim’de 3. yığından 1 taş alınmış; Usta AI 1. yığından 4 taş alıp [0, 5, 5] bırakmış. 2. yığın altın çerçeveli, 1–5 + Vazgeç düğmeleri, SIRA SEN, TAŞ 10, 2 yığın, “Bilgisayar 1. yığından 4 taş aldı. Sıra sende!”" loading="lazy" />
+              <img class="peek" src="./assets/games/nim-peek.jpg" alt="Nim Ustası menüsü: 6 / 6 yıldız, 3 hamle, düello 3 — 2; Klasik Nim 3★ 3 hamle, Zor Nim 3★ 4 hamle, Düello 3 — 2 galibiyet; Günün Nim’i “Bugün en iyi: 3 hamle · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · ARCADE</span><span>2 KİŞİLİK</span><span>NIM TOPLAMI</span><span>GÜNLÜK</span></div>
+            <h2>Nim</h2>
+            <p class="desc">
+              Taşları say, son taşı sen al! 3 yığın, tek kural: sırayla <b>tek bir yığından istediğin kadar taş</b> al; <b>son taşı alan kazanır</b>. <b>🎯 Klasik Nim:</b> 3-4-5, orta rakip. <b>🔥 Zor Nim:</b> 4-5-6, Usta AI her fırsatta ikilik XOR’u (Nim toplamını) sıfırlar. <b>👥 Düello:</b> aynı cihazda 2 kişi. <b>📅 Günün Nim’i:</b> her gün aynı yığınlarla en az hamlede kazan. Kazanan <b>3★</b> (toplam <b>6★</b> + günlük rekor).
+              WebAudio sesleri, konfeti, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🪨 3 yığın · 1 kural · son taşı alan kazanır</li>
+              <li>🎯 Klasik 3-4-5 · 🔥 Zor 4-5-6 Usta AI</li>
+              <li>👥 Düello · 2 kişi · aynı cihaz</li>
+              <li>📅 Günün Nim’i · 6★ + günlük rekor · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./nim/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> 1-2-3 yığın seç · rakam taş sayısı · Backspace seçimi iptal · Esc menü<br /><b>Telefon:</b> yığına dokun, sonra taş sayısı düğmesine dokun</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card tkm" data-cats="zeka arcade iki-kisilik">
           <div class="media">
             <a href="./tas-kagit-makas/" aria-label="Taş Kağıt Makas oyununu aç">
               <img class="main" src="./assets/games/tkm-main.jpg" alt="Taş Kağıt Makas Arenası: Usta AI 4. turda Kağıt, Taş’ı yener; skor 3 — 1, RAUNT 4 / 5, noktalar ✓ ✓ × ✓, “KAZANDIN!”, “➡️ Sonraki Tur”" loading="lazy" />
               <img class="peek" src="./assets/games/tkm-peek.jpg" alt="Taş Kağıt Makas Arenası menüsü: 6 / 6 yıldız, 4 galibiyet, düello 3 — 2; Klasik ve Usta AI 3★ 4 galibiyet, Düello 3 — 2 galibiyet; Günün Hamlesi “Bugün en iyi: 4 galibiyet · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3 EL · 5 TUR</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · ARCADE</span><span>2 KİŞİLİK</span><span>AKILLI AI</span><span>GÜNLÜK</span></div>
@@ -1577,7 +1609,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
