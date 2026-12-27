@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="Doodle Zıplama Arenası — Zıpzıp ile zıpla, yüksel, bulutlara ulaş! Klasik Zıplama (hedef 300 m), Zor Zıplama (hedef 500 m, dar platformlar), aynı cihazda 2 kişilik Düello (sırayla 2 tur, aynı kule) ve her gün aynı kuleyle Günün Zıplaması. Hareketli, kırılgan ve yaylı platformlar; hedefe ulaşan 3★, toplam 6★ + günlük rekor, mobil + masaüstü, reklamsız, çevrimdışı."
+    />
+    <title>Doodle Zıplama Arenası — Zıpla, Yüksel, Bulutlara Ulaş! · Klasik, Zor, Düello, Günün Zıplaması</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Crect x='8' y='46' width='26' height='8' rx='4' fill='%2338bdf8'/%3E%3Crect x='38' y='30' width='20' height='8' rx='4' fill='%23bef264'/%3E%3Ccircle cx='32' cy='22' r='11' fill='%23facc15'/%3E%3Ccircle cx='28' cy='19' r='2.4' fill='%23081226'/%3E%3Ccircle cx='37' cy='19' r='2.4' fill='%23081226'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-C4Ovdzpr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bvng2Fh9.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🦘</span>
+            <div class="brand-text">
+              <span class="kicker">ARCADE · GÖKYÜZÜ · HEDEF 300–500 M · 3 MOD · GÜNLÜK</span>
+              <strong class="logo">DOODLE <em>ZIPLAMA</em></strong>
+            </div>
+          </div>
+          <h1>Zıpla, yüksel, <span>bulutlara ulaş!</span></h1>
+          <p class="lead">
+            Zıpzıp sürekli zıplar; <b>←/→</b> (veya A/D, telefonda ekranın yarısına basılı tut) ile yönlendir, platformlara konup yüksel. Kenarlardan çıkınca karşı taraftan girersin.
+            <b>🎯 Klasik Zıplama:</b> hedef <b>300 m</b>. <b>🔥 Zor Zıplama:</b> hedef <b>500 m</b>, dar platformlar, daha çok hareketli ve kırılgan platform. <b>👥 Düello:</b> aynı cihazda 2 kişi — sırayla 2 tur, <b>aynı kule</b>; yükseğe çıkan kazanır, eşitlikte berabere.
+            <b>📅 Günün Zıplaması:</b> her gün aynı kuleyle 300 m. Hedefe ulaşan <b>3★</b>; düşersen üçte ikilik yükseklik 2★, üçte birlik yükseklik 1★ (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>300–500</b> m hedef</span><span><b>🦘</b> zıpzıp</span><span><b>3</b> mod</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SKOR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Zıplama</h2><span class="mc-tag">HEDEF 300 M · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">Zıpzıp’ı yönlendir, platformlardan sekerek <b>300 m</b>’ye ulaş. Yaylı platformlar seni uçurur; kırılganlar tek seferliktir.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Zıplama yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Zıplama</h2><span class="mc-tag">HEDEF 500 M · DAR PLATFORM</span></div>
+              </div>
+              <p class="mc-desc"><b>500 m</b> hedef, <b>dar platformlar</b>, daha çok hareketli ve kırılgan zemin. Düşmeden bulutlara ulaş, 3★ kazan.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Zıplama yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 2 TUR · AYNI KULE</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda 2 kişi: <b>sırayla 2 tur</b>, ikisi de <b>aynı kuleyi</b> tırmanır. Daha yükseğe çıkan galibiyet alır; eşitlikte berabere.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Zıplaması · Hedef 300 m · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı kuleyle oyna. 300 m’ye ulaş; eşitlikte kısa süre günün rekorunu kırar.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN ZIPLAMASINI YAP</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Zıpla ve yönlendir</h3>
+              <p>Zıpzıp durmadan zıplar. <b>←/→</b> veya <b>A/D</b>; telefonda ekranın sol/sağ yarısına basılı tut. Kenardan çıkınca karşı taraftan girersin. Yukarı çıktıkça kamera seni izler; aşağı düşersen tur biter.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Platformlar</h3>
+              <p><b>Yeşil</b> normal, <b>mavi</b> hareketli, <b>turuncu</b> kırılgan (bir zıplamada kırılır), <b>pembe yaylı</b> seni çok yükseğe fırlatır. Yalnızca düşerken (aşağı inerken) platformun üstüne konabilirsin.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p>Hedefe ulaşan <b>3★</b>; düşünce hedefin üçte ikisine ulaşan 2★, üçte birine ulaşan 1★ (toplam <b>6★</b>). Düelloda 2 tur sonunda yükseğe çıkan kazanır, eşitlikte berabere. <b>Günün Zıplaması</b> her gün aynı kuleyle oynanır; daha yükseğe çıkan (eşitlikte kısa süre) rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK ZIPLAMA · HEDEF 300 M · 3★</span>
+              <strong id="play-title">Klasik Zıplama</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SKOR</span><strong id="hud-v1">0 m</strong><small id="hud-s1">Hedef 300 m</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">HEDEF</span><strong id="hud-v2">300 m</strong><small id="hud-s2">3★ için ulaş</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">📏 Yükseklik: 0 / 300 m</span>
+            <span class="left-chip" id="chip-2">🎯 Klasik · zıpla, yüksel!</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Doodle Zıplama oyun alanı"></canvas>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Zıpla, yüksel! ←/→ veya kaydır ile yönlendir.</p>
+          <p class="play-hint" id="play-hint">Klavye: ←/→ veya A/D · Telefon: ekranın sol/sağ yarısına basılı tut · Kenarlardan karşı tarafa geçilir · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK ZIPLAMA · HEDEF 300 M · 3★</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">YÜKSEKLİK</span><strong id="res-v1">0 m / 300 m</strong></div>
+            <div class="res-stat"><span id="res-k2">HEDEF</span><strong id="res-v2">300 m</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
