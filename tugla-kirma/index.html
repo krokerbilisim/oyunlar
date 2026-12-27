@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="Tuğla Kırma Arenası — raketle topu sektir, tüm tuğlaları kır! Klasik Tuğla (60 tuğla, 6 sıra), Zor Tuğla (70 tuğla, 7 sıra, dar raket, hızlı top), aynı cihazda 2 kişilik Düello (sırayla 2 tur, 3’er can) ve her gün aynı dizilimle Günün Tuğlası. 3 can, renkli neon tuğlalar, sert tuğlalar; hepsini kıran 3★, toplam 6★ + günlük rekor, mobil + masaüstü, reklamsız, çevrimdışı."
+    />
+    <title>Tuğla Kırma Arenası — Tuğlaları Kır, Rekoru Kır! · Klasik, Zor, Düello, Günün Tuğlası</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Crect x='10' y='12' width='20' height='10' rx='2' fill='%23f472b6'/%3E%3Crect x='34' y='12' width='20' height='10' rx='2' fill='%2338bdf8'/%3E%3Crect x='22' y='26' width='20' height='10' rx='2' fill='%23bef264'/%3E%3Ccircle cx='32' cy='48' r='6' fill='%23fbbf24'/%3E%3Crect x='18' y='55' width='28' height='5' rx='2.5' fill='%2338bdf8'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BwFzuQK4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-9ZHffNIL.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🧱</span>
+            <div class="brand-text">
+              <span class="kicker">ARCADE · TUĞLA SALONU · 3 CAN · 3 MOD · GÜNLÜK</span>
+              <strong class="logo">TUĞLA KIRMA <em>ARENASI</em></strong>
+            </div>
+          </div>
+          <h1>Tuğlaları kır, <span>rekoru kır!</span></h1>
+          <p class="lead">
+            Raketle topu sektir, renkli tuğlaları vur. <b>Sert tuğlalar</b> iki vuruşta kırılır; 3 canın var. Tüm tuğlaları kırmak <b>3★</b>, üçte ikisi 2★, üçte biri 1★ getirir.
+            <b>🎯 Klasik Tuğla:</b> 60 tuğla, 6 sıra. <b>🔥 Zor Tuğla:</b> 70 tuğla, 7 sıra — dar raket, hızlı top. <b>👥 Düello:</b> aynı cihazda 2 kişi — sırayla 2 tur, aynı dizilim, 3’er can; çok tuğla kıran kazanır.
+            <b>📅 Günün Tuğlası:</b> her gün aynı dizilimle 60 tuğla; en çok tuğla (eşitlikte kısa süre) günün rekoru. Toplam 6★ + günlük rekor.
+          </p>
+          <div class="stat-row">
+            <span><b>60–70</b> tuğla</span><span><b>❤️</b> 3 can</span><span><b>3</b> mod</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SKOR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Tuğla</h2><span class="mc-tag">60 TUĞLA · 6 SIRA · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc"><b>60 tuğla</b>, 6 sıra; ilk iki sıra sert (iki vuruş). 3 can, geniş raket. Hepsini kır, 3★ kazan.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Tuğla yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Tuğla</h2><span class="mc-tag">70 TUĞLA · DAR RAKET · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc"><b>70 tuğla</b>, 7 sıra; ilk üç sıra sert. <b>Dar raket</b> ve hızlı top. Hepsini kır, 3★ kazan.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Tuğla yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 2 TUR · SIRA TAKİPLİ</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda 2 kişi: <b>sırayla 2 tur</b>, aynı 60 tuğlalı dizilim, 3’er can. Çok tuğla kıran galibiyet alır, eşitlikte berabere.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Tuğlası · 60 tuğla · 3 can · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı 60 tuğlalı dizilimle oyna. En çok tuğlayı kır; eşitlikte kısa süre günün rekorunu kırar.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN TUĞLASINI KIR</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Raketle sektir</h3>
+              <p>Fareni/parmağını alanda gezdir ya da <b>←/→</b> (veya A/D) tuşlarını kullan. Topu başlatmak için alana tıkla ya da <b>Boşluk</b>’a bas. Raketin kenarına çarpan top açılı seker.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Tuğlaları kır</h3>
+              <p><b>Sert tuğlalar</b> (çift çizgili) iki vuruş ister. Top raketten sektikçe hızlanır. Topu kaçırırsan 1 can gider; 3 can biterse tur biter. Tüm tuğlaları kırarsan tur anında tamamlanır.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p>Tüm tuğlaları kıran <b>3★</b>, üçte ikisini kıran 2★, üçte birini kıran 1★ (toplam <b>6★</b>). Düelloda 2 tur sonunda çok tuğla kıran kazanır. <b>Günün Tuğlası</b> her gün aynı dizilimle oynanır; daha çok tuğla (eşitlikte kısa süre) rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK TUĞLA · 60 TUĞLA · 3 CAN</span>
+              <strong id="play-title">Klasik Tuğla</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SKOR</span><strong id="hud-v1">0</strong><small id="hud-s1">0 / 60 tuğla</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">CAN</span><strong id="hud-v2">3</strong><small id="hud-s2">kalan can</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🧱 Tuğla: 0 / 60</span>
+            <span class="left-chip" id="chip-2">🎯 Klasik · 3 can</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Tuğla Kırma oyun alanı"></canvas>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Topu başlatmak için tıkla veya Boşluk’a bas!</p>
+          <p class="play-hint" id="play-hint">Fare/dokunmatik: alanda parmağını gezdir, başlatmak için tıkla · Klavye: ←/→ veya A/D raket, Boşluk başlat · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK TUĞLA · 60 TUĞLA · 3 CAN</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">KIRILAN TUĞLA</span><strong id="res-v1">0 / 60</strong></div>
+            <div class="res-stat"><span id="res-k2">TOPLAM TUĞLA</span><strong id="res-v2">60</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

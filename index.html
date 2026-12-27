@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -278,6 +278,7 @@
       .card.hava { --accent: #38bdf8; --accent2: #fb923c; --accent-ink: #082f49; }
       .card.golf { --accent: #4ade80; --accent2: #fbbf24; --accent-ink: #052e16; }
       .card.basketbol { --accent: #fb923c; --accent2: #38bdf8; --accent-ink: #431407; }
+      .card.tugla { --accent: #f472b6; --accent2: #38bdf8; --accent-ink: #500724; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -554,7 +555,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Otuz beş oyun, <span>tek tık.</span></h1>
+        <h1>Otuz altı oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -570,13 +571,43 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card tugla" data-cats="zeka arcade iki-kisilik">
+          <div class="media">
+            <a href="./tugla-kirma/" aria-label="Tuğla Kırma oyununu aç">
+              <img class="main" src="./assets/games/tugla-main.jpg" alt="Tuğla Kırma Arenası: Klasik Tuğla’da skor 23 / 60, 3 can; alt sıralar kırılmış, sert tuğlalar perçinli, neon top iz bırakarak iniyor, pembe-mavi raket altta; “🧱 Tuğla: 23 / 60”, “Top oyunda! 🧱”" loading="lazy" />
+              <img class="peek" src="./assets/games/tugla-peek.jpg" alt="Tuğla Kırma Arenası menüsü: 6 / 6 yıldız, 70 / 70, düello 3 — 2; Klasik Tuğla 3★ 60 / 60, Zor Tuğla 3★ 70 / 70, Düello 3 — 2 galibiyet; Günün Tuğlası “Bugün en iyi: 60 / 60 tuğla · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ARCADE · ZEKA</span><span>2 KİŞİLİK</span><span>TUĞLA SALONU</span><span>GÜNLÜK</span></div>
+            <h2>Tuğla Kırma</h2>
+            <p class="desc">
+              Raketle topu sektir, tuğlaları kır! Renkli neon tuğlalar, <b>sert tuğlalar</b> (iki vuruş), 3 can. <b>🎯 Klasik Tuğla:</b> 60 tuğla, 6 sıra. <b>🔥 Zor Tuğla:</b> 70 tuğla, 7 sıra — dar raket, hızlı top. <b>👥 Düello:</b> aynı cihazda 2 kişi — sırayla 2 tur, aynı dizilim, 3’er can. <b>📅 Günün Tuğlası:</b> her gün aynı 60 tuğlalı dizilim. Tüm tuğlaları kıran <b>3★</b> (toplam <b>6★</b> + günlük rekor), reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🧱 60–70 tuğla · sert tuğlalar · 3 can</li>
+              <li>🎯 Klasik geniş raket · 🔥 Zor dar raket, hızlı top</li>
+              <li>👥 Düello · 2 kişi · 2 tur · sırayla</li>
+              <li>📅 Günün Tuğlası · 6★ + günlük rekor · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./tugla-kirma/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Kontroller:</b> fare/dokunmatik raket · tıkla/Boşluk başlat · ←/→ veya A/D · Esc menü<br /><b>Telefon:</b> alanda parmağını gezdir, başlatmak için dokun; düelloda sırayla iki oyuncu</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card basketbol" data-cats="zeka arcade iki-kisilik">
           <div class="media">
             <a href="./basketbol/" aria-label="Basketbol Serbest Atış oyununu aç">
               <img class="main" src="./assets/games/basketbol-main.jpg" alt="Basketbol Serbest Atış: Klasik Atış 6. atış / 10, skor 4, isabet 4 / 5; top serbest atış noktasında, noktalı nişan yayı turuncu çembere uzanıyor; file, cam pano, parke saha; “🎯 Sabit çember · 10 atış”, “İsabet! 🏀 4 / 5”" loading="lazy" />
               <img class="peek" src="./assets/games/basketbol-peek.jpg" alt="Basketbol Serbest Atış menüsü: 6 / 6 yıldız, 9 / 10, düello 3 — 2; Klasik Atış 3★ 8 / 10, Zor Atış 3★ 9 / 10, Düello 3 — 2 galibiyet; Günün Atışı “Bugün en iyi: 8 / 10 · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">10 ATIŞ · 8 İSABET</span>
           </div>
           <div class="body">
             <div class="meta"><span>ARCADE · ZEKA</span><span>2 KİŞİLİK</span><span>BASKETBOL SALONU</span><span>GÜNLÜK</span></div>
@@ -1736,7 +1767,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
