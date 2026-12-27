@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Sayı Tahmin — aralığı daralt, gizli sayıyı bul! 1–100 arası Klasik (7 hak) ve 1–500 arası Zor Mod (9 hak): her tahminden sonra “Daha büyük / Daha küçük” yönü ve 🔥 sıcaklık ipucu; 4 veya 6 tahminde 3★. Aynı cihazda 2 kişilik Düello ve her gün aynı gizli sayıyla Günün Sayısı. 6★ + günlük rekor, ekran tuş takımı + fiziksel klavye, reklamsız, çevrimdışı."
+    />
+    <title>Sayı Tahmin — Aralığı Daralt, Sayıyı Bul! · Klasik, Zor Mod, Düello, Günün Sayısı</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111f'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%2322d3ee'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-1YGSib9t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfwbUglD.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">#</span>
+            <div class="brand-text">
+              <span class="kicker">SAYI &amp; MANTIK OYUNU · 3 MOD · SICAKLIK İPUCU · GÜNLÜK</span>
+              <strong class="logo">SAYI TAHMİN <em>USTASI</em></strong>
+            </div>
+          </div>
+          <h1>Aralığı daralt, <span>sayıyı bul!</span></h1>
+          <p class="lead">
+            Gizli sayıyı tahmin et: her denemeden sonra <b>⬆️ Daha büyük!</b> ya da <b>⬇️ Daha küçük!</b> yönünü ve
+            <b>🔥 sıcaklık</b> ipucunu gör (çok yakın ≤5, sıcak ≤12, ılık ≤25, soğuk). <b>🎯 Klasik:</b> 1–100 arası, 7 hak — 4 tahminde 3★.
+            <b>🧠 Zor Mod:</b> 1–500 arası, 9 hak — 6 tahminde 3★. <b>👥 Düello:</b> aynı cihazda sırayla tahmin edin, sayıyı ilk bulan kazanır.
+            <b>📅 Günün Sayısı:</b> her gün aynı gizli sayıyla 7 hak.
+          </p>
+          <div class="stat-row">
+            <span><b>1–100</b> / <b>1–500</b></span><span><b>7</b> / <b>9</b> hak</span><span><b>🔥</b> sıcaklık</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ TAHMİN</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik</h2><span class="mc-tag">1–100 · 7 HAK · 3★ 4 TAHMİN</span></div>
+              </div>
+              <p class="mc-desc">1 ile 100 arasında gizli sayıyı <b>7 hakta</b> bul. <b>4 tahmin → 3★</b>, 5 → 2★, 6–7 → 1★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🧠</span>
+                <div><h2>Zor Mod</h2><span class="mc-tag">1–500 · 9 HAK · 3★ 6 TAHMİN</span></div>
+              </div>
+              <p class="mc-desc">1 ile 500 arasında gizli sayıyı <b>9 hakta</b> bul. <b>6 tahmin → 3★</b>, 7 → 2★, 8–9 → 1★.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Mod yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🧠 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 1–100 · SIRAYLA</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda <b>sırayla</b> tahmin edin; gizli sayıyı <b>ilk bulan</b> kazanır. Galibiyetler kaydedilir.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Sayısı · 1–100 · 7 hak · 3★ 4 tahmin</b>
+              <p>Her gün tarihe göre seçilen aynı gizli sayı. 7 hakkın var; en az tahminle bul, günün rekorunu kır.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN SAYISINI BUL</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Tahmin et, yönü gör</h3>
+              <p>1–100 (Zor’da 1–500) arası bir sayı yaz, <b>✓ Tahmin</b>’e bas. <b>⬆️ Daha büyük!</b> ya da <b>⬇️ Daha küçük!</b> ipucuyla aralığı daralt; elenen sayılar hak harcamaz.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Sıcaklık ipucu</h3>
+              <p>Her tahminden sonra yakınlığı gör: <b>🔥 Çok yakın</b> (≤5), <b>🌡️ Sıcak</b> (≤12), <b>☀️ Ilık</b> (≤25), <b>❄️ Soğuk</b>. Aralık her tahminde daralır, aday sayısı azalır.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p><b>Klasik:</b> 4/5/6–7 tahmin → 3★/2★/1★. <b>Zor:</b> 6/7/8–9. <b>Düello:</b> sayıyı ilk bulan kazanır. <b>Günün Sayısı</b> her gün aynıdır (toplam 6★ + günlük rekor).</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK · 1–100 · 7 HAK</span>
+              <strong id="play-title">Klasik</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">HAK</span><strong id="hud-v1">7</strong><small id="hud-s1">Kalan 7 hak</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">ARALIK</span><strong id="hud-v2">1–100</strong><small id="hud-s2">100 aday</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🎯 0 tahmin</span>
+            <span class="left-chip" id="chip-2">🔥 Sıcaklık: —</span>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite">
+            <span class="fb-icon" id="fb-icon" aria-hidden="true">💡</span>
+            <div class="fb-text"><b id="fb-main">İlk tahminini yap!</b><small id="fb-sub">İpucu: ortadan başla — 50 iyi bir başlangıç.</small></div>
+          </div>
+
+          <div id="guess-box" class="guess-box" role="group" aria-label="Tahmin kutusu">
+            <span id="guess-display" class="guess-display"><span class="guess-ph">Sayı yaz…</span></span>
+          </div>
+
+          <div id="history" class="history" aria-label="Tahmin geçmişi">
+            <div class="history-empty" id="history-empty">Henüz tahmin yok — ilk tahminin burada görünecek.</div>
+          </div>
+
+          <div id="numpad" class="numpad" role="group" aria-label="Sayı tuş takımı">
+            <button class="num-key" type="button" data-key="1">1</button>
+            <button class="num-key" type="button" data-key="2">2</button>
+            <button class="num-key" type="button" data-key="3">3</button>
+            <button class="num-key" type="button" data-key="4">4</button>
+            <button class="num-key" type="button" data-key="5">5</button>
+            <button class="num-key" type="button" data-key="6">6</button>
+            <button class="num-key" type="button" data-key="7">7</button>
+            <button class="num-key" type="button" data-key="8">8</button>
+            <button class="num-key" type="button" data-key="9">9</button>
+            <button class="num-key num-del" type="button" id="btn-del">⌫ Sil</button>
+            <button class="num-key" type="button" data-key="0">0</button>
+            <button class="num-key num-ok" type="button" id="btn-submit">✓ Tahmin</button>
+          </div>
+          <p class="play-hint" id="play-hint">Rakam tuşlarına dokun (veya klavyeden yaz), sonra “✓ Tahmin”e bas. Enter tahmin eder · Backspace siler · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK · 1–100 · 7 HAK</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">BULDUN!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">GİZLİ SAYI</span><strong id="res-v1">—</strong></div>
+            <div class="res-stat"><span id="res-k2">TAHMİN</span><strong id="res-v2">—</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

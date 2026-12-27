@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -271,6 +271,7 @@
       .card.asmaca { --accent: #c084fc; --accent2: #fb7185; --accent-ink: #1e1035; }
       .card.zincir { --accent: #2dd4bf; --accent2: #fbbf24; --accent-ink: #042f2e; }
       .card.anagram { --accent: #a3e635; --accent2: #38bdf8; --accent-ink: #1a2e05; }
+      .card.sayi { --accent: #22d3ee; --accent2: #fb923c; --accent-ink: #083344; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -547,7 +548,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi sekiz oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi dokuz oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -563,13 +564,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card sayi" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./sayi-tahmin/" aria-label="Sayı Tahmin oyununu aç">
+              <img class="main" src="./assets/games/sayi-main.jpg" alt="Sayı Tahmin Ustası: Klasik modda 50, 75 ve 65 tahminleri (#1 ☀️ Ilık, #2 🌡️ Sıcak, #3 🔥 Çok yakın), “⬆️ Daha büyük!” geri bildirimi, kutuya yazılmış 70; HAK 4, ARALIK 66–74 (9 aday)" loading="lazy" />
+              <img class="peek" src="./assets/games/sayi-peek.jpg" alt="Sayı Tahmin Ustası menüsü: 6 / 6 yıldız, 4 tahmin, düello 3 — 2; Klasik 3★ 4 tahmin, Zor Mod 3★ 6 tahmin, Düello 3 — 2 galibiyet; Günün Sayısı “Bugün en iyi: 5 tahmin · ★★☆ ✅”, 27 Aralık 2026" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · ARCADE</span><span>1–500 · 3 MOD</span><span>🔥 SICAKLIK İPUCU</span><span>GÜNLÜK</span></div>
+            <h2>Sayı Tahmin</h2>
+            <p class="desc">
+              Aralığı daralt, gizli sayıyı bul! Her tahminden sonra <b>⬆️ Daha büyük!</b> ya da <b>⬇️ Daha küçük!</b> yönünü ve <b>🔥 sıcaklık</b> ipucunu gör (çok yakın ≤5, sıcak ≤12, ılık ≤25, soğuk). <b>🎯 Klasik:</b> 1–100 arası, 7 hak — 4 tahminde 3★. <b>🧠 Zor Mod:</b> 1–500 arası, 9 hak — 6 tahminde 3★. <b>👥 Düello:</b> aynı cihazda sırayla tahmin edin, sayıyı ilk bulan kazanır. <b>📅 Günün Sayısı:</b> her gün aynı gizli sayıyla 7 hak. Toplam <b>6★</b> + günlük rekor, en iyi tahmin ve süre kaydı.
+              WebAudio sesleri, ekran tuş takımı + fiziksel klavye, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🎯 Klasik 1–100 / 7 hak · 🧠 Zor 1–500 / 9 hak</li>
+              <li>🔥 Sıcaklık ipucu · ⬆️⬇️ yön · daralan aralık</li>
+              <li>👥 Düello · 2 kişi · sırayla · ilk bulan kazanır</li>
+              <li>📅 Günün Sayısı · 6★ + günlük rekor · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./sayi-tahmin/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> rakamlar · Enter tahmin · Backspace sil · Esc menü · ses sağ üstte<br /><b>Telefon:</b> ekrandaki tuş takımına dokun; “✓ Tahmin” ile gönder</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card anagram" data-cats="zeka kelime">
           <div class="media">
             <a href="./anagram/" aria-label="Anagram oyununu aç">
               <img class="main" src="./assets/games/anagram-main.jpg" alt="Anagram Ustası: Zor Anagram’da 8/8. tur, KARANFİL kelimesinin KAR harfleri yeşil kutularda; 7 ✓ ve 8. nokta, PUAN 70, En iyi 80 puan; kalan karolar A F L İ N, 3 ipucu hakkı" loading="lazy" />
               <img class="peek" src="./assets/games/anagram-peek.jpg" alt="Anagram Ustası menüsü: 9 / 9 yıldız, 100 puan, 128 çözülen kelime; Kolay, Orta ve Zor kartları 3★ (En iyi 100 / 100 / 80 puan); Günün Anagramı “Bugün en iyi: 60 puan · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">851 KELİME</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · KELİME</span><span>851 KELİME · 3 ZORLUK</span><span>3 İPUCU</span><span>GÜNLÜK</span></div>
@@ -1513,7 +1545,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
