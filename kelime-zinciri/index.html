@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081a1c" />
+    <meta
+      name="description"
+      content="Kelime Zinciri — son harften yeni kelime türet, zinciri uzat! Zincirdeki son kelimenin son harfiyle başlayan yeni bir Türkçe kelime yaz (KİTAP → PATATES → SARDALYA…). Hızlı Zincir 30 saniye (70/40/10 puan → 3★/2★/1★), Uzun Zincir 60 saniye (150/80/30 puan), 2 kişilik Düello (sırayla, her tur 15 saniye) ve her gün aynı başlangıç kelimesiyle Günün Zinciri. 29 harflik Türk alfabesi klavyesi, öneri hakkı, puan ve rekor kaydı. Dokunmatik ve fiziksel klavye uyumlu, reklamsız, çevrimdışı."
+    />
+    <title>Kelime Zinciri — Son Harften Yeni Kelime Türet! · Hızlı, Uzun, Düello, Günün Zinciri</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081a1c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%232dd4bf'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-B_pdW_oB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CYuBS91b.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🔗</span>
+            <div class="brand-text">
+              <span class="kicker">KELİME &amp; HIZ OYUNU · 3 MOD · 2 KİŞİLİK · GÜNLÜK</span>
+              <strong class="logo">KELİME <em>ZİNCİRİ</em></strong>
+            </div>
+          </div>
+          <h1>Son harften <span>yeni kelime türet!</span></h1>
+          <p class="lead">
+            Zincirdeki son kelimenin <b>son harfiyle başlayan</b> yeni bir Türkçe kelime yaz: <b>KİTAP → PATATES → SARDALYA…</b>
+            Her kelime <b>(harf sayısı − 2) × 10 puan</b> kazandırır; kelimeler sözlükten olmalı ve aynı kelime ikinci kez kullanılamaz.
+            <b>⚡ Hızlı Zincir 30 sn</b>, <b>🏆 Uzun Zincir 60 sn</b>, <b>👥 Düello</b> (sırayla, her tur 15 sn) ve her gün aynı başlangıç kelimesiyle <b>📅 Günün Zinciri</b>.
+          </p>
+          <div class="stat-row">
+            <span><b>3</b> mod</span><span><b>30</b>/<b>60</b> sn</span><span><b>29</b> harf</span><span><b>👥</b> düello · 15 sn</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ PUAN</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="hizli">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">⚡</span>
+                <div><h2>Hızlı Zincir</h2><span class="mc-tag">30 SANİYE · 3★ 70+ PUAN</span></div>
+              </div>
+              <p class="mc-desc">30 saniyede en uzun zinciri kur. <b>70+ puan → 3★</b>, 40+ → 2★, 10+ → 1★.</p>
+              <div class="mc-stars" id="stars-hizli" aria-label="Hızlı Zincir yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-hizli">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="hizli">⚡ OYNA</button>
+            </article>
+            <article class="mode-card" data-mode="uzun">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🏆</span>
+                <div><h2>Uzun Zincir</h2><span class="mc-tag">60 SANİYE · 3★ 150+ PUAN</span></div>
+              </div>
+              <p class="mc-desc">Tam 60 saniye: sabırlı ve uzun kelimelerle <b>150+ puana</b> ulaş, üç yıldızı kap!</p>
+              <div class="mc-stars" id="stars-uzun" aria-label="Uzun Zincir yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-uzun">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="uzun">🏆 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · HER TUR 15 SANİYE</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda iki kişi <b>sırayla</b> kelime yazar; her tur <b>15 saniye</b>. Süresi dolan ya da <b>pas geçen</b> kaybeder!</p>
+              <div class="mc-best" id="best-duel">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 DÜELLO BAŞLAT</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Zinciri · 60 saniye · Uzun Zincir kuralları</b>
+              <p>Her gün tarihe göre seçilen başlangıç kelimesiyle 60 saniyede en yüksek puanı topla; günün rekoru kaydedilir.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-word" id="daily-word">Bugünün başlangıç kelimesi: —</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN ZİNCİRİNİ BAŞLAT</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Son harften devam et</h3>
+              <p>Son kelimenin <b>son harfiyle başlayan</b> yeni bir kelime yaz: KİTAP → <b>PATATES</b> → <b>SARDALYA</b> → <b>AYNA</b>… Ekrandaki <b>29 harflik Türk alfabesi</b> klavyesine dokun ya da klavyeden yaz; <b>✓ Gönder</b> / Enter ile onayla.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Puan ve yıldızlar</h3>
+              <p>Her kelime <b>(harf − 2) × 10 puan</b>: 4 harfli 20, 5 harfli 30, 6 harfli 40… <b>Hızlı (30 sn):</b> 70/40/10 puan → 3★/2★/1★. <b>Uzun (60 sn):</b> 150/80/30 puan → 3★/2★/1★ (toplam 6★ + günlük). Aynı kelime iki kez kullanılamaz; <b>💡 Öner</b> (3 hak) bir kelimeyi kutucuğa yazar.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Düello &amp; Günün Zinciri</h3>
+              <p><b>Düello:</b> sırayla kelime yazın; her tur <b>15 saniye</b>, süresi dolan ya da <b>pas geçen</b> kaybeder (pas düğmesi). <b>Günün Zinciri:</b> her gün herkese aynı başlangıç kelimesi; 60 saniyede günün en yüksek puanı ve yıldızı kaydedilir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">HIZLI ZİNCİR · 30 SN</span>
+              <strong id="play-title">Hızlı Zincir</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SÜRE</span><strong id="hud-v1">0:30</strong><small id="hud-s1">30 sn</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">PUAN</span><strong id="hud-v2">0</strong><small id="hud-s2">En iyi —</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🔗 Zincir: 1 kelime</span>
+            <span class="left-chip" id="chip-2">💡 Öneri: 3</span>
+          </div>
+
+          <div id="chain" class="chain" aria-label="Kelime zinciri"></div>
+
+          <div class="prompt-row">
+            <span id="next-letter" class="next-letter" aria-label="Sıradaki harf">P</span>
+            <span id="prompt-text" class="prompt-text"><b>P</b> ile başlayan kelime yaz</span>
+            <span id="points-hint" class="points-hint">5 harf = 30 puan</span>
+          </div>
+
+          <div id="word-box" class="word-box" role="textbox" aria-readonly="true" aria-label="Yazılan kelime"><span class="word-ph">Kelime yaz…</span></div>
+
+          <div class="kb" id="kb" role="group" aria-label="Harf klavyesi"></div>
+
+          <div class="controls" id="controls">
+            <button id="btn-back" class="ctrl" type="button">⌫ Sil</button>
+            <button id="btn-send" class="ctrl ctrl-gold" type="button">✓ Gönder</button>
+            <button id="btn-hint" class="ctrl" type="button">💡 Öner <small id="hint-left">3</small></button>
+            <button id="btn-pass" class="ctrl ctrl-pass" type="button" hidden>🏳️ Pas</button>
+          </div>
+          <p class="play-hint" id="play-hint">Son harfle başlayan bir kelime yaz; “✓ Gönder”e bas ya da Enter’a dokun. Süre dolunca zincir biter!</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">HIZLI ZİNCİR · 30 SN</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">SÜRE DOLDU!</h2>
+          <p class="modal-desc" id="res-desc">Zincir tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">PUAN</span><strong id="res-v1">0</strong></div>
+            <div class="res-stat"><span id="res-k2">KELİME</span><strong id="res-v2">0</strong></div>
+            <div class="res-stat"><span id="res-k3">EN UZUN</span><strong id="res-v3">—</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 TEKRAR DENE</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
