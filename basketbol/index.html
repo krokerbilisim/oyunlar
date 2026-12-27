@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="Basketbol Serbest Atış — 10 atışta çemberi bul! Klasik Atış (sabit çember), Zor Atış (hareketli çember), aynı cihazda 2 kişilik Düello (5’er atış, sırayla) ve her gün değişen rüzgârla Günün Atışı. Topu çembere doğru sürükle-bırak, swish yap; 8 isabet 3★, toplam 6★ + günlük rekor, mobil + masaüstü, reklamsız, çevrimdışı."
+    />
+    <title>Basketbol Serbest Atış — 10 Atışta Çemberi Bul! · Klasik, Zor Atış, Düello, Günün Atışı</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23fb923c'/%3E%3Cpath d='M13 32h38M32 13v38M19 19c8 8 8 18 0 26M45 19c-8 8-8 18 0 26' stroke='%23431407' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BEJaOwuh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6_LCchb.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🏀</span>
+            <div class="brand-text">
+              <span class="kicker">SPOR · BASKETBOL SALONU · 10 ATIŞ · 3 MOD · GÜNLÜK</span>
+              <strong class="logo">BASKETBOL <em>SERBEST ATIŞ</em></strong>
+            </div>
+          </div>
+          <h1>Topu çembere gönder, <span>swish yap!</span></h1>
+          <p class="lead">
+            Topu çembere doğru <b>sürükle ve bırak</b>; hızını ve açısını kendin ayarla. Her seride <b>10 atış</b> var; <b>8 isabet</b> üç yıldız getirir.
+            <b>🎯 Klasik Atış:</b> sabit çember, 10 atış. <b>🔥 Zor Atış:</b> sağa-sola hareket eden çember. <b>👥 Düello:</b> aynı cihazda 2 kişi — 5’er atış, sırayla; çok isabet eden kazanır.
+            <b>📅 Günün Atışı:</b> her gün değişen rüzgârla aynı 10 atış; en iyi isabet günün rekoru. 8+ isabet <b>3★</b>, 5+ <b>2★</b>, 2+ <b>1★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>10</b> atış</span><span><b>🏀</b> swish</span><span><b>3</b> mod</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SKOR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Atış</h2><span class="mc-tag">10 ATIŞ · SABİT ÇEMBER · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">10 serbest atış, <b>sabit çember</b>. Topu sürükle-bırak, yayı gör ve swish yap. <b>8 isabet</b> ve üstü 3★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Atış yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Atış</h2><span class="mc-tag">10 ATIŞ · HAREKETLİ ÇEMBER · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">Çember sağa-sola <b>hareket eder</b>, dar ağız. Zamanlamayı yakala; 10 atışta 8 isabetle 3★ kazan.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Atış yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 5’ER ATIŞ · SIRA TAKİPLİ</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda 2 kişi: <b>sırayla 5’er atış</b> (toplam 10). Oyuncu 1 başlar; çok isabet eden galibiyet alır, eşitlikte berabere.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Atışı · 10 atış · Rüzgâr · 3★</b>
+              <p>Her gün tarihe göre değişen rüzgârla aynı 10 atış. Rüzgârı oku, 8 isabetle günün rekorunu kır.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN ATIŞINI YAP</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Sürükle ve bırak</h3>
+              <p>Salonda topu göndermek istediğin yöne doğru fareni/parmağını sürükle ve bırak. Çekiş mesafesi gücü belirler; noktalı yay, topun yolunu önizler.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>10 atış, 8 isabet</h3>
+              <p>Her seride <b>10 atış</b> yapılır. Top çemberin içinden aşağı doğru geçerse isabet sayılır; çembere/panoya çarpıp sekebilir. 8+ isabet 3★, 5+ 2★, 2+ 1★.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p>Klasik ve Zor Atış’taki en iyi skorların yıldızları toplanır (toplam <b>6★</b>). Düelloda 5’er atışla çok isabet eden kazanır. <b>Günün Atışı</b> her gün aynı rüzgârlarla oynanır; daha çok isabet (eşitlikte daha kısa süre) rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK ATIŞ · 10 ATIŞ · SABİT ÇEMBER</span>
+              <strong id="play-title">Klasik Atış</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SKOR</span><strong id="hud-v1">0</strong><small id="hud-s1">İsabet: 0 / 0</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">ATIŞ</span><strong id="hud-v2">1 / 10</strong><small id="hud-s2">Kalan 10</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🏀 İsabet: 0 / 0</span>
+            <span class="left-chip" id="chip-2">🎯 Sabit çember · 10 atış</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Basketbol Serbest Atış oyun alanı"></canvas>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">1. atış — topu çembere doğru sürükle ve bırak!</p>
+          <p class="play-hint" id="play-hint">Fare/dokunmatik: topu çembere doğru sürükle, bırakınca atış yapılır · Noktalı yay yolunu gösterir · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK ATIŞ · 10 ATIŞ · SABİT ÇEMBER</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">10 atış tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">İSABET</span><strong id="res-v1">0 / 10</strong></div>
+            <div class="res-stat"><span id="res-k2">TOPLAM ATIŞ</span><strong id="res-v2">10</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
