@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="Yılan Arenası — elmaları topla, yılanı büyüt! Klasik Yılan (15 elma, 3 can), Zor Yılan (18 elma, engelli tahta), aynı cihazda 2 kişilik Düello (iki yılan, aynı elmalar, son kalan kazanır) ve her gün aynı dizilimle Günün Yılanı. Yön tuşları/WASD veya kaydırma; 15 elmayı yiyen 3★, toplam 6★ + günlük rekor, mobil + masaüstü, reklamsız, çevrimdışı."
+    />
+    <title>Yılan Arenası — Elmaları Topla, Yılanı Büyüt! · Klasik, Zor, Düello, Günün Yılanı</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Cpath d='M14 40c0-10 12-10 12-18s14-8 16 2-8 16-4 22' stroke='%234ade80' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='20' r='7' fill='%23f87171'/%3E%3Cpath d='M45 13c3-4 7-4 9-2-2 3-5 4-9 2z' fill='%23bef264'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CRST64Yl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-gId5KDLX.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🐍</span>
+            <div class="brand-text">
+              <span class="kicker">ARCADE · YILAN TAHTASI · 3 CAN · 3 MOD · GÜNLÜK</span>
+              <strong class="logo">YILAN <em>ARENASI</em></strong>
+            </div>
+          </div>
+          <h1>Elmaları topla, <span>yılanı büyüt!</span></h1>
+          <p class="lead">
+            24×18 tahtada yılanı yönlendir, <b>elmaları</b> ye, her elmada biraz daha uzayıp hızlan. Duvara, kendine ya da <b>engellere</b> çarparsan 1 can gider; 3 canın var.
+            <b>🎯 Klasik Yılan:</b> 15 elma, 3 can. <b>🔥 Zor Yılan:</b> 18 elma, 12 engel, daha hızlı. <b>👥 Düello:</b> aynı tahtada 2 kişi — iki yılan, ortak elmalar; çarpışan kaybeder, son kalan kazanır (aynı anda çarpışmada berabere).
+            <b>📅 Günün Yılanı:</b> her gün aynı engeller ve elma dizisiyle 15 elma. Hepsini yiyen <b>3★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>15–18</b> elma</span><span><b>❤️</b> 3 can</span><span><b>🐍</b> 24×18</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SKOR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Yılan</h2><span class="mc-tag">15 ELMA · 3 CAN · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">15 elmayı ye, hedefi tamamla. 3 can, açık tahta; her 4 elmada hızlanır. Hepsini yiyen 3★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Yılan yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Yılan</h2><span class="mc-tag">18 ELMA · ENGELLİ · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc"><b>18 elma</b>, tahtada 12 engel, daha hızlı yılan. 3 can; hepsini yiyen 3★ kazanır.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Yılan yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · AYNI TAHTA · SON KALAN</span></div>
+              </div>
+              <p class="mc-desc">Aynı tahtada iki yılan: <b>O1 W/A/S/D</b>, <b>O2 ←↑↓→</b> (dokunmatikte sol/sağ yarıya kaydır). Ortak elmaları topla; duvara, kendine ya da rakibe çarpan kaybeder.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Yılanı · 15 elma · 3 can · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı 6 engel ve elma dizisiyle oyna. 15 elmayı ye; eşitlikte kısa süre günün rekorunu kırar.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN YILANINI OYNA</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Yön ver, elma topla</h3>
+              <p>Tek kişilikte <b>W/A/S/D</b> veya <b>yön tuşları</b>; telefonda tahtada parmağını kaydır. Yılan durmadan ilerler; her <b>elma</b> +1 elma, +1 uzunluk ve biraz hız demek.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Engeller ve çarpışma</h3>
+              <p>Duvara, kendi gövdesine veya <b>engellere</b> çarparsan 1 can gider, yılan ortada 3 birimlik hâliyle yeniden başlar (elmaların kalır). 3 can biterse tur biter; hedefe ulaşırsan anında 3★.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p>Hedefi tamamlayan <b>3★</b>; hedefin üçte ikisini yiyen 2★, üçte birini yiyen 1★ (toplam <b>6★</b>). Düelloda son kalan kazanır, aynı anda çarpışan ikisi de kaybeder (berabere). <b>Günün Yılanı</b> her gün aynı dizilimle oynanır; daha çok elma (eşitlikte kısa süre) rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK YILAN · 15 ELMA · 3 CAN</span>
+              <strong id="play-title">Klasik Yılan</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">ELMA</span><strong id="hud-v1">0</strong><small id="hud-s1">0 / 15 elma</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">CAN</span><strong id="hud-v2">3</strong><small id="hud-s2">kalan can</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🍎 Elma: 0 / 15</span>
+            <span class="left-chip" id="chip-2">🎯 Klasik · 3 can</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Yılan oyun alanı"></canvas>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Elma toplamak için yön tuşlarına bas veya kaydır!</p>
+          <p class="play-hint" id="play-hint">Klavye: W/A/S/D veya yön tuşları · Telefon: tahtada parmağını kaydır · Düelloda O1 W/A/S/D (sol yarı), O2 ←↑↓→ (sağ yarı) · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK YILAN · 15 ELMA · 3 CAN</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">YENEN ELMA</span><strong id="res-v1">0 / 15</strong></div>
+            <div class="res-stat"><span id="res-k2">HEDEF</span><strong id="res-v2">15</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
