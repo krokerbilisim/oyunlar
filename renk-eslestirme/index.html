@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#110d24" />
+    <meta
+      name="description"
+      content="Renk Eşleştirme Arenası — Kırmızı, Yeşil ve Mavi kaydırıcıları karıştırıp hedef rengi eşleştir! Klasik Renk (8 renk, canlı yakınlık), Uzman Renk (8 zor renk, yakınlık gizli) ve her gün aynı renklerle Günün Rengi. 8 renkte toplam 800 puan; ortalama %95 üstü 3★, %85 üstü 2★, %70 üstü 1★ (toplam 6★ + günlük rekor); klavye + dokunmatik, reklamsız, çevrimdışı."
+    />
+    <title>Renk Eşleştirme Arenası — Renkleri Karıştır, Hedefe Eşleştir! · Klasik, Uzman, Günün Rengi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110d24'/%3E%3Ccircle cx='24' cy='26' r='13' fill='%23ef4444'/%3E%3Ccircle cx='40' cy='26' r='13' fill='%2322c55e' opacity='0.85'/%3E%3Ccircle cx='32' cy='40' r='13' fill='%233b82f6' opacity='0.85'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-_MCbJ2-R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D3E-bPjA.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Turu baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🎨</span>
+            <div class="brand-text">
+              <span class="kicker">BULMACA · RENK · 8 RENK · 800 PUAN · GÜNLÜK</span>
+              <strong class="logo">RENK <em>USTASI</em></strong>
+            </div>
+          </div>
+          <h1>Renkleri karıştır, <span>hedefe eşleştir!</span></h1>
+          <p class="lead">
+            Her turda bir <b>hedef renk</b> görürsün. <b>Kırmızı</b>, <b>Yeşil</b> ve <b>Mavi</b> kaydırıcılarını (ya da − / + düğmelerini) karıştırarak kendi rengini oluştur ve <b>🎯 EŞLEŞTİR</b>’e bas: renkler ne kadar yakınsa puanın o kadar yüksek (birebir eşleşme <b>%100</b>). Her renk 0–100 puan, 8 renkte toplam <b>800 puan</b>.
+            <b>🎯 Klasik Renk:</b> 8 renk, canlı yakınlık ölçer. <b>🔥 Uzman Renk:</b> 8 zor (soluk/koyu) renk, yakınlık gizli — gözüne güven. <b>🎨 Günün Rengi:</b> her gün aynı 8 renk.
+            Ortalama <b>%95</b> üstü <b>3★</b>, <b>%85</b> üstü <b>2★</b>, <b>%70</b> üstü <b>1★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>8</b> renk</span><span><b>800</b> puan</span><span><b>🎨</b> 16,7M renk</span><span><b>6★</b> + günlük</span><span><b>🔴🟢🔵</b> K/Y/M</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ TUR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>GÜNÜN RENGİ</span><strong id="menu-daily">—</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Renk</h2><span class="mc-tag">8 RENK · CANLI YAKINLIK</span></div>
+              </div>
+              <p class="mc-desc">8 canlı renk: Turkuaz, Mercan, Lavanta, Hardal, Nane, Gül Kurusu, Gökyüzü ve Zeytin. Karıştırırken yakınlık ölçer yüzdeyi gösterir; kaydırarak %100’e yaklaş, 3★ için ortalama %95’i geç.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Renk yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="uzman">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Uzman Renk</h2><span class="mc-tag">8 ZOR RENK · YAKINLIK GİZLİ</span></div>
+              </div>
+              <p class="mc-desc">8 zor renk: Füme, Mürdüm, Tarçın, Deniz Çamı, Kum Beji, Kahve, Pus ve Yosun. Yakınlık ölçer yok; yalnızca gözüne ve sezgine güvenerek karıştır. %95 ortalama üstü 3★.</p>
+              <div class="mc-stars" id="stars-uzman" aria-label="Uzman Renk yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-uzman">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="uzman">🔥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">🎨</span>
+            <div class="daily-info">
+              <b>Günün Rengi · 8 renk · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı 8 renkle oyna. Canlı yakınlık ölçer açık; 8 rengin ortalaması %95 üstü 3★, %85 üstü 2★, %70 üstü 1★. Daha yüksek toplam puan günün rekorunu kırar.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN RENGİNİ AÇ</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Karıştır</h3>
+              <p>Hedef rengi gör, sonra <b>Kırmızı</b>, <b>Yeşil</b> ve <b>Mavi</b> kaydırıcılarını (0–255) ya da <b>− / +</b> düğmelerini kullanarak kendi rengini oluştur. Başlangıçta karışımın nötr gridir (128, 128, 128); <b>↺ SIFIRLA</b> ile başa dönebilirsin. Renkler ışık gibi toplanır: üçünü tam açmak beyazı verir.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Eşleştir</h3>
+              <p>Hazır olunca <b>🎯 EŞLEŞTİR</b>’e bas. Eşleşme yüzdesi renk uzayındaki (RGB) mesafeye göre hesaplanır: birebir aynı renk <b>%100</b>, çok yakın tonlar %90+, uzak renkler düşük puan verir. <b>Klasik</b> ve <b>Günün Rengi</b>’nde yakınlık ölçer karıştırırken canlıdır; <b>Uzman</b>’da gizlidir.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Puan, yıldız, günlük</h3>
+              <p>Her renk 0–100 puan; 8 renkte toplam <b>800</b>. Ortalama <b>%95</b> üstü <b>3★</b>, <b>%85</b> üstü <b>2★</b>, <b>%70</b> üstü <b>1★</b>. Klasik ve Uzman yıldızları toplamı <b>6★</b>; <b>Günün Rengi</b> her gün aynı 8 renkle oynanır, daha yüksek puan rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK RENK · 1 / 8 · TURKUAZ</span>
+              <strong id="play-title">Klasik Renk</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">RENK</span><strong id="hud-v1">1 / 8</strong><small id="hud-s1">Klasik</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">PUAN</span><strong id="hud-v2">0</strong><small id="hud-s2">ort. %0</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🎨 Hedef: Turkuaz</span>
+            <span class="left-chip" id="chip-2">🎯 Yakınlık: %0</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Renk Eşleştirme oyun alanı"></canvas>
+          </div>
+
+          <div id="mix-panel" class="mix-panel" role="group" aria-label="Renk karıştırma">
+            <div class="mix-row mix-r">
+              <span class="mix-label"><i aria-hidden="true"></i>K <small>Kırmızı</small></span>
+              <button id="btn-r-dec" class="step-btn" type="button" data-ch="r" data-d="-1" aria-label="Kırmızıyı azalt">−</button>
+              <input id="sl-r" class="mix-slider" type="range" min="0" max="255" step="1" value="128" aria-label="Kırmızı (0–255)" />
+              <button id="btn-r-inc" class="step-btn" type="button" data-ch="r" data-d="1" aria-label="Kırmızıyı artır">+</button>
+              <output id="val-r" class="mix-val" for="sl-r">128</output>
+            </div>
+            <div class="mix-row mix-g">
+              <span class="mix-label"><i aria-hidden="true"></i>Y <small>Yeşil</small></span>
+              <button id="btn-g-dec" class="step-btn" type="button" data-ch="g" data-d="-1" aria-label="Yeşili azalt">−</button>
+              <input id="sl-g" class="mix-slider" type="range" min="0" max="255" step="1" value="128" aria-label="Yeşil (0–255)" />
+              <button id="btn-g-inc" class="step-btn" type="button" data-ch="g" data-d="1" aria-label="Yeşili artır">+</button>
+              <output id="val-g" class="mix-val" for="sl-g">128</output>
+            </div>
+            <div class="mix-row mix-b">
+              <span class="mix-label"><i aria-hidden="true"></i>M <small>Mavi</small></span>
+              <button id="btn-b-dec" class="step-btn" type="button" data-ch="b" data-d="-1" aria-label="Maviyi azalt">−</button>
+              <input id="sl-b" class="mix-slider" type="range" min="0" max="255" step="1" value="128" aria-label="Mavi (0–255)" />
+              <button id="btn-b-inc" class="step-btn" type="button" data-ch="b" data-d="1" aria-label="Maviyi artır">+</button>
+              <output id="val-b" class="mix-val" for="sl-b">128</output>
+            </div>
+          </div>
+
+          <div class="act-row">
+            <button id="btn-reset-mix" class="act-btn act-ghost" type="button">↺ SIFIRLA</button>
+            <button id="btn-submit" class="act-btn act-main" type="button">🎯 EŞLEŞTİR</button>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Kaydırıcılarla hedef rengi karıştır, sonra EŞLEŞTİR’e bas.</p>
+          <p class="play-hint" id="play-hint">Klavye: kaydırıcılarda ←/→, EŞLEŞTİR için Enter · Telefon: kaydırıcılar veya − / + düğmeleri · Esc menü · 8 renkte toplam 800 puan, ortalama %95 üstü 3★.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK RENK · 8 RENK</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">PUAN</span><strong id="res-v1">0 / 800</strong></div>
+            <div class="res-stat"><span id="res-k2">ORTALAMA</span><strong id="res-v2">%0</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
