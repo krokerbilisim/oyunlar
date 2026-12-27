@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -270,6 +270,7 @@
       .card.matematik { --accent: #38bdf8; --accent2: #fbbf24; --accent-ink: #082f49; }
       .card.asmaca { --accent: #c084fc; --accent2: #fb7185; --accent-ink: #1e1035; }
       .card.zincir { --accent: #2dd4bf; --accent2: #fbbf24; --accent-ink: #042f2e; }
+      .card.anagram { --accent: #a3e635; --accent2: #38bdf8; --accent-ink: #1a2e05; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -546,7 +547,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Yirmi yedi oyun, <span>tek tık.</span></h1>
+        <h1>Yirmi sekiz oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -562,13 +563,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card anagram" data-cats="zeka kelime">
+          <div class="media">
+            <a href="./anagram/" aria-label="Anagram oyununu aç">
+              <img class="main" src="./assets/games/anagram-main.jpg" alt="Anagram Ustası: Zor Anagram’da 8/8. tur, KARANFİL kelimesinin KAR harfleri yeşil kutularda; 7 ✓ ve 8. nokta, PUAN 70, En iyi 80 puan; kalan karolar A F L İ N, 3 ipucu hakkı" loading="lazy" />
+              <img class="peek" src="./assets/games/anagram-peek.jpg" alt="Anagram Ustası menüsü: 9 / 9 yıldız, 100 puan, 128 çözülen kelime; Kolay, Orta ve Zor kartları 3★ (En iyi 100 / 100 / 80 puan); Günün Anagramı “Bugün en iyi: 60 puan · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · KELİME</span><span>851 KELİME · 3 ZORLUK</span><span>3 İPUCU</span><span>GÜNLÜK</span></div>
+            <h2>Anagram</h2>
+            <p class="desc">
+              Harfleri karıştır, kelimeyi bul! Karışık verilen harflere <b>sırayla dokun</b> ve gizli Türkçe kelimeyi oluştur: <b>🍀 Kolay</b> (4–5 harf, 10 kelime), <b>🔥 Orta</b> (5–6 harf, 10 kelime), <b>🧠 Zor</b> (7–8 harf, 8 kelime) ve her gün 6 kelimelik <b>📅 Günün Anagramı</b>. Doğru kelime <b>+10 puan</b> (ipucuyla +5), yanlış deneme <b>−5 puan</b>; her turda <b>3 ipucu</b> (💡 ilk harf, 🔀 karıştır, ⏭️ atla). 851 kelimelik havuz, 29 harflik Türk alfabesi, <b>9★</b> + günlük rekor, en iyi süre.
+              WebAudio sesleri, bildirimler, otomatik kayıt, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🔤 851 kelime · 4–8 harf · 3 zorluk</li>
+              <li>💡 3 ipucu · 🔀 Karıştır · ⏭️ Atla</li>
+              <li>📅 Günün Anagramı · 9★ + günlük rekor</li>
+              <li>📱 dokunmatik · fiziksel klavye · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./anagram/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> harf tuşları eşleşen ilk boş karoyu yerleştirir · Enter kontrol · Backspace sil · Esc menü · ses sağ üstte<br /><b>Telefon:</b> karolara sırayla dokun; “✓ Kontrol Et” ile kelimeyi onayla</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card zincir" data-cats="zeka kelime">
           <div class="media">
             <a href="./kelime-zinciri/" aria-label="Kelime Zinciri oyununu aç">
               <img class="main" src="./assets/games/zincir-main.jpg" alt="Kelime Zinciri: Uzun Zincir’de DÜĞME → ELEKTRİK → KURABİYE → EDEBİYAT zinciri; T ile başlayan TEREYAĞI kutusu, yeşil “8 harf = 60 puan” ipucu; SÜRE 0:47, PUAN 180, “+60 puan · 8 harf”" loading="lazy" />
               <img class="peek" src="./assets/games/zincir-peek.jpg" alt="Kelime Zinciri menüsü: 6 / 6 yıldız, en iyi puan 170, düello 3 — 2; Hızlı Zincir 3★ 80 puan, Uzun Zincir 3★ 170 puan, Düello kartı; Günün Zinciri “Bugün en iyi: 140 puan · ★★☆ ✅”, başlangıç kelimesi KİRAZ" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">913 KELİME</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · KELİME</span><span>913 KELİME · 29 HARF</span><span>2 KİŞİLİK</span><span>GÜNLÜK</span></div>
@@ -1481,7 +1513,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
