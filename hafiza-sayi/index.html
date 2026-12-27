@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091124" />
+    <meta
+      name="description"
+      content="Hafıza Sayı Dizisi Arenası — ekranda tek tek beliren rakamları aklında tut ve sırayla yaz! Klasik Dizi (3 → 12 hane, 3 can), Ters Dizi (rakamları tersten yaz) ve her gün aynı dizilerle Günün Dizisi. 10 seviye; 3★ için 10 seviye (Ters Dizi’de 8), 2★ için 7 (5), 1★ için 4 (3); toplam 6★ + günlük rekor, klavye + dokunmatik, reklamsız, çevrimdışı."
+    />
+    <title>Hafıza Sayı Dizisi Arenası — Rakamları Aklında Tut, Sırayla Yaz! · Klasik, Ters, Günün Dizisi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23091124'/%3E%3Ccircle cx='22' cy='24' r='9' fill='%23facc15'/%3E%3Ccircle cx='42' cy='24' r='9' fill='%2322d3ee'/%3E%3Ccircle cx='22' cy='44' r='9' fill='%2322d3ee'/%3E%3Ccircle cx='42' cy='44' r='9' fill='%23f472b6'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-zgYHNckV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9e9o--q.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Turu baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">🧠</span>
+            <div class="brand-text">
+              <span class="kicker">HAFIZA · SAYI DİZİSİ · 10 SEVİYE · 3 CAN · GÜNLÜK</span>
+              <strong class="logo">SAYI <em>HAFIZASI</em></strong>
+            </div>
+          </div>
+          <h1>Rakamları aklında tut, <span>sırayla yaz!</span></h1>
+          <p class="lead">
+            Ekranda <b>tek tek beliren rakamları</b> (1–9) aklında tut, sonra <b>sırayla yaz</b>: ekrandaki rakam tuşlarına (veya klavyedeki 1–9 tuşlarına) bas. Her doğru seviyede dizi <b>1 hane uzar</b>: 1. seviye 3 hane, 10. seviye 12 hane. Yanlış rakamda <b>1 can</b> gider (3 can); aynı seviye yeni dizisle tekrar gelir.
+            <b>🎯 Klasik Dizi:</b> gördüğün sırayla yaz. <b>🔄 Ters Dizi:</b> rakamlar yine sırayla görünür ama sen <b>tersten</b> yazarsın (daha hızlı gösterim!). <b>📅 Günün Dizisi:</b> her gün aynı 10 dizi.
+            <b>Yıldız:</b> Klasik’te 10 seviye (12 hane) <b>3★</b>, 7 seviye <b>2★</b>, 4 seviye <b>1★</b>; Ters Dizi’de 8 seviye <b>3★</b>, 5 seviye <b>2★</b>, 3 seviye <b>1★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>3–12</b> hane</span><span><b>10</b> seviye</span><span><b>❤️</b> 3 can</span><span><b>🔄</b> ters mod</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SEVİYE</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>GÜNÜN DİZİSİ</span><strong id="menu-daily">—</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Dizi</h2><span class="mc-tag">10 SEVİYE · 3 HANE → 12 HANE · 3 CAN</span></div>
+              </div>
+              <p class="mc-desc">Rakamlar 0,8 saniyeyle tek tek görünür; bitince gördüğün sırayla yaz. Her seviyede dizi bir hane uzar; 3 yanlışta tur biter. 10 seviyeyi (12 hane) bitiren 3★, 7 seviye 2★, 4 seviye 1★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Dizi yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="uzman">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔄</span>
+                <div><h2>Ters Dizi</h2><span class="mc-tag">TERSTEN YAZ · 10 SEVİYE · 3 CAN</span></div>
+              </div>
+              <p class="mc-desc">Rakamlar daha hızlı (0,65 sn) görünür ama sen <b>tersten</b> yazarsın: son rakamdan ilk rakama doğru. Hafızanı ikiye katla; 8 seviye (10 hane ters) 3★, 5 seviye 2★, 3 seviye 1★.</p>
+              <div class="mc-stars" id="stars-uzman" aria-label="Ters Dizi yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-uzman">Henüz oynanmadı</div>
+              <button class="mode-play" type="button" data-mode="uzman">🔄 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Dizisi · 10 seviye · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı 10 diziyle oyna (3 → 12 hane). Klasik kurallar: gördüğün sırayla yaz, 3 can. 10 seviye 3★, 7 seviye 2★, 4 seviye 1★; en yüksek seviye günün rekorunu kırar.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN DİZİSİNİ AÇ</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>İzle</h3>
+              <p>Dizi başlarken ekranda <b>tek tek rakamlar</b> belirir (1–9; art arda aynı rakam gelmez). Klasik ve Günün Dizisi’nde her rakam <b>0,8 sn</b>, Ters Dizi’de <b>0,65 sn</b> görünür; karedeki halka süreyi gösterir. Rakamlar bitince ekran “Sıra sende!” der.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>Yaz</h3>
+              <p>Ekrandaki <b>1–9 rakam tuşlarına</b> (veya klavyedeki 1–9 tuşlarına) sırayla bas. <b>Klasik</b> ve <b>Günün Dizisi</b>’nde gördüğün sırayla, <b>Ters Dizi</b>’de ise <b>sondan başa</b> doğru yaz. Yanlış rakamda 1 can gider; doğru dizide seviye atlar, dizi 1 hane uzar (3 → 12 hane).</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, seviye, günlük</h3>
+              <p><b>Klasik / Günün Dizisi:</b> 10 seviye <b>3★</b>, 7 seviye <b>2★</b>, 4 seviye <b>1★</b>. <b>Ters Dizi:</b> 8 seviye <b>3★</b>, 5 seviye <b>2★</b>, 3 seviye <b>1★</b>. İki modun yıldızları toplam <b>6★</b>; <b>Günün Dizisi</b> her gün aynı 10 diziyle oynanır, daha yüksek seviye rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK DİZİ · SEVİYE 1 · 3 HANE</span>
+              <strong id="play-title">Klasik Dizi</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SEVİYE</span><strong id="hud-v1">1 / 10</strong><small id="hud-s1">3 hane</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">CAN</span><strong id="hud-v2">3</strong><small id="hud-s2">en iyi 0 seviye</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">🎯 Seviye 1 · 3 hane</span>
+            <span class="left-chip" id="chip-2">👀 İzle…</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Hafıza Sayı Dizisi oyun alanı"></canvas>
+          </div>
+
+          <div id="numpad" class="numpad" role="group" aria-label="Rakam tuşları">
+            <button class="num-btn" type="button" data-digit="1" aria-label="1">1</button>
+            <button class="num-btn" type="button" data-digit="2" aria-label="2">2</button>
+            <button class="num-btn" type="button" data-digit="3" aria-label="3">3</button>
+            <button class="num-btn" type="button" data-digit="4" aria-label="4">4</button>
+            <button class="num-btn" type="button" data-digit="5" aria-label="5">5</button>
+            <button class="num-btn" type="button" data-digit="6" aria-label="6">6</button>
+            <button class="num-btn" type="button" data-digit="7" aria-label="7">7</button>
+            <button class="num-btn" type="button" data-digit="8" aria-label="8">8</button>
+            <button class="num-btn" type="button" data-digit="9" aria-label="9">9</button>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">İzle: rakamlar tek tek belirecek, sonra sırayla yazacaksın.</p>
+          <p class="play-hint" id="play-hint">Klavye: 1–9 tuşları · Esc menü · Enter sonuçta yeni tur · Telefon: ekrandaki rakam tuşları · Ters Dizi’de sondan başa yaz.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK DİZİ · 10 SEVİYE</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">OYUN BİTTİ!</h2>
+          <p class="modal-desc" id="res-desc">Tur tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">SEVİYE</span><strong id="res-v1">0 / 10</strong></div>
+            <div class="res-stat"><span id="res-k2">EN UZUN DİZİ</span><strong id="res-v2">0 hane</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>

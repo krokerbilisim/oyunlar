@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Renk Eşleştirme, Araç Park Etme, Doodle Zıplama, Yılan, Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Hafıza Sayı Dizisi, Renk Eşleştirme, Araç Park Etme, Doodle Zıplama, Yılan, Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX, Dama, Sudoku, Hafıza Kartları, Bil ve Fethet, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -282,6 +282,7 @@
       .card.yilan { --accent: #4ade80; --accent2: #f472b6; --accent-ink: #052e16; }
       .card.park { --accent: #facc15; --accent2: #34d399; --accent-ink: #422006; }
       .card.renk { --accent: #f472b6; --accent2: #a78bfa; --accent-ink: #500724; }
+      .card.hafiza { --accent: #22d3ee; --accent2: #facc15; --accent-ink: #083344; }
       .card.doodle { --accent: #facc15; --accent2: #38bdf8; --accent-ink: #422006; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
@@ -559,7 +560,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Kırk oyun, <span>tek tık.</span></h1>
+        <h1>Kırk bir oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -575,13 +576,43 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card hafiza" data-cats="zeka arcade">
+          <div class="media">
+            <a href="./hafiza-sayi/" aria-label="Hafıza Sayı Dizisi oyununu aç">
+              <img class="main" src="./assets/games/hafiza-main.jpg" alt="Hafıza Sayı Dizisi Arenası: Klasik Dizi 5. seviye · 7 hane; ekranda 1 5 1 2 girilmiş, sıradaki hane bekliyor; SEVİYE 5 / 10, CAN 3, 3×3 rakam tuş takımı ve “Yaz: 4 / 7” geri bildirimi" loading="lazy" />
+              <img class="peek" src="./assets/games/hafiza-peek.jpg" alt="Hafıza Sayı Dizisi Arenası menüsü: 4 / 6 yıldız, 8 / 10 en iyi seviye, 7 / 10 günün dizisi; Klasik Dizi “En iyi: 8 / 10 seviye · ★★”, Ters Dizi “En iyi: 5 / 10 seviye · ★★”, Günün Dizisi “Bugün en iyi: 7 / 10 seviye · ★★ ✅”" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ZEKA · HAFIZA</span><span>3–12 HANE</span><span>10 SEVİYE</span><span>GÜNLÜK</span></div>
+            <h2>Hafıza Sayı Dizisi</h2>
+            <p class="desc">
+              Rakamları aklında tut, sırayla yaz! <b>🎯 Klasik Dizi:</b> 0,8 sn’de bir görünen 1–9 rakamlarını aynı sırayla yaz; her doğru seviyede dizi 1 hane uzar (3 → 12 hane). <b>🔄 Ters Dizi:</b> daha hızlı (0,65 sn) gösterim, rakamları tersten yaz. <b>📅 Günün Dizisi:</b> her gün 10 dizilik sabit set, günlük rekor. 3 can, yanlışta dizi baştan; 10 seviyeyi bitiren 3★.
+            </p>
+            <ul class="chips">
+              <li>🧠 10 seviye · 3–12 hane · 3★</li>
+              <li>🎯 Klasik Dizi · sırayla yaz</li>
+              <li>🔄 Ters Dizi · tersten yaz</li>
+              <li>📅 Günün Dizisi · günlük rekor · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./hafiza-sayi/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> 1–9 tuşları · Esc menü · Enter sonuçta yeni tur<br /><b>Telefon:</b> ekrandaki rakam tuşları · Ters Dizi’de sondan başa yaz</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card renk" data-cats="zeka arcade">
           <div class="media">
             <a href="./renk-eslestirme/" aria-label="Renk Eşleştirme oyununu aç">
               <img class="main" src="./assets/games/renk-main.jpg" alt="Renk Eşleştirme Arenası: Klasik Renk 3 / 8 · Lavanta (158,132,228); ilk iki renk birebir %100 (200 puan), karışım (150,128,222) ile canlı yakınlık %98; kaydırıcılar 150 / 128 / 222, “🎨 Hedef: Lavanta”, “🎯 Yakınlık: %98”" loading="lazy" />
               <img class="peek" src="./assets/games/renk-peek.jpg" alt="Renk Eşleştirme Arenası menüsü: 4 / 6 yıldız, 752 / 800, 800 / 800; Klasik Renk “En iyi: 752 / 800 · %94 · ★★”, Uzman Renk “En iyi: 712 / 800 · %89 · ★★”; Günün Rengi “Bugün en iyi: 800 / 800 puan · %100 · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">8 RENK · 800 PUAN</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · RENK</span><span>8 RENK</span><span>800 PUAN</span><span>GÜNLÜK</span></div>
@@ -1891,7 +1922,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Renk Eşleştirme, Araç Park Etme, Doodle Zıplama, Yılan, Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Hafıza Sayı Dizisi, Renk Eşleştirme, Araç Park Etme, Doodle Zıplama, Yılan, Tuğla Kırma, Basketbol Serbest Atış, Mini Golf, Hava Hokeyi, Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX, Dama, Sudoku, Hafıza Kartları 2.0, Bil ve Fethet, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>
