@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04140f" />
+    <meta
+      name="description"
+      content="Mini Golf Arenası — 9 delikte topu kupaya sok! Klasik Golf (par 27, orta engeller), Zor Golf (par 30, dolambaçlı engeller), aynı cihazda 2 kişilik Düello (sırayla vuruş, iki top) ve her gün aynı engellerle Günün Kursu. Sürükle-bırak vuruş, par ve yıldız; kazanan 3★, 6★ + günlük rekor, mobil + masaüstü, reklamsız, çevrimdışı."
+    />
+    <title>Mini Golf Arenası — 9 Delikte Kupaya Sok! · Klasik, Zor Golf, Düello, Günün Kursu</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304140f'/%3E%3Ccircle cx='20' cy='38' r='8' fill='%23f8fafc'/%3E%3Cpath d='M40 12v34' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M40 12l14 7-14 7z' fill='%234ade80'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BENbNavt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wN-_A2cd.css">
+  </head>
+  <body>
+    <div id="app" data-screen="menu" data-ready="0">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="top-actions">
+        <button id="btn-restart" class="rbtn" type="button" aria-label="Baştan başlat" title="Baştan başlat" hidden>🔄</button>
+        <button id="btn-menu-top" class="rbtn" type="button" aria-label="Menüye dön" title="Menü (Esc)" hidden>🏠</button>
+        <button id="btn-sound" class="rbtn" type="button" aria-label="Sesi kapat" title="Ses">🔊</button>
+      </div>
+
+      <!-- ============================== MENÜ ============================== -->
+      <section id="screen-menu" class="screen menu" aria-label="Ana menü">
+        <div class="menu-panel">
+          <div class="brand-row">
+            <span class="logo-mark" aria-hidden="true">⛳</span>
+            <div class="brand-text">
+              <span class="kicker">SPOR · ÇAYIR SAHASI · 9 DELİK · 3 MOD · GÜNLÜK</span>
+              <strong class="logo">MİNİ GOLF <em>ARENASI</em></strong>
+            </div>
+          </div>
+          <h1>Dokuz delik, <span>tek hedef: kupaya sok!</span></h1>
+          <p class="lead">
+            Topu çim sahada <b>sürükle-bırak</b> vuruşla yuvarla, engelleri aş ve kupaya sok. Her delikte <b>par</b> hedefi var; 9 deliği en az vuruşla bitir.
+            <b>🎯 Klasik Golf:</b> par 27, orta engeller. <b>🔥 Zor Golf:</b> par 30, dolambaçlı engeller. <b>👥 Düello:</b> aynı cihazda 2 kişi — sırayla kendi topunu oyna, az vuruşla kazan.
+            <b>📅 Günün Kursu:</b> her gün aynı engellerle en iyi skor. Par altı <b>3★</b> (toplam 6★ + günlük rekor).
+          </p>
+          <div class="stat-row">
+            <span><b>9</b> delik</span><span><b>⛳</b> par 27</span><span><b>🎯</b> 3 mod</span><span><b>👥</b> düello</span><span><b>6★</b> + günlük</span>
+          </div>
+
+          <div class="progress-row" aria-label="İlerleme">
+            <div class="pstat"><span>TOPLAM YILDIZ</span><strong id="menu-stars">0 / 6</strong></div>
+            <div class="pstat"><span>EN İYİ SKOR</span><strong id="menu-best">—</strong></div>
+            <div class="pstat"><span>DÜELLO</span><strong id="menu-duel">0 — 0</strong></div>
+          </div>
+
+          <div id="mode-grid" class="mode-grid">
+            <article class="mode-card" data-mode="klasik">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🎯</span>
+                <div><h2>Klasik Golf</h2><span class="mc-tag">9 DELİK · PAR 27 · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">9 delikte toplam <b>par 27</b>. Orta engeller, tek bumper. Par + 2’ye kadar bitirirsen 3★.</p>
+              <div class="mc-stars" id="stars-klasik" aria-label="Klasik Golf yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-klasik">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="klasik">🎯 OYNA</button>
+            </article>
+            <article class="mode-card mode-zor" data-mode="zor">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">🔥</span>
+                <div><h2>Zor Golf</h2><span class="mc-tag">9 DELİK · PAR 30 · KAZAN 3★</span></div>
+              </div>
+              <p class="mc-desc">Daha uzun ve <b>dolambaçlı engeller</b>: çift bumper, dar koridor, kum havuzu. Par 30; par + 2’ye 3★.</p>
+              <div class="mc-stars" id="stars-zor" aria-label="Zor Golf yıldızları"><i>★</i><i>★</i><i>★</i></div>
+              <div class="mc-best" id="best-zor">En iyi: —</div>
+              <button class="mode-play" type="button" data-mode="zor">🔥 OYNA</button>
+            </article>
+            <article class="mode-card mode-duel" data-mode="duel">
+              <div class="mc-head">
+                <span class="mc-icon" aria-hidden="true">👥</span>
+                <div><h2>Düello</h2><span class="mc-tag">2 KİŞİ · 9 DELİK · SIRA TAKİPLİ</span></div>
+              </div>
+              <p class="mc-desc">Aynı cihazda 2 kişi: <b>sırayla</b> kendi topuna vur. Her delikte iki top da kupaya girene kadar dönüşümlü oynanır; az vuruşla kazanan 1 galibiyet alır.</p>
+              <div class="mc-stars" id="stars-duel" aria-hidden="true"></div>
+              <div class="mc-best" id="best-duel">Oyuncu 1: 0 — Oyuncu 2: 0 galibiyet</div>
+              <button class="mode-play" type="button" data-mode="duel">👥 OYNA</button>
+            </article>
+          </div>
+
+          <div class="daily-card" data-mode="daily">
+            <span class="daily-icon" aria-hidden="true">📅</span>
+            <div class="daily-info">
+              <b>Günün Kursu · 9 delik · Par 27 · 3★</b>
+              <p>Her gün tarihe göre seçilen aynı engellerle oyna. 9 deliği en az vuruşla bitir; günün rekorunu kır.</p>
+              <div class="daily-meta">
+                <span class="mc-stars" id="stars-daily" aria-label="Bugünün yıldızları"><i>★</i><i>★</i><i>★</i></span>
+                <span class="mc-best" id="daily-best">Bugün henüz oynanmadı</span>
+                <span class="daily-date" id="daily-date">27 Aralık 2026</span>
+              </div>
+            </div>
+            <button id="btn-daily" class="mode-play daily-play" type="button">📅 GÜNÜN KURSUNU OYNA</button>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-no">1</span>
+              <h3>Nişan al, bırak</h3>
+              <p>Sahada parmağını/farenizi topun gitmesini istediğin yönün <b>tersine</b> çek ve bırak; güç çubuğu vuruşu belirler. Top sürtünmeyle durur, duvar ve engellerden seker.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">2</span>
+              <h3>9 delik, par hedefi</h3>
+              <p>Her deliğin bir <b>par</b> değeri var. Topu kupaya sokunca sonraki deliğe geçilir. Bir delikte en fazla <b>8 vuruş</b> yapılır. 9 delik bitince skorun toplanır.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-no">3</span>
+              <h3>Yıldız, düello, günlük</h3>
+              <p>Toplam vuruş par + 2’ye kadarsa <b>3★</b>, par + 6’ya kadarsa 2★, üstü 1★ (toplam <b>6★</b>). Düelloda az vuruş yapan galibiyet alır. <b>Günün Kursu</b> her gün aynı engellerle oynanır; daha az vuruş rekoru kırar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== OYUN ============================== -->
+      <section id="screen-game" class="screen game" aria-label="Oyun" hidden>
+        <div class="play-wrap">
+          <div class="play-top">
+            <div class="play-title">
+              <span class="kicker" id="play-kicker">KLASİK GOLF · 9 DELİK · PAR 27 · 3★</span>
+              <strong id="play-title">Klasik Golf</strong>
+            </div>
+            <div class="hud-row">
+              <div class="hud-box"><span class="hud-k" id="hud-k1">SKOR</span><strong id="hud-v1">0</strong><small id="hud-s1">Par 0 · +0</small></div>
+              <div class="hud-box"><span class="hud-k" id="hud-k2">DELİK</span><strong id="hud-v2">1 / 9</strong><small id="hud-s2">Par 3</small></div>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span class="goal-chip" id="chip-1">⛳ Vuruş: 0</span>
+            <span class="left-chip" id="chip-2">🎯 Sürükle-bırak · hedefe çek</span>
+          </div>
+
+          <div id="court-wrap" class="court-wrap">
+            <canvas id="court" width="800" height="500" aria-label="Mini Golf oyun alanı"></canvas>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">1. delik · Par 3 — topa vurmak için sürükle ve bırak!</p>
+          <p class="play-hint" id="play-hint">Fare/dokunmatik: topu göndermek istediğin yönün tersine sürükle, bırakınca vurur · Top durunca yeniden nişan al · Esc menü.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SONUÇ ============================== -->
+      <div id="result-modal" class="overlay" hidden>
+        <div class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          <p class="modal-kicker" id="res-kicker">KLASİK GOLF · 9 DELİK · PAR 27 · 3★</p>
+          <div id="res-stars" class="win-stars" aria-label="Kazanılan yıldızlar"><i>★</i><i>★</i><i>★</i></div>
+          <h2 id="res-title">TUR TAMAMLANDI!</h2>
+          <p class="modal-desc" id="res-desc">9 delik tamamlandı.</p>
+          <div class="res-stats">
+            <div class="res-stat"><span id="res-k1">TOPLAM VURUŞ</span><strong id="res-v1">0</strong></div>
+            <div class="res-stat"><span id="res-k2">PAR</span><strong id="res-v2">27</strong></div>
+            <div class="res-stat"><span id="res-k3">SÜRE</span><strong id="res-v3">0,00 sn</strong></div>
+          </div>
+          <div class="res-meta"><span class="best-badge" id="res-best" hidden>YENİ REKOR!</span></div>
+          <div class="modal-actions">
+            <button id="btn-next" class="btn-gold" type="button">🔄 YENİ TUR</button>
+            <button id="btn-result-menu" class="btn-ghost" type="button">🏠 MENÜYE DÖN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <div id="fatal" class="fatal" hidden>
+        <h1>Bir sorun oluştu</h1>
+        <p>Lütfen sayfayı yenile.</p>
+      </div>
+    </div>
+  </body>
+</html>
