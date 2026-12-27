@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a1e" />
-    <meta name="description" content="Tarayıcıda oynanan oyunlar: Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
+    <meta name="description" content="Tarayıcıda oynanan oyunlar: Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım, Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi ve Kelime Avı. Kurulum yok, ücretsiz; bilgisayarda ve telefonda oynanır." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f2e'/%3E%3Ccircle cx='23' cy='32' r='11' fill='%2324d6c4'/%3E%3Ccircle cx='43' cy='32' r='11' fill='%23ff8a3c'/%3E%3C/svg%3E" />
       <link rel="canonical" href="https://yonsulugu.men/oyunlar/" />
     <title>Oyunlar — Bilişim Dersliği Oyun Alanı</title>
@@ -274,6 +274,7 @@
       .card.sayi { --accent: #22d3ee; --accent2: #fb923c; --accent-ink: #083344; }
       .card.tkm { --accent: #f472b6; --accent2: #fbbf24; --accent-ink: #500724; }
       .card.nim { --accent: #34d399; --accent2: #fbbf24; --accent-ink: #052e16; }
+      .card.pong { --accent: #fb7185; --accent2: #22d3ee; --accent-ink: #4c0519; }
       .card.berry { --accent: #f472b6; --accent2: var(--amber); --accent-ink: #3b0a2a; }
       .card.sun { --accent: #ffd166; --accent2: #ff7a59; --accent-ink: #3b2a00; }
       .card.crown { --accent: #ff8f6b; --accent2: #ffd166; --accent-ink: #3a1208; }
@@ -550,7 +551,7 @@
     <div class="wrap">
       <header class="hero">
         <p class="eyebrow"><i aria-hidden="true"></i> TARAYICIDA OYNANAN OYUNLAR</p>
-        <h1>Otuz bir oyun, <span>tek tık.</span></h1>
+        <h1>Otuz iki oyun, <span>tek tık.</span></h1>
         <p class="lead">
           Kurulum yok, indirme yok. Bilgisayarda klavyeyle, telefonda dokunarak oyna.
           Rekorların ve açtığın bölümler yalnızca kendi tarayıcında saklanır.
@@ -566,13 +567,44 @@
       <nav id="cats" class="cats" aria-label="Oyun kategorileri"></nav>
 
       <main class="games">
+        <article class="card pong" data-cats="zeka arcade iki-kisilik">
+          <div class="media">
+            <a href="./pong/" aria-label="Pong oyununu aç">
+              <img class="main" src="./assets/games/pong-main.jpg" alt="Pong Arenası: Zor Pong’da neon kortta skor 2 — 1; pembe sol raket, turkuaz Usta AI raketi, top iziyle orta alanda; Ralli 1, “Sen vurdun!”, HEDEF 5" loading="lazy" />
+              <img class="peek" src="./assets/games/pong-peek.jpg" alt="Pong Arenası menüsü: 6 / 6 yıldız, 45,00 sn, düello 3 — 2; Klasik Pong 3★ 45,00 sn, Zor Pong 3★ 52,00 sn, Düello 3 — 2 galibiyet; Günün Pong’u “Bugün en iyi: 40,00 sn · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
+            </a>
+            <span class="badge">YENİ</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>ARCADE · ZEKA</span><span>2 KİŞİLİK</span><span>NEON KORT</span><span>GÜNLÜK</span></div>
+            <h2>Pong</h2>
+            <p class="desc">
+              Topu kaçırma, ilk 5 sayıyı al! Neon kortta raketini sürükle, topa <b>raketin ucuyla</b> vur; her vuruşta top hızlanır. <b>🎯 Klasik Pong:</b> orta hızda AI. <b>🔥 Zor Pong:</b> topun duvardan sekmesini bile hesaplayan Usta AI. <b>👥 Düello:</b> aynı cihazda 2 kişi — W/S ↔ ↑/↓ ya da sol/sağ yarıyı sürükle. <b>📅 Günün Pong’u:</b> her gün aynı AI hatalarıyla en hızlı galibiyet. Kazanan <b>3★</b> (toplam <b>6★</b> + günlük rekor).
+              WebAudio sesleri, neon çizim, reklamsız, çevrimdışı.
+            </p>
+            <ul class="chips">
+              <li>🏓 İlk 5 sayı · hızlanan top · ralli</li>
+              <li>🎯 Klasik orta AI · 🔥 Zor Usta AI (tahmin)</li>
+              <li>👥 Düello · 2 kişi · W/S ↔ ↑/↓ · iki parmak</li>
+              <li>📅 Günün Pong’u · 6★ + günlük rekor · reklamsız</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="./pong/">
+                OYNA
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span class="keys"><b>Klavye:</b> tek kişilikte W/S veya ↑/↓ · düelloda O1 W/S, O2 ↑/↓ · Esc menü<br /><b>Telefon:</b> kortta parmağını sürükle; düelloda sol yarı O1, sağ yarı O2</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card nim" data-cats="zeka arcade iki-kisilik">
           <div class="media">
             <a href="./nim/" aria-label="Nim oyununu aç">
               <img class="main" src="./assets/games/nim-main.jpg" alt="Nim Ustası: Zor Nim’de 3. yığından 1 taş alınmış; Usta AI 1. yığından 4 taş alıp [0, 5, 5] bırakmış. 2. yığın altın çerçeveli, 1–5 + Vazgeç düğmeleri, SIRA SEN, TAŞ 10, 2 yığın, “Bilgisayar 1. yığından 4 taş aldı. Sıra sende!”" loading="lazy" />
               <img class="peek" src="./assets/games/nim-peek.jpg" alt="Nim Ustası menüsü: 6 / 6 yıldız, 3 hamle, düello 3 — 2; Klasik Nim 3★ 3 hamle, Zor Nim 3★ 4 hamle, Düello 3 — 2 galibiyet; Günün Nim’i “Bugün en iyi: 3 hamle · ★★★ ✅”, 27 Aralık 2026" loading="lazy" />
             </a>
-            <span class="badge">YENİ</span>
+            <span class="badge">3 YIĞIN</span>
           </div>
           <div class="body">
             <div class="meta"><span>ZEKA · ARCADE</span><span>2 KİŞİLİK</span><span>NIM TOPLAMI</span><span>GÜNLÜK</span></div>
@@ -1609,7 +1641,7 @@
       </section>
 
       <footer>
-        <span><b>Oyunlar:</b> Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
+        <span><b>Oyunlar:</b> Pong, Nim, Taş Kağıt Makas, Sayı Tahmin, Anagram, Kelime Zinciri, Adam Asmaca, Matematik Yarışı, Refleks Arenası, Hanoi Kulesi, Mangala, 15 Bulmaca, Balon Patlatma, Neon Ralli, Labirent, XOX: Üç Taş, Dama, Sudoku: Sayı Yerleştirme, Hafıza Kartları: Eşini Bul, Bil ve Fethet: Ada Seferi, Resfebe, Mayın Tarlası, 2048, Küp Dünyası, Satranç, Kelime Çarkı, Çiz Bakalım (çok oyunculu), Tuzak Kaçışı 2D, Sınıf Koşusu, Tuzak Kaçışı, Trafik Efsanesi &amp; Kelime Avı — tarayıcıda çalışan oyunlar.</span>
         <nav aria-label="Site bilgileri">
           <a href="https://yonsulugu.men/hakkinda/">Hakkında</a>
           <a href="https://yonsulugu.men/iletisim/">İletişim</a>

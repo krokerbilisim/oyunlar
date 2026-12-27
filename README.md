@@ -1,11 +1,12 @@
 # Oyunlar — Bilişim Dersliği Oyun Alanı
 
-Bu depo, tarayıcıda oynanan otuz bir oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
+Bu depo, tarayıcıda oynanan otuz iki oyunun yayınlanmış (statik) sürümünü ve kategori filtreli giriş sayfasını içerir.
 
 ## Oyunlar
 
 | Oyun | Kategori | Tarz | Açıklama |
 | --- | --- | --- | --- |
+| **Pong** (`pong/`) | Zeka & Strateji · Arcade · 2 Kişilik | Neon kortta ilk 5 sayıyı al (Klasik, Zor Usta AI, Düello, Günün Pong’u) | Neon kortta raketini sürükle (klavye W/S veya ↑/↓), topa **raketin ucuyla** vur; her vuruşta top **×1,05 hızlanır** (üst sınır 820 px/sn). **İlk 5 sayıyı** alan maçı kazanır. **🎯 Klasik Pong:** orta AI (330 px/sn, topu y ekseninde takip eder; top 430 px/sn). **🔥 Zor Pong:** Usta AI (430 px/sn; topun duvardan sekmesini de hesaplayan düşüş noktası tahmini; top 480 px/sn). **👥 Düello:** aynı cihazda 2 kişi — O1 W/S veya sol yarı, O2 ↑/↓ veya sağ yarı (iki parmakla); galibiyetler kaydedilir. **📅 Günün Pong’u:** tarihe göre seçilen aynı 16 AI hatasıyla (370 px/sn AI, 450 px/sn top) en hızlı galibiyet. **Yıldız:** Klasik/Zor galibiyeti **3★** (toplam **6★**); en iyi süre (daha kısa süre rekoru kırar) ve günlük rekor saklanır. WebAudio sesleri, neon Canvas kort, sonuç penceresi (3★/0★, YENİ REKOR, hedef açıklaması, 28 konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **82/82 Playwright testi, 33/33 yerleşim ölçümü.** |
 | **Nim** (`nim/`) | Zeka & Strateji · Arcade · 2 Kişilik | Klasik taş alma oyunu (Klasik 3-4-5, Zor 4-5-6 Usta AI, Düello, Günün Nim’i; 3★ + günlük) | 3 yığın, tek kural: sırayla **tek bir yığından istediğin kadar taş** al; **son taşı alan kazanır**. Yığın sayılarının ikilik XOR’u (Nim toplamı) **0 ise rakip kazanır**; her hamlede XOR’u 0’a indir. **🎯 Klasik Nim:** 3-4-5 (12 taş), orta rakip (%65 optimal, %35 rastgele yasal hamle). **🔥 Zor Nim:** 4-5-6 (15 taş), Usta AI her fırsatta Nim toplamını sıfırlar. **👥 Düello:** aynı cihazda 2 kişi, 3-4-5; galibiyetler kaydedilir. **📅 Günün Nim’i:** tarihe göre seçilen aynı 3 yığın (2–6 taş, XOR ≠ 0), Usta AI, en az hamlede kazan. Kazanan **3★** (Klasik + Zor = **6★**); en iyi hamle sayısı (eşitlikte hızlı süre) ve günlük rekor saklanır. WebAudio sesleri, sonuç penceresi (3★/0★, YENİ REKOR, hedef açıklaması, 28 konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **86/86 Playwright testi, 36/36 yerleşim ölçümü.** |
 | **Taş Kağıt Makas** (`tas-kagit-makas/`) | Zeka & Strateji · Arcade · 2 Kişilik | El oyunu arenası (Klasik, Usta AI, Düello, Günün Hamlesi; 5 tur, 6★ + günlük) | **✊ Taş** Makas’ı, **✋ Kağıt** Taş’ı, **✌️ Makas** Kağıt’ı yener; aynı el berabere. Elini seç (tıkla/dokun veya 1-2-3), sonucu gör, **➡️ Sonraki Tur**’a bas (Enter). **🎲 Klasik:** 5 turda rastgele rakip. **🧠 Usta AI:** en sık seçtiğin ele karşı hamle yapan (son hamleye +0,5 ağırlık veren) akıllı rakip. **👥 Düello:** aynı cihazda sırayla gizlice el seçin; turu kazanan 1 puan alır, ilk 3 puana ulaşan kazanır (beraberlikte puan yok). **📅 Günün Hamlesi:** tarihe göre seçilen aynı 5 rakip hamlesi (deterministik). **Yıldızlar:** 5 turda maçı kazanırsan 4+ galibiyet 3★, 3 galibiyet 2★, 1–2 galibiyet 1★; kayıp/berabere 0★ (toplam **6★** + günlük rekor; daha çok galibiyet rekoru kırar). WebAudio sesleri, sonuç penceresi (3★/2★/1★, YENİ REKOR, hedef açıklaması, 28 konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **94/94 Playwright testi, 36/36 yerleşim ölçümü.** |
 | **Sayı Tahmin** (`sayi-tahmin/`) | Zeka & Strateji · Arcade | Gizli sayıyı aralığı daraltarak bulma (Klasik 1–100, Zor 1–500, Düello, Günün Sayısı) | Her tahminden sonra **⬆️ Daha büyük!** ya da **⬇️ Daha küçük!** yönünü ve **🔥 sıcaklık** ipucunu gör (çok yakın ≤5, sıcak ≤12, ılık ≤25, soğuk); aralık daralır, elenen sayılar hak harcamaz. **🎯 Klasik:** 1–100 arası, 7 hak — 4 tahmin → 3★, 5 → 2★, 6–7 → 1★. **🧠 Zor Mod:** 1–500 arası, 9 hak — 6 → 3★, 7 → 2★, 8–9 → 1★. Toplam **6★**. **👥 Düello:** aynı cihazda sırayla tahmin edin; gizli sayıyı ilk bulan kazanır, galibiyetler kaydedilir. **📅 Günün Sayısı:** tarihe göre seçilen aynı gizli sayı (1–100), 7 hak, günlük rekor (en az tahmin, eşitlikte hızlı süre). En iyi tahmin ve süre kaydedilir; ekran tuş takımı (0–9, ⌫ Sil, ✓ Tahmin) + fiziksel klavye, WebAudio sesleri, sonuç penceresi (3★/2★/1★, YENİ REKOR, hedef açıklaması, konfeti), reklamsız, çevrimdışı, mobil + masaüstü. **100/100 Playwright testi, 33/33 yerleşim ölçümü.** |
@@ -43,6 +44,14 @@ Hepsi **ücretsizdir**; Çiz Bakalım dışındaki on beş oyun statik dosyalard
 Giriş sayfasındaki kategori çipleri oyun kartlarının `data-cats` özniteliğinden otomatik üretilir. Yeni bir oyun eklerken kartın `data-cats` değerine kategori anahtarlarını yazmak yeterlidir (ör. `data-cats="kelime zeka"`).
 
 ## Kontroller
+
+**Pong**
+
+- **Amaç:** Neon kortta ilk **5 sayıyı** alan maçı kazanır. Top raketinden sekip dışarı çıkarsa karşı taraf 1 sayı alır; top her raket vuruşunda **×1,05 hızlanır** (en fazla 820 px/sn) ve raketin neresine çarparsa o açıyla seker (üst/alt kenar ±60°). Top 0,85 sn servis beklemesinden sonra otomatik oyuna girer.
+- **Modlar:** **🎯 Klasik Pong** — orta AI (330 px/sn, top yaklaşırken y eksenini takip eder), top 430 px/sn. **🔥 Zor Pong** — Usta AI (430 px/sn, topun duvardan sekmesini hesaba katan düşüş noktası tahmini), top 480 px/sn. **👥 Düello** — aynı cihazda 2 kişi: Oyuncu 1 W/S (veya sol yarıyı sürükle), Oyuncu 2 ↑/↓ (veya sağ yarıyı sürükle); AI yoktur. **📅 Günün Pong’u** — her gün aynı 16 AI hata katsayısıyla (AI 370 px/sn, top 450 px/sn) oynanır; en hızlı galibiyet günün rekorudur.
+- **Yıldız ve rekor:** Klasik veya Zor Pong’u kazanan **3★** (toplam **6★**), kaybeden 0★. En iyi süre (daha kısa süre rekoru kırar) ve günlük rekor saklanır. Düello galibiyetleri ayrı sayılır.
+- **Kontroller:** Tek kişilikte kort üzerinde fareni/parmağını sürükle ya da **W/S** veya **↑/↓**; düelloda O1 **W/S** (sol yarı), O2 **↑/↓** (sağ yarı). **Esc** menüye döner; sonuçta **Enter** yeni maç başlatır. Ses sağ üstteki 🔊 düğmesiyle açılır/kapanır.
+- **Kayıt:** `oyun-pong.state.v1` (`best`, `duelWins`, `dailyBests`, `dailyDone`, `muted`), `oyun-pong.settings.v1` (`{ muted }`). Test kancası: `window.__pong`.
 
 **Nim**
 
@@ -328,7 +337,7 @@ Oyunlardaki reklam/sponsor gösterimi tek bir yapılandırma dosyasından yönet
 ```bash
 # Örnek: nginx/Apache kök dizini /var/www/html ise
 sudo mkdir -p /var/www/html/oyunlar
-sudo cp -r 15-bulmaca 2048 adam-asmaca anagram bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kelime-zinciri kup-dunyasi hanoi mangala matematik-yarisi mayin-tarlasi refleks resfebe satranc sayi-tahmin sinif-kosusu sudoku tas-kagit-makas tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli nim xox index.html ads.json assets /var/www/html/oyunlar/
+sudo cp -r 15-bulmaca 2048 adam-asmaca anagram bil-fethet dama hafiza-kartlari kelime-avi kelime-carki kelime-zinciri kup-dunyasi hanoi mangala matematik-yarisi mayin-tarlasi refleks resfebe satranc sayi-tahmin sinif-kosusu sudoku tas-kagit-makas tuzak-2d tuzak-kacisi trafik-efsanesi balon-patlatma labirent neon-ralli nim pong xox index.html ads.json assets /var/www/html/oyunlar/
 # Tarayıcıda: http://<sunucu-adresi>/oyunlar/
 ```
 
